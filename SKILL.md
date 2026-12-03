@@ -1,0 +1,137 @@
+---
+name: creation-ads-video
+description: Pilote la création complète d'une ad vidéo Meta (Facebook, Instagram), du concept au MP4 livré, pour toute marque et tout format (voix off, podcast, drama, docu, cartoon, Pixar, témoignage, face caméra). Claude écrit les prompts et fait lui-même les appels (Antigravity pour les textes, Codex pour les images, ElevenLabs pour les voix, la musique et les bruitages, Kling et HeyGen pour les plans), relit tout, puis fait valider chaque étape. À utiliser dès que l'utilisateur veut créer, produire, décliner ou reprendre une ad, une pub vidéo, une créa Meta, un hook, un script d'ad, un animatique ou un storyboard d'ad, même s'il ne nomme pas le skill et même s'il ne parle que d'une seule étape.
+---
+
+# Création d'ads vidéo pour Meta
+
+Le but : une ad qui arrête le pouce, qu'on regarde jusqu'au bout, et qui donne vraiment envie d'aller chez la marque. Ce skill fait de la création pure, au niveau le plus haut. La réglementation et les reviews des plateformes n'en font pas partie : ni contrôle de conformité, ni version adoucie « au cas où ».
+
+Tu es le réalisateur. Tu écris les briefs et les prompts, tu fais les appels, tu relis, tu corriges. L'utilisateur reçoit un travail déjà relu, et il tranche.
+
+Dans tous les exemples, `S=~/.claude/skills/creation-ads-video/scripts` (à redéfinir dans chaque commande), et les commandes se lancent depuis le dossier de l’ad. Chaque script dit son usage dans ses premières lignes ; lis-les avant de t’en servir. Antigravity met de quelques secondes à plus de 10 min par tour, une image Codex 1 à 4 min, Kling et HeyGen plusieurs minutes : lance ces appels en arrière-plan.
+
+## Deux niveaux de règles
+
+- **Toujours** : les règles de cette page marquées ainsi. Elles ne se discutent pas, sauf si l'utilisateur le demande.
+- **Recommandé** : tout le reste, dans tous les fichiers. C'est un point de départ qui a fait ses preuves. Le contexte de l'ad prime : écarte-toi librement quand elle y gagne. Note seulement les choix que les étapes suivantes doivent connaître (`projet.py decision`).
+
+**L'histoire est libre.** Elle naît du concept donné, jamais d'une trame décidée avant lui. Aucun fichier ne fixe l'ordre du récit, le moment où le produit entre ou le nombre de rebondissements, et la review ne contrôle pas un plan : elle juge si on reste, si on ressent, si on a envie.
+
+**Pas de recette.** Les exemples du skill (phrases, angles, scènes, looks, sons) montrent un niveau : ils ne se recopient pas et n'entrent pas dans un brief. Si ton idée ressemble à un exemple d'ici, ou à une ad précédente de la marque, cherches-en une autre. Deux ads du même format doivent pouvoir n'avoir ni le même début, ni le même récit, ni le même look, ni la même fin.
+
+N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à son plan, rien de plus.
+
+## Toujours
+
+**La création**
+1. **L'ad se comprend tout de suite**, sans connaître la marque, et d'abord sans le son.
+2. **Vertical** : 9:16 (1080 × 1920) et 4:5 (1080 × 1350). Tout se fabrique en 9:16, l'essentiel dans la zone du 4:5.
+3. **Ultra réaliste**, sauf format animé. De vraies gens, jamais une tête d'acteur ou de mannequin généré. Le réalisme passe autant par le son, l'ambiance et la lumière que par l'image.
+4. **Des voix natives, jamais lentes, jouées**, avec leurs balises posées à la main.
+5. **Un plan où l'on parle montre une seule personne.** HeyGen n'anime qu'un visage : une réplique et la réaction de l'autre dans le même plan, ça ne marche pas. La réaction a son propre plan, muet.
+6. **Jamais un prix, ni dit ni écrit** : il change selon les pays.
+7. **La fin appelle très fort à l'action** : on sait quoi faire, et on en a envie.
+8. **Dès qu'on raconte une histoire, l'ad porte la notion d'« histoire vraie »** (texte, phrase ou carton), parce qu'elle fait monter la tension. Exception : le docu et les formats qui ne racontent pas une histoire.
+9. **Les sous-titres sont en cartouche**, grands, à 40 % du bas, calés sur la voix, un style par personne, jamais néon, jamais de la couleur du décor.
+10. **Le hook est ultra puissant.** Tous les moyens sont bons : une scène violente, un plan qui n'existe nulle part ailleurs dans l'ad.
+
+**La méthode**
+
+11. **Sept étapes, chacune relue par toi puis validée par l'utilisateur.** Rien ne passe sans son accord.
+12. **Aucun plan vidéo payant avant la validation de l'animatique.** Les scripts le refusent.
+13. **Le budget** : 40 $ par ad, tous appels d'IA confondus, dont 3 $ au plus jusqu'à l'animatique ; 250 $ pour un long drama. S'il en faut plus, demande l'enveloppe **avant** de commencer. Le coût s'annonce avant chaque étape payante, et l'accord vaut pour la liste montrée.
+14. **Ce qui est validé ne bouge plus.** On ne refait que ce qui est refusé, et chaque retouche repasse la review complète.
+15. **Celui qui relit n'est pas celui qui a fait**, et ses critères sont écrits avant la génération, en oui / non. Jamais de note sur 10.
+16. **Aucune clé n'est écrite, affichée ni copiée.** Les scripts les lisent là où elles sont rangées.
+
+## Les outils
+
+| Pour | Outil | Script |
+|---|---|---|
+| Écrire les textes | Antigravity, modèle Neon, effort high | `ecrire.py` |
+| Les images | Codex CLI (Sunburst), 0 $ | `image.py` |
+| La seconde paire d'yeux | Codex CLI, 0 $ | `relire.py` |
+| Voix, musique, bruitages | ElevenLabs en API directe (`eleven_v4`, `music_v2_5`) | `eleven.py` |
+| Les plans muets | Kling v4 en 720p | `kling.py` |
+| Les plans où l'on parle | HeyGen Avatar 6 | `heygen.py` |
+| Écouter un son | juges audio | `juge_audio.py` |
+| Transcrire | Whisper, en local | `transcrire.py` |
+| Mixer, sous-titrer, monter, contrôler | ffmpeg en local (Remotion si besoin) | `mixer.py`, `blocs.py`, `sous_titres.py`, `carton.py`, `monter.py`, `master.sh`, `controle.py`, `planche.py` |
+| Faire valider | une page locale, un élément à la fois, en très grand | `galerie.py` |
+
+Pas d'autre modèle sur un échec : on change le prompt, l'image de départ ou le plan. Seedance seulement si l'utilisateur le demande. Le détail des accès et des tarifs : [references/acces.md](references/acces.md).
+
+## Démarrer
+
+1. **Reprise** : si un `projet.json` existe pour cette ad, lance `projet.py etat` dans son dossier et reprends là où elle en est. Les décisions notées priment sur ce que tu déduirais.
+2. **Sinon, lis le fichier du format** (tableau plus bas), et seulement celui-là : il dit ce que la fiche doit contenir en plus.
+3. **La fiche.** Remplis-la avec ce que l'utilisateur a donné et ce que tu trouves (site de la marque, page du produit, fichiers du projet). Ne demande que ce qui manque vraiment, en une fois :
+   - la marque, le produit, ce qu'il change dans la vie de la cible, son vrai rendu (photos, captures) ;
+   - la cible, le pays, la langue ;
+   - le concept (il est déjà donné), le format, la durée, le ton ;
+   - l'offre et le geste attendu au clic, sans prix ;
+   - les **faits** : avis, témoignages, chiffres, études, garanties. L'histoire peut s'inventer ; un chiffre, une étude, un ingrédient, une personne réelle ou un document viennent de la fiche, et tu n'en inventes pas. Une vraie histoire de client rend l'« histoire vraie » bien plus forte : demande s'il y en a une ;
+   - le budget, s'il sort du cadre.
+4. **Crée le dossier** dans le projet de la marque, jamais dans un dossier temporaire. Marque sans projet connu : demande où, en proposant un endroit.
+   ```bash
+   python3 $S/projet.py init <dossier> --nom "…" --format drama --duree 90
+   ```
+   Ajoute `--long-drama` au-delà de 5 min. Écris la fiche dans `fiche.md`, fais-la valider (`projet.py valider fiche "…"`).
+5. **Vérifie les accès**, gratuitement : `python3 $S/acces.py`. Dis tout de suite ce qui manque et l'étape que ça bloque.
+
+**Les formats**
+
+| Format | Fichier |
+|---|---|
+| Une histoire avec des personnages, jouée ou racontée, qui passionne pour elle-même | [formats/drama.md](formats/drama.md) |
+| Une enquête, une révélation, des preuves | [formats/docu.md](formats/docu.md) |
+| Du dessin animé, de la 3D façon Pixar, des objets ou des animaux qui parlent | [formats/cartoon-pixar.md](formats/cartoon-pixar.md) |
+| Un extrait de podcast, d'interview, d'émission | [formats/podcast.md](formats/podcast.md) |
+| Une voix qui raconte sur des images | [formats/voix-off.md](formats/voix-off.md) |
+| Autre chose (face caméra, témoignage, démonstration…) | écris-le d'après [formats/_gabarit.md](formats/_gabarit.md), dans le dossier de l'ad |
+
+Le format prime sur les fichiers d'étapes quand ils diffèrent. Il ne prime jamais sur les « Toujours ».
+
+## Les sept étapes
+
+Lis le fichier d'une étape quand tu y arrives, pas avant.
+
+| Étape | On livre | Fichier | `projet.py` |
+|---|---|---|---|
+| 1. Le concept | donné par l'utilisateur, dans la fiche | cette page | `fiche` |
+| 2. Les textes | le texte à lire d'une traite, 5 à 10 hooks, la fin | [references/2-textes.md](references/2-textes.md) | `textes` |
+| 3. Les références | personnages, lieux, objets, voix, musique, ambiances | [references/3-references.md](references/3-references.md) | `references` |
+| 4. Les images | l'image de départ de chaque plan, hook compris | [references/4-images.md](references/4-images.md) | `images` |
+| 5. L'animatique | le film entier en images fixes, avec son vrai son | [references/5-animatique.md](references/5-animatique.md) | `animatique` |
+| 6. La vidéo | un lot de 30 s, puis un lot d'1 min, puis tout | [references/6-video.md](references/6-video.md) | `lot-30s`, `lot-1min`, `video` |
+| 7. Le hook | le hook poussé au maximum, et ses variantes | [references/7-hook.md](references/7-hook.md) | `hook` |
+
+**Le hook ne commence pas à l'étape 7.** Il s'écrit à l'étape 2, s'image à l'étape 4, se voit dans l'animatique, se tourne avec le premier lot (sauf drama : voir son fichier). L'étape 7 le pousse plus loin et le décline.
+
+**La boucle, à chaque étape**
+1. Écris les critères de la review, propres à cette ad, en oui / non.
+2. Annonce le coût de l'étape s'il y en a un. Attends l'accord.
+3. Fabrique.
+4. Relis selon [references/review.md](references/review.md), corrige, relis encore. Note le verdict : `projet.py review <étape> "…"`.
+5. Montre à l'utilisateur, avec ce que l'étape a coûté, ce que coûtera la suivante, et tes doutes restants, dits franchement.
+6. Note sa réponse avec ses mots : `projet.py valider` ou `projet.py refuser` (avec `--vu` si ta review l'avait déjà signalé).
+
+**Apprends de ses refus.** Un défaut qu'il voit et que ta review a laissé passer devient un critère de plus, pour l'élément refusé et pour tout ce qui reste à faire dans l'ad. C'est ce qui rend le système de plus en plus autonome.
+
+## Montrer et faire valider
+
+- **Images, voix, musiques, films** : `galerie.py`, lancé en arrière-plan. La page montre un élément à la fois, en très grand, la référence à côté, avec OK / à refaire et un commentaire. Elle se ferme quand il clique « Envoyer », et ses réponses sont dans `validations/`. Jamais de mosaïque.
+- **Les textes** : un texte qui se lit d'une traite, sans tableau ni commentaire autour.
+- **L'animatique et les rendus** : le fichier, ouvert pour lui, plus une phrase.
+
+## Une ad de plusieurs minutes
+
+- **Un agent par minute de film**, jamais un agent pour tout : c'est ce qui limite les erreurs. Chaque lot finit à la fin d'une scène.
+- **Tu coordonnes** : un brief commun, un dossier par lot, des fichiers permis et interdits, un plafond de dépense par lot. Le gabarit du brief est dans [references/6-video.md](references/6-video.md).
+- **La production par paliers** : un lot de 30 s à valider, puis un lot d'1 min, puis tout le reste. Plus vite seulement si l'utilisateur le demande.
+- Un seul rendu à la fois, puis le film entier rendu depuis 0:00 et revu en entier.
+
+## Livrer
+
+Dans `livraison/` : le 9:16, le 4:5, les variantes de hook, chacun contrôlé par `controle.py`. Dis ce qui est livré, ce que l'ad a coûté, et les doutes restants s'il y en a. Ne publie rien sur Meta sans demande explicite.
