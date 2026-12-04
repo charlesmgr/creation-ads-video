@@ -95,6 +95,8 @@ Aucun temps mort, aucune phrase lente. Resserre les blancs, coupe chaque clip av
 - [ ] Aucun prix. La fin appelle à l'action, à l'oral et à l'écrit.
 - [ ] Le film colle à l'animatique validé, ou l'écart est dit.
 
+**Montrer un lot** : son MP4, ouvert pour lui, avec une phrase et ce qu'il a coûté. Pour qu'il juge plan par plan, ou pour remontrer des plans repris : `valider_assets.py` avec les plans vidéo, l'image de départ en `reference`.
+
 ## Plusieurs agents : le brief d'un lot
 
 Un agent par minute de film, chacun jusqu'à la fin d'une scène. Écris `video/brief-commun.md` une fois, puis `video/lot-N/brief.md` pour chacun.

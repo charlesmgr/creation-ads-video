@@ -58,7 +58,7 @@ N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à so
 | Écouter un son | juges audio | `juge_audio.py` |
 | Transcrire | Whisper, en local | `transcrire.py` |
 | Mixer, sous-titrer, monter, contrôler | ffmpeg en local (Remotion si besoin) | `mixer.py`, `blocs.py`, `sous_titres.py`, `carton.py`, `monter.py`, `master.sh`, `controle.py`, `planche.py` |
-| Faire valider | une page locale, un élément à la fois, en très grand | `galerie.py` |
+| Faire valider | deux pages locales : les voix, les assets | `valider_voix.py`, `valider_assets.py` |
 
 Pas d'autre modèle sur un échec : on change le prompt, l'image de départ ou le plan. Seedance seulement si l'utilisateur le demande. Le détail des accès et des tarifs : [references/acces.md](references/acces.md).
 
@@ -121,7 +121,11 @@ Lis le fichier d'une étape quand tu y arrives, pas avant.
 
 ## Montrer et faire valider
 
-- **Images, voix, musiques, films** : `galerie.py`, lancé en arrière-plan. La page montre un élément à la fois, en très grand, la référence à côté, avec OK / à refaire et un commentaire. Elle se ferme quand il clique « Envoyer », et ses réponses sont dans `validations/`. Jamais de mosaïque.
+Deux pages locales, chacune lancée en arrière-plan : l'utilisateur voit tout sur une seule page. Quand il clique « Envoyer », la page se ferme et le script affiche ses réponses (le détail est dans `validations/`).
+
+- **Les voix** : `valider_voix.py`. Un bloc par personnage : sa photo, sa vraie réplique, ses voix candidates, ta préférée marquée. Il choisit une voix d'un clic, ou répond « Aucune ne convient » et dit ce qui manque. Rien n'est choisi d'avance.
+- **Les assets** : `valider_assets.py`. Images de référence, images des plans, plans vidéo, musiques, ambiances, bruitages, groupés et en grand, la référence en incrustation ; un clic ouvre en plein écran. **Tout est validé par défaut** : il invalide ce qui ne va pas et écrit le problème.
+- **Ensuite** : refais seulement ce qu'il a invalidé, et cherche d'autres voix pour les rôles sans voix, en partant de ses mots. Range la version refusée dans un dossier `archives/` ; la nouvelle reprend son chemin. Repasse la review, puis remontre seulement ceux-là, avec `avant` (la version refusée) et `remarque` (ses mots) : il compare d'un coup d'œil. Note ses mots : `projet.py refuser <étape> "…"`, puis `valider` quand tout passe.
 - **Les textes** : un texte qui se lit d'une traite, sans tableau ni commentaire autour.
 - **L'animatique et les rendus** : le fichier, ouvert pour lui, plus une phrase.
 

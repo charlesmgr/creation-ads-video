@@ -39,7 +39,7 @@ Tout ce qui revient à l'écran ou à l'oreille a sa référence validée avant 
 
 1. `eleven.py chercher --langue fr --pays fr-FR --genre female --age middle_aged` : le script ne garde que les **voix natives**.
 2. **Trois candidates par personnage, sur sa vraie réplique**, sans balise. Deux personnages ont deux voix nettement distinctes. Toutes sonnent enregistrées au même endroit : écarte l'écho, l'annonceur, la bande étroite.
-3. Le premier appel d'une voix neuve l'ajoute au compte : une requête à la fois pour chaque voix. Juge-les avec la photo du personnage et sa scène (`juge_audio.py`, questions neutres), vérifie les mots (`transcrire.py --script`), puis présente-les avec la photo à côté.
+3. Le premier appel d'une voix neuve l'ajoute au compte : une requête à la fois pour chaque voix. Juge-les avec la photo du personnage et sa scène (`juge_audio.py`, questions neutres), vérifie les mots (`transcrire.py --script`), puis présente-les sur la page des voix.
 4. Une fois la voix choisie, pose les **balises à la main**, sur les moments forts seulement : une émotion, un souffle, un mot appuyé. Trop de balises font deux voix différentes.
 
 **Ce que font les balises en `eleven_v4`**
@@ -78,4 +78,8 @@ Une ambiance de pièce par lieu, en boucle, et un vrai bruitage par événement 
 
 ## Montrer
 
-Une `galerie.json` : les personnages, les lieux, les objets, puis les voix (`choix` groupe les trois candidates), la musique, les ambiances. `python3 $S/galerie.py galerie-references.json`, en arrière-plan.
+Deux pages, ouvertes en même temps, chacune en arrière-plan :
+- **Les voix** : `validations/voix.json`, un rôle par personnage (et le narrateur), avec sa photo, la réplique que disent les candidates, et ta préférée (`"preferee": true`). `python3 $S/valider_voix.py validations/voix.json`.
+- **Les assets** : `validations/assets-references.json`, par groupes : les personnages, les lieux, les objets, puis la musique et les ambiances. Chaque tenue a le portrait en `reference`. `python3 $S/valider_assets.py validations/assets-references.json`.
+
+L'étape est validée quand chaque rôle a sa voix et que plus rien n'est invalidé. Au tour suivant, un nouveau fichier (`voix-2.json`, `assets-references-2.json`) avec seulement ce qui a été refait.

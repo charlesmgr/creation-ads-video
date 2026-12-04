@@ -10,13 +10,7 @@ Il faut un Mac Apple Silicon, avec :
 - **ffmpeg, php, node, Pillow** ;
 - **mlx-whisper**, dans son environnement Python.
 
-Le dépôt est privé : accepte d'abord l'invitation, puis connecte git à ton GitHub, une seule fois (réponds Y quand il propose d'authentifier Git) :
-
-```bash
-brew install gh && gh auth login --hostname github.com --git-protocol https --web
-```
-
-Ensuite :
+Le dépôt est public : aucun compte GitHub n'est nécessaire pour l'installer.
 
 ```bash
 git clone https://github.com/charlesmgr/creation-ads-video.git ~/.claude/skills/creation-ads-video

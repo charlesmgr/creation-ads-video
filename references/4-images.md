@@ -44,4 +44,4 @@ C'est l'étape la plus exigeante. Suis la méthode « images » de [review.md](r
 
 ## Montrer
 
-`galerie.py`, dans l'ordre du film, la référence à côté de chaque image, la phrase du plan en note. On ne refait que les « à refaire », puis on remontre seulement celles-là.
+`valider_assets.py`, dans l'ordre du film, un groupe par scène : chaque image avec sa référence en incrustation, la phrase du plan en note, l'image d'arrivée juste après celle de départ. On ne refait que les invalidées, puis on remontre seulement celles-là, avec `avant` et `remarque`.
