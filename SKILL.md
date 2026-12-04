@@ -110,6 +110,7 @@ L'utilisateur peut entrer à n'importe quelle étape : avec un scénario, des ph
 | Format | Fichier |
 |---|---|
 | Une histoire avec des personnages, jouée ou racontée, qui passionne pour elle-même | [formats/drama.md](formats/drama.md) |
+| La même, pour une marque de voyance (seulement elle) | [formats/drama.md](formats/drama.md), puis [formats/drama-voyance.md](formats/drama-voyance.md) |
 | Une enquête, une révélation, des preuves | [formats/docu.md](formats/docu.md) |
 | Du dessin animé, de la 3D façon Pixar, des objets ou des animaux qui parlent | [formats/cartoon-pixar.md](formats/cartoon-pixar.md) |
 | Un extrait de podcast, d'interview, d'émission | [formats/podcast.md](formats/podcast.md) |

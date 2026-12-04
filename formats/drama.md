@@ -6,6 +6,8 @@ Une histoire avec des personnages, jouée ou racontée, qui passionne pour elle-
 
 Ces recommandations priment sur les fichiers d'étapes, pas sur les « Toujours » de SKILL.md.
 
+**Une drama pour une marque de voyance** suit aussi [drama-voyance.md](drama-voyance.md) : la voyante y est la clé de l'histoire, et la fin y est écrite avec précision (ordre, minutage, texte), autour de son déclencheur : la voyante existe vraiment. Pour tout autre univers, ce fichier-là ne s'applique pas.
+
 ## 1. Les fondamentaux
 
 Une bonne histoire ne coche pas toutes les cases. Cherche les trois ou quatre ressorts qui la portent, pousse-les loin, et laisse les autres.
@@ -81,6 +83,8 @@ Quand la tension retombe, les gens partent. La fin profite de l'émotion du pic 
 - **Passe du personnage au spectateur** : une phrase, une image ou une question qui le touche, lui.
 - **Garde un peu de désir ouvert** : une promesse encore à vivre vaut mieux qu'une boucle parfaitement fermée.
 - **L'appel est très fort, sans prix**, puis ça coupe. Ni morale, ni résumé.
+
+En voyance, la fin suit [drama-voyance.md](drama-voyance.md) § 2 à 4, et s'écrit en entier dans le scénario.
 
 ## 6. Les voix, la musique, l'image
 
