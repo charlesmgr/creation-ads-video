@@ -39,11 +39,12 @@ N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à so
 **La méthode**
 
 11. **Sept étapes, chacune relue par toi puis validée par l'utilisateur.** Rien ne passe sans son accord.
-12. **Aucun plan vidéo payant avant la validation de l'animatique.** Les scripts le refusent.
-13. **Le budget** : 40 $ par ad, tous appels d'IA confondus, dont 3 $ au plus jusqu'à l'animatique ; 250 $ pour un long drama. S'il en faut plus, demande l'enveloppe **avant** de commencer. Le coût s'annonce avant chaque étape payante, et l'accord vaut pour la liste montrée.
-14. **Ce qui est validé ne bouge plus.** On ne refait que ce qui est refusé, et chaque retouche repasse la review complète.
-15. **Celui qui relit n'est pas celui qui a fait**, et ses critères sont écrits avant la génération, en oui / non. Jamais de note sur 10.
-16. **Aucune clé n'est écrite, affichée ni copiée.** Les scripts les lisent là où elles sont rangées.
+12. **Le scénario et le script sont parfaitement cohérents avant d'être montrés.** Tu les relis pour trouver chaque incohérence, Antigravity les corrige, et la boucle recommence jusqu'à zéro ([2-textes.md](references/2-textes.md), « La cohérence »).
+13. **Aucun plan vidéo payant avant la validation de l'animatique.** Les scripts le refusent.
+14. **Le budget** : 40 $ par ad, tous appels d'IA confondus, dont 3 $ au plus jusqu'à l'animatique ; 250 $ pour un long drama. S'il en faut plus, demande l'enveloppe **avant** de commencer. Le coût s'annonce avant chaque étape payante, et l'accord vaut pour la liste montrée.
+15. **Ce qui est validé ne bouge plus.** On ne refait que ce qui est refusé, et chaque retouche repasse la review complète.
+16. **Celui qui relit n'est pas celui qui a fait**, et ses critères sont écrits avant la génération, en oui / non. Jamais de note sur 10.
+17. **Aucune clé n'est écrite, affichée ni copiée.** Les scripts les lisent là où elles sont rangées.
 
 ## Les outils
 
@@ -126,7 +127,7 @@ Lis le fichier d'une étape quand tu y arrives, pas avant.
 | Étape | On livre | Fichier | `projet.py` |
 |---|---|---|---|
 | 1. Le concept | donné par l'utilisateur, dans la fiche | cette page | `fiche` |
-| 2. Les textes | le texte à lire d'une traite, 5 à 10 hooks, la fin | [references/2-textes.md](references/2-textes.md) | `textes` |
+| 2. Les textes | le texte à lire d'une traite, sans aucune incohérence, 5 à 10 hooks, la fin | [references/2-textes.md](references/2-textes.md) | `textes` |
 | 3. Les références | personnages, lieux, objets, voix, musique, ambiances | [references/3-references.md](references/3-references.md) | `references` |
 | 4. Les images | l'image de départ de chaque plan, hook compris | [references/4-images.md](references/4-images.md) | `images` |
 | 5. L'animatique | le film entier en images fixes, avec son vrai son | [references/5-animatique.md](references/5-animatique.md) | `animatique` |

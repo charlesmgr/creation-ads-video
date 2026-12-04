@@ -60,6 +60,8 @@ Une bonne histoire ne coche pas toutes les cases. Cherche les trois ou quatre re
 
 **Le récit à lire, puis le script.** Le récit se lit d'une traite, comme une nouvelle, en français. Le script vient ensuite, dans la langue de l'ad. Sous 3 min, un seul texte. Avec un scénario fourni, pas de récit : la page des personnages se tire de son texte.
 
+**La cohérence, jusqu'à zéro**, sur le récit puis sur le script : la boucle de [2-textes.md](../references/2-textes.md) (« La cohérence »). Dans une drama, le registre complète la bible : la chronologie, les âges, les sommes, qui sait quoi à chaque scène, la raison de chaque retournement, les échos. Plus l'histoire est longue et pleine de rebondissements, plus il en cache.
+
 **En écrivant**
 - On sait toujours où l'on est, quand, et qui est là. La logique tient : les heures, les âges, les objets, les raisons d'agir.
 - Entre dans une scène le plus tard possible, sors-en le plus tôt possible.
@@ -119,6 +121,7 @@ La review juge si l'histoire passionne, pas si elle suit un plan. Un agent qui n
 - [ ] Il dit ce qu'il avait deviné. Le moment fort l'a surpris, et il le trouve logique.
 - [ ] Il décrit le personnage principal comme une vraie personne : ce qu'elle veut, ce qu'elle risque, ce qu'elle a choisi.
 - [ ] Il raconte l'histoire à quelqu'un en une minute, sans se tromper.
+- [ ] Il ne trouve aucune incohérence : ni dans le temps, ni dans les chiffres, ni dans ce que chacun sait ou fait.
 - [ ] Il dit à quoi sert le produit dans l'histoire, et s'il en a eu envie avant la fin.
 - [ ] L'histoire est celle du concept donné, pas une autre qu'on a collée dessus.
 - [ ] Sans la vente, elle mérite encore d'être racontée.

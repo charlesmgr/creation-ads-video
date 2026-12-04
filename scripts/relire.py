@@ -11,7 +11,7 @@ a = ap.parse_args()
 noms = '\n'.join(f'{i + 1} = {Path(p).name}' for i, p in enumerate(a.images))
 msg = Path(a.consigne).read_text(encoding='utf-8') + (f'\n\nImages jointes, dans cet ordre :\n{noms}' if noms else '') + \
       ''.join(f'\n\n--- {Path(p).name} ---\n' + Path(p).read_text(encoding='utf-8') for p in a.texte) + \
-      "\n\n--- fin ---\nPour chaque défaut : " + ("l'image, la zone précise, ce qu'on voit" if a.images else 'la phrase exacte') + \
+      "\n\n--- fin ---\nPour chaque défaut : " + ("l'image, la zone précise, ce qu'on voit" if a.images else 'les phrases exactes') + \
       ", pourquoi c'est un défaut, bloquant ou mineur. Réponds aux questions par oui ou non avec la preuve, jamais par une note. N'écris aucun fichier."
 Path(a.sortie).resolve().parent.mkdir(parents=True, exist_ok=True)
 

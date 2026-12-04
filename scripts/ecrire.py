@@ -1,5 +1,7 @@
 """L'écrivain : Antigravity, Gemini Neon, effort high. Il reçoit un brief complet et rend le texte.
-  ecrire.py <brief.md> <sortie.md>          (un tour = un brief complet : il ne se souvient pas du tour précédent)"""
+  ecrire.py <brief.md> <sortie.md>          (un tour = un brief complet : il ne se souvient pas du tour précédent)
+Si la réponse contient une ligne « --- CHANGEMENTS --- » (brief de correction), ce qui la suit va dans <sortie>.changements.md
+et <sortie.md> ne garde que le texte."""
 import argparse, subprocess, tempfile
 from pathlib import Path
 import commun as c
@@ -11,6 +13,11 @@ with tempfile.TemporaryDirectory() as vide:      # dossier vide : il écrit, il 
                        cwd=vide, stdin=subprocess.DEVNULL, capture_output=True, text=True)
 if r.returncode or not r.stdout.strip():
     c.stop('Antigravity : ' + (r.stderr or 'réponse vide')[-800:])
-Path(a.sortie).parent.mkdir(parents=True, exist_ok=True)
-Path(a.sortie).write_text(r.stdout.strip() + '\n', encoding='utf-8')
-print(f'{a.sortie} : {len(r.stdout.split())} mots')
+texte, sep, changements = r.stdout.partition('--- CHANGEMENTS ---')
+sortie = Path(a.sortie); sortie.parent.mkdir(parents=True, exist_ok=True)
+sortie.write_text(texte.strip() + '\n', encoding='utf-8')
+print(f'{sortie} : {len(texte.split())} mots')
+if sep:
+    ch = sortie.with_name(sortie.stem + '.changements.md')
+    ch.write_text(changements.strip() + '\n', encoding='utf-8')
+    print(f'{ch} : ce qu\'il a changé, point par point')
