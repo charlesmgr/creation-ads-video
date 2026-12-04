@@ -11,6 +11,18 @@ On livre un texte qui se lit d'une traite, 5 à 10 hooks, et la fin. Antigravity
 5. **La lecture à froid** : un agent qui n'a rien lu d'autre reçoit le texte seul et répond : que se passe-t-il, à qui, pourquoi, qu'est-ce qu'on vend, où as-tu décroché, est-ce que tu irais voir ?
 6. Tu montres le texte, tel quel.
 
+## Un texte fourni par l'utilisateur
+
+Son texte remplace l'écriture : pas de brief pour l'histoire, pas d'autres histoires. C'est la référence.
+
+1. L'original reste intact dans `fourni/` ; tu travailles sur `textes/v1.md`.
+2. **Comprends-le en réalisateur** : qui sont les personnages, où et quand, ce que chaque scène change, qui parle à qui, ce qu'on vend. Déduis le format (joué, raconté, voix off…) et la durée : le temps de parole (mots ÷ 2,6), plus les actions muettes. Lis le fichier de ce format.
+3. **Les critères d'abord**, en oui / non (`textes/criteres.md`) : ceux de la review plus bas et ceux du « Contrôler » du format. Puis la lecture à froid (les questions du point 5) et celle de Codex. Elles repèrent ce qui affaiblit son histoire, sans la ramener vers une autre forme : un critère pensé pour un film de 5 min ne s'applique pas tel quel à une ad de 45 s.
+4. **Montre-lui le bilan**, court, comme le dit SKILL.md (« Arriver avec du travail déjà fait ») : ce qui bloque, ce qui coûtera cher, trois suggestions au plus. Chaque point cite la phrase et propose une solution.
+5. **Ses décisions** : une retouche qu'il dicte ou accepte, tu l'appliques mot pour mot. Une réécriture plus large passe par Antigravity, avec son texte, ses décisions, et la consigne de ne rien changer d'autre ; compare ensuite les deux versions phrase à phrase : aucun autre mot n'a bougé.
+6. **Après ses décisions, ce qui manque**, écrit depuis son texte et montré à part, sous lui : les hooks (leur brief suit [7-hook.md](7-hook.md) ; 5 à 10, 3 gardés), la fin si elle n'appelle pas assez fort, la forme de l'« histoire vraie ». Un hook se place devant son ouverture ; il ne la remplace que s'il le choisit.
+7. `textes/final.md` : son texte avec ses décisions, puis les hooks retenus.
+
 ## Ce qui fait un bon texte
 
 **La structure** (elle naît du concept ; ces points servent à relire, pas à remplir un plan)

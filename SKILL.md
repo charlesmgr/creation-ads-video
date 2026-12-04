@@ -1,6 +1,6 @@
 ---
 name: creation-ads-video
-description: Pilote la création complète d'une ad vidéo Meta (Facebook, Instagram), du concept au MP4 livré, pour toute marque et tout format (voix off, podcast, drama, docu, cartoon, Pixar, témoignage, face caméra). Claude écrit les prompts et fait lui-même les appels (Antigravity pour les textes, Codex pour les images, ElevenLabs pour les voix, la musique et les bruitages, Kling et HeyGen pour les plans), relit tout, puis fait valider chaque étape. À utiliser dès que l'utilisateur veut créer, produire, décliner ou reprendre une ad, une pub vidéo, une créa Meta, un hook, un script d'ad, un animatique ou un storyboard d'ad, même s'il ne nomme pas le skill et même s'il ne parle que d'une seule étape.
+description: Pilote la création complète d'une ad vidéo Meta (Facebook, Instagram), du concept au MP4 livré, pour toute marque et tout format (voix off, podcast, drama, docu, cartoon, Pixar, témoignage, face caméra). Claude écrit les prompts et fait lui-même les appels (Antigravity pour les textes, Codex pour les images, ElevenLabs pour les voix, la musique et les bruitages, Kling et HeyGen pour les plans), relit tout, puis fait valider chaque étape. À utiliser dès que l'utilisateur veut créer, produire, décliner ou reprendre une ad, une pub vidéo, une créa Meta, un hook, un script d'ad, un animatique ou un storyboard d'ad, même s'il ne nomme pas le skill, s'il ne parle que d'une seule étape, ou s'il arrive avec un scénario, des images, des voix ou un montage déjà prêts.
 ---
 
 # Création d'ads vidéo pour Meta
@@ -65,6 +65,7 @@ Pas d'autre modèle sur un échec : on change le prompt, l'image de départ ou l
 ## Démarrer
 
 1. **Reprise** : si un `projet.json` existe pour cette ad, lance `projet.py etat` dans son dossier et reprends là où elle en est. Les décisions notées priment sur ce que tu déduirais.
+   **Travail déjà fait** : s'il arrive avec un scénario, des images, des voix ou un montage, lis aussi « Arriver avec du travail déjà fait », plus bas.
 2. **Sinon, lis le fichier du format** (tableau plus bas), et seulement celui-là : il dit ce que la fiche doit contenir en plus.
 3. **La fiche.** Remplis-la avec ce que l'utilisateur a donné et ce que tu trouves (site de la marque, page du produit, fichiers du projet). Ne demande que ce qui manque vraiment, en une fois :
    - la marque, le produit, ce qu'il change dans la vie de la cible, son vrai rendu (photos, captures) ;
@@ -79,6 +80,30 @@ Pas d'autre modèle sur un échec : on change le prompt, l'image de départ ou l
    ```
    Ajoute `--long-drama` au-delà de 5 min. Écris la fiche dans `fiche.md`, fais-la valider (`projet.py valider fiche "…"`).
 5. **Vérifie les accès**, gratuitement : `python3 $S/acces.py`. Dis tout de suite ce qui manque et l'étape que ça bloque.
+
+## Arriver avec du travail déjà fait
+
+L'utilisateur peut entrer à n'importe quelle étape : avec un scénario, des photos, des voix, un storyboard, un montage. **Ce qu'il apporte est la base, pas un brouillon.** Tu ne le refais pas, et tu ne proposes pas autre chose à la place.
+
+1. **Garde l'original intact** dans `fourni/`, à la racine de l'ad. Les fichiers de travail vont à leur place habituelle (tableau ci-dessous).
+2. **La fiche reste, en court.** Remplis-la depuis ce qu'il apporte, et ne demande que ce qui manque : souvent l'offre, le geste au clic, la cible, la langue. Ces questions partent dans le même message que le bilan du point 3, et il valide les deux ensemble. Le temps de parole se compte (nombre de mots ÷ 2,6) ; les actions muettes s'y ajoutent.
+3. **Relis-le comme le reste**, avec les critères de son étape et les « Toujours ». Puis dis-lui, en une fois :
+   - **ce qui bloque la suite** : un prix, pas d'appel à l'action, deux personnes qui doivent parler dans le même plan, une durée hors de ce qu'il veut, un chiffre ou une étude qu'aucune source ne porte ;
+   - **ce qui coûtera cher** à produire : beaucoup de lieux, de personnages, de plans où l'on parle ;
+   - **trois suggestions au plus**, seulement celles qui changent vraiment l'ad.
+
+   Chaque point cite le passage et propose une solution. Il tranche ; tu n'appliques que ce qu'il accepte.
+4. **Fabrique seulement ce qui manque** pour la suite, puis fais valider l'étape avec ses mots : `projet.py valider <étape> "…"`. Pour une étape d'avant qu'il a passée, ajoute `--saute "fourni par l'utilisateur"`.
+5. **Les garde-fous restent** : le budget, et aucun plan vidéo payant avant un animatique validé (`--derogation` seulement s'il le demande).
+
+| Il arrive avec | Ça devient | Ce qui manque souvent |
+|---|---|---|
+| Un scénario, un script | `textes/final.md`, après la relecture de [2-textes.md](references/2-textes.md) (« Un texte fourni ») | les hooks, une fin qui appelle assez fort, la forme de l'« histoire vraie » |
+| Des photos de personnes, du produit, de lieux | `references/`, nommées comme les autres | les angles et les tenues qui manquent, la fiche de chaque lieu et sa phrase de lumière |
+| Des voix déjà choisies | `audio/voix/`, et chaque `voice_id` noté (`projet.py decision`) | une prise sur la vraie réplique, les balises, la vérification des mots |
+| Un storyboard, des images de plans | `images/`, et `images/decoupage.md` reconstruit depuis elles | les références qu'elles supposent, la bande des sous-titres libre, la zone du 4:5 |
+| Un animatique, un montage | `animatique/` | les voix, le mixage ou les sous-titres s'ils manquent ; puis sa validation, avant toute vidéo payante |
+| Une ad finie, à décliner | `livraison/` | l'étape 7 pour de nouveaux hooks, ou une autre langue |
 
 **Les formats**
 

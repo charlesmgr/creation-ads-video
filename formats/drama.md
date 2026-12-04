@@ -38,6 +38,8 @@ Une bonne histoire ne coche pas toutes les cases. Cherche les trois ou quatre re
 
 ## 2. Trouver l'histoire
 
+**Un scénario fourni par l'utilisateur saute cette section** : voir « Un texte fourni » dans [2-textes.md](../references/2-textes.md). Les ressorts du § 1 servent alors à le relire, pas à le refaire.
+
 1. **Creuse le concept** : l'émotion visée, ce que la cible vit en secret, la personne qui a le plus à perdre, le moment le plus fort qu'il contient, le point de vue que personne n'attend.
 2. **Si le concept contient déjà l'histoire, développe celle-là.** N'en propose pas une autre à sa place.
 3. **S'il laisse l'histoire ouverte, imagines-en trois, vraiment différentes** : pas le même récit avec d'autres prénoms. Change le personnage principal, la nature du conflit, le genre, le point de vue ou l'ordre du récit. **Et la fin** : livré à lui-même, Antigravity termine presque toujours par une étreinte en larmes. Il peut chercher avec toi.
@@ -54,7 +56,7 @@ Une bonne histoire ne coche pas toutes les cases. Cherche les trois ou quatre re
 
 **Les personnages d'abord**, en une page (`textes/bible.md`) : ce que chacun veut, ce qu'il cache, comment il parle, ce qu'il est pour les autres. Plus les lieux, les objets qui reviennent, et ce que le spectateur sait ou ignore à chaque moment. Sous 3 min, dix lignes suffisent.
 
-**Le récit à lire, puis le script.** Le récit se lit d'une traite, comme une nouvelle, en français. Le script vient ensuite, dans la langue de l'ad. Sous 3 min, un seul texte.
+**Le récit à lire, puis le script.** Le récit se lit d'une traite, comme une nouvelle, en français. Le script vient ensuite, dans la langue de l'ad. Sous 3 min, un seul texte. Avec un scénario fourni, pas de récit : la page des personnages se tire de son texte.
 
 **En écrivant**
 - On sait toujours où l'on est, quand, et qui est là. La logique tient : les heures, les âges, les objets, les raisons d'agir.

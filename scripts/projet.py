@@ -2,7 +2,7 @@
 
   projet.py init <dossier> --nom "…" --format drama --duree 90 [--budget 40] [--long-drama]
   projet.py etat
-  projet.py valider <étape> "<les mots de l'utilisateur>" [--saute "raison"]     --saute : il a demandé de passer une étape d'avant
+  projet.py valider <étape> "<les mots de l'utilisateur>" [--saute "raison"]     --saute : il a passé une étape d'avant (demande, ou travail fourni)
   projet.py refuser <étape> "<ce qu'il a relevé>" [--vu]     --vu : la review l'avait déjà signalé
   projet.py review <étape> "<verdict de ma review, défauts corrigés>"
   projet.py decision "<décision>"
@@ -32,7 +32,7 @@ if a.cmd == 'init':
     d = Path(a.dossier)
     if (d / 'projet.json').exists():
         c.stop(f'{d}/projet.json existe déjà')
-    for n in ('textes', 'references', 'images', 'audio', 'animatique', 'video', 'validations', 'livraison'):
+    for n in ('fourni', 'textes', 'references', 'images', 'audio', 'animatique', 'video', 'validations', 'livraison'):
         (d / n).mkdir(parents=True, exist_ok=True)
     budget = a.budget or (250.0 if a.long_drama else 40.0)
     p = {'nom': a.nom, 'format': a.format, 'duree_s': a.duree, 'cree': quand, 'budget': budget, 'plafond_animatique': 3.0,
