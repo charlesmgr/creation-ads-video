@@ -1,12 +1,13 @@
 """Page de validation des visages : la première de l'étape 3. Tous les personnages sur une seule page ; pour chacun, ses visages
-candidats (GPT et Antigravity). L'utilisateur valide un visage d'un clic, ou répond « Aucun ne convient » et dit pourquoi.
+candidats, faits par GPT. L'utilisateur valide un visage d'un clic, ou répond « Aucun ne convient » et dit pourquoi.
 Rien n'est validé d'avance.
   valider_visages.py <visages.json> [--sans-ouvrir] [--port N]
 visages.json : {"titre": "Les visages", "personnages": [
   {"id": "marie", "nom": "Marie", "detail": "45 ans, aide-soignante, épuisée", "remarque": "(tour suivant) ses mots du tour d'avant",
-   "candidates": [{"id": "marie-gpt1", "fichier": "references/visages/marie-gpt1.png", "outil": "GPT",
+   "candidates": [{"id": "marie-1", "fichier": "references/visages/marie-1.png",
                    "note": "le plus ordinaire, peau vraie", "preferee": true},
-                  {"id": "marie-agy1", "fichier": "references/visages/marie-agy1.png", "outil": "Antigravity"}, …]}, …]}
+                  {"id": "marie-2", "fichier": "references/visages/marie-2.png"}, …]}, …]}
+("outil" est facultatif : un badge sur l'image.)
 Chemins relatifs au dossier de l'ad. À lancer en arrière-plan : le script se termine quand l'utilisateur clique « Envoyer »,
 puis affiche ses choix. Le détail est dans validations/<nom>.reponses.json."""
 import argparse, json

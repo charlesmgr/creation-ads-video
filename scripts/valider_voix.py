@@ -2,7 +2,7 @@
 L'utilisateur choisit une voix d'un clic, ou répond « Aucune ne convient » et dit pourquoi. Rien n'est choisi d'avance.
   valider_voix.py <voix.json> [--sans-ouvrir] [--port N]
 voix.json : {"titre": "Les voix", "roles": [
-  {"id": "marie", "nom": "Marie", "detail": "45 ans, épuisée, garde tout pour elle", "photo": "references/marie-portrait.png",
+  {"id": "marie", "nom": "Marie", "detail": "45 ans, épuisée, garde tout pour elle", "photo": "references/marie-visage.png",
    "replique": "sa vraie réplique, celle des candidates", "remarque": "(tour suivant) ses mots du tour d'avant",
    "candidates": [{"id": "marie-claire", "nom": "Claire", "fichier": "audio/voix/marie-claire.mp3", "voice_id": "…",
                    "note": "grave, posée, 2,6 mots/s", "preferee": true}, …]}, …]}

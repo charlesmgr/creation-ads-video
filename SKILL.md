@@ -51,7 +51,7 @@ N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à so
 | Pour | Outil | Script |
 |---|---|---|
 | Écrire les textes | Antigravity, modèle Neon, effort high | `ecrire.py` |
-| Les images | Codex CLI (Sunburst), 0 $ ; Antigravity en plus pour les visages | `image.py` |
+| Les images | Codex CLI (Sunburst), 0 $ | `image.py` |
 | La seconde paire d'yeux | Codex CLI, 0 $ | `relire.py` |
 | Voix, musique, bruitages | ElevenLabs en API directe (`eleven_v4`, `music_v2_5`) | `eleven.py` |
 | Les plans muets | Kling v4 en 720p | `kling.py` |
@@ -59,7 +59,7 @@ N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à so
 | Écouter un son | juges audio | `juge_audio.py` |
 | Transcrire | Whisper, en local | `transcrire.py` |
 | Mixer, sous-titrer, monter, contrôler | ffmpeg en local (Remotion si besoin) | `mixer.py`, `blocs.py`, `sous_titres.py`, `carton.py`, `monter.py`, `master.sh`, `controle.py`, `planche.py` |
-| Faire valider | trois pages locales : les visages, les voix, les assets | `valider_visages.py`, `valider_voix.py`, `valider_assets.py` |
+| Faire valider | des pages locales : les visages, les voix, les assets ; et où on en est | `valider_visages.py`, `valider_voix.py`, `valider_assets.py`, `suivi.py` |
 
 Pas d'autre modèle sur un échec : on change le prompt, l'image de départ ou le plan. Seedance seulement si l'utilisateur le demande. Le détail des accès et des tarifs : [references/acces.md](references/acces.md).
 
@@ -150,10 +150,10 @@ Lis le fichier d'une étape quand tu y arrives, pas avant.
 
 Des pages locales, chacune lancée en arrière-plan : l'utilisateur voit tout sur une seule page. Quand il clique « Envoyer », la page se ferme et le script affiche ses réponses (le détail est dans `validations/`). **Les visages et les voix se choisissent ; tout le reste est validé d'avance, et il n'invalide que ce qui ne va pas.**
 
-- **Les visages**, la toute première validation de l'étape 3, seule : `valider_visages.py`. Pour chaque personnage, ses visages candidats, par GPT et par Antigravity, en grand. Il valide un visage d'un clic, ou répond « Aucun ne convient » et dit ce qui ne va pas. Rien n'est validé d'avance, et rien d'autre ne se génère avant.
+- **Les visages**, en phase 1 de l'étape 3, en même temps que les autres assets : `valider_visages.py`. Pour chaque personnage, quatre visages candidats, par GPT, en grand. Il valide un visage d'un clic, ou répond « Aucun ne convient » et dit ce qui ne va pas. Rien n'est validé d'avance.
 - **Les voix** : `valider_voix.py`. Un bloc par personnage : sa photo, sa vraie réplique, ses voix candidates, ta préférée marquée. Il choisit une voix d'un clic, ou répond « Aucune ne convient » et dit ce qui manque. Rien n'est choisi d'avance.
-- **Les assets** : `valider_assets.py`. Les personnages dans leurs tenues sur leur page à eux, avec le visage validé en incrustation ; puis, sur d'autres pages, les lieux, les objets, les images des plans, plans vidéo, musiques, ambiances, bruitages, groupés et en grand, la référence en incrustation ; un clic ouvre en plein écran. **Tout est validé par défaut** : il invalide ce qui ne va pas et écrit le problème.
-- **Ensuite** : refais seulement ce qu'il a invalidé, et cherche d'autres voix pour les rôles sans voix, en partant de ses mots. Range la version refusée dans un dossier `archives/` ; la nouvelle reprend son chemin. Repasse la review, puis remontre seulement ceux-là, avec `avant` (la version refusée) et `remarque` (ses mots) : il compare d'un coup d'œil. Note ses mots : `projet.py refuser <étape> "…"`, puis `valider` quand tout passe.
+- **Les assets** : `valider_assets.py`. En phase 1, avec les visages : les lieux, les objets, les écrans, la musique, les ambiances, les bruitages. En phase 2, quand visages et lieux sont validés : les personnages dans leurs tenues, sur leur page à eux, le visage validé en incrustation. Plus tard, sur d'autres pages : les images des plans, les plans vidéo. Groupés et en grand, la référence en incrustation ; un clic ouvre en plein écran. **Tout est validé par défaut** : il invalide ce qui ne va pas et écrit le problème.
+- **Ensuite, la boucle** : `suivi.py` dit ce qui est validé, à refaire (avec ses mots), en attente, et les images périmées (faites depuis une référence qui a changé). Refais seulement ce qu'il a refusé, avec GPT : range la version refusée dans `archives/`, la nouvelle reprend son chemin. Repasse la review, puis rouvre la page avec seulement ceux-là, avec `avant` (la version refusée) et `remarque` (ses mots). Jusqu'à « Tout est validé. ». Note ses mots : `projet.py refuser <étape> "…"`, puis `valider` quand tout passe. Le détail : [3-references.md](references/3-references.md), « La boucle de validation ».
 - **Les textes** : un texte qui se lit d'une traite, sans tableau ni commentaire autour.
 - **L'animatique et les rendus** : le fichier, ouvert pour lui, plus une phrase.
 

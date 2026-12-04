@@ -3,10 +3,10 @@ Tout est validé par défaut. L'utilisateur invalide ce qui ne va pas et écrit 
 Un clic sur une image ou une vidéo l'ouvre en plein écran (référence et version d'avant à côté, ← → pour passer à la suivante).
   valider_assets.py <assets.json> [--sans-ouvrir] [--port N]
 assets.json : {"titre": "Les références", "elements": [
-  {"id": "marie-portrait", "groupe": "Personnages", "titre": "Marie, portrait", "fichier": "references/marie-portrait.png",
+  {"id": "marie-bistrot", "groupe": "Marie", "titre": "Marie au bistrot", "fichier": "references/personnages/marie-bistrot.png",
    "type": "image|video|audio" (facultatif : déduit de l'extension), "reference": "…" (facultatif, montrée en incrustation),
    "note": "la phrase du plan, ce qu'il faut regarder…",
-   "avant": "references/archives/marie-portrait-v1.png" (tour suivant : la version refusée), "remarque": "ses mots du tour d'avant"}, …]}
+   "avant": "references/personnages/archives/marie-bistrot-v1.png" (tour suivant : la version refusée), "remarque": "ses mots du tour d'avant"}, …]}
 Une simple liste d'éléments est acceptée aussi. Chemins relatifs au dossier de l'ad. À lancer en arrière-plan : le script se termine
 quand l'utilisateur clique « Envoyer », puis affiche ce qui est à refaire. Le détail est dans validations/<nom>.reponses.json."""
 import argparse, json
