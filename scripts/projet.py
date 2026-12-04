@@ -35,7 +35,8 @@ if a.cmd == 'init':
     for n in ('fourni', 'textes', 'references', 'images', 'audio', 'animatique', 'video', 'validations', 'livraison'):
         (d / n).mkdir(parents=True, exist_ok=True)
     budget = a.budget or (250.0 if a.long_drama else 40.0)
-    p = {'nom': a.nom, 'format': a.format, 'duree_s': a.duree, 'cree': quand, 'budget': budget, 'plafond_animatique': 3.0,
+    drama = a.long_drama or a.format.lower().startswith('drama')  # un drama : 10 $ jusqu'à l'animatique, 3 $ sinon
+    p = {'nom': a.nom, 'format': a.format, 'duree_s': a.duree, 'cree': quand, 'budget': budget, 'plafond_animatique': 10.0 if drama else 3.0,
          'etapes': {e: {'statut': 'à faire'} for e in c.ETAPES}, 'decisions': [], 'journal': [], 'depenses': []}
     (d / 'projet.json').write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding='utf-8')
     print(f"{d} prêt : budget {budget:.0f} $, dont {p['plafond_animatique']:.0f} $ au plus jusqu'à l'animatique")

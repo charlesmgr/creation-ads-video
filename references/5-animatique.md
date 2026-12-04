@@ -21,7 +21,7 @@ bash $S/master.sh animatique/brut.mp4 animatique/animatique-9x16.mp4
 python3 $S/controle.py animatique/animatique-9x16.mp4 --format 9x16
 ```
 
-**Budget : 3 $ d'API au plus depuis le début de l'ad**, essais de voix et musique compris. Ni Kling ni HeyGen à ce stade. Si un plan ne peut vraiment pas se juger en fixe (le hook, souvent), demande à l'utilisateur, puis passe `--derogation "ses mots"`.
+**Budget : 3 $ d'API au plus depuis le début de l'ad, 10 $ pour un drama**, essais de voix et musique compris. Ni Kling ni HeyGen à ce stade. Si un plan ne peut vraiment pas se juger en fixe (le hook, souvent), demande à l'utilisateur, puis passe `--derogation "ses mots"`.
 
 ## Les critères de la review
 
