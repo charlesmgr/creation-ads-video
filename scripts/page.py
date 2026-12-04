@@ -1,4 +1,4 @@
-"""Socle des deux pages de validation (valider_voix.py, valider_assets.py).
+"""Socle des pages de validation (valider_visages.py, valider_voix.py, valider_assets.py).
 Un serveur local : il n'écoute que 127.0.0.1, ne sert que les fichiers de la page, enregistre chaque réponse au fil de l'eau
 dans validations/<nom>.reponses.json, et s'arrête quand l'utilisateur clique « Envoyer »."""
 import html as h, json, mimetypes, re, threading, time, webbrowser
