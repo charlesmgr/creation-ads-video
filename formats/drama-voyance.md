@@ -27,6 +27,7 @@ Ce n'est ni un passage de l'histoire, ni une vendeuse glissée dans le récit. C
 - Puis **trois à cinq prédictions précises**, chacune avec une image : « Je vois un gâteau avec quatre-vingts bougies. Ce soir-là, la maîtresse de votre mari sera assise à votre place. Quand il lèvera son verre, levez-vous. »
   - L'une peut sembler fausse un moment (« Le jour où il croira avoir gagné… »).
   - L'une peut pousser l'héroïne à agir (« Écrivez-lui ce soir »).
+  ATTENTION : Les prédictions précises ne doivent pas faire fake. Précis veut dire réaliste, si la prédiction fait vraiment trop "grosse" pour être vraie, le réalisme de la vidéo risque d'être entaché. Il est important que ce soit amené de manière très intelligente pour être impressionant sans paraitre fake.
 - **Une dernière reste ouverte** pour la fin : « un homme, avant le printemps ».
 
 **Les échos.** Chaque prédiction revient au moment où elle se réalise, **mot pour mot**, dans sa voix, coupée dans la même prise que la séance. Au pic, l'héroïne : « Elena me l'avait dit. Mot pour mot. » Dans une autre langue, on traduit la séance d'abord, puis on découpe les échos dedans. On ne les retraduit jamais à part.
@@ -37,9 +38,11 @@ Ce n'est ni un passage de l'histoire, ni une vendeuse glissée dans le récit. C
 
 **Où on la voit** : seulement dans son décor et son live (la séance, les échos, la fin, sa vente).
 
+(ATTENTION : tous ceci sont des exemples qu'il faut évidemment adapter a chaque contexte de vidéo)
+
 ## 2. La fin : la vendre avant que la tension retombe
 
-Charles, 12/11/2026 : « C'est la ending, donc les gens vont décrocher, on devrait mieux vendre Elena, plus rapidement, plus farouchement. » Dans la première fin de BELLE-MÈRE, l'offre arrivait 43 s après le carton. Dans la fin refaite, elle arrive à 29 s.
+C'est la ending, donc les gens vont décrocher, on devrait mieux vendre Elena, plus rapidement, plus farouchement. Dans la première fin de BELLE-MÈRE, l'offre arrivait 43 s après le carton. Dans la fin refaite, elle arrive à 29 s.
 
 Après le carton « QUELQUES MOIS PLUS TARD », deux scènes, dans cet ordre (environ 75 s en tout) :
 
