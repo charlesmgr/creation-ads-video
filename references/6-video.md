@@ -73,6 +73,7 @@ Aucun temps mort, aucune phrase lente. Resserre les blancs, coupe chaque clip av
 - **Un style par personne qui parle**, gardé d'un bout à l'autre. Contraste fort, aucune couleur néon, jamais la couleur du décor du plan.
 - **Calés sur la voix au mot près**, à partir des heures de `transcrire.py`, par `blocs.py`. Un sous-titre apparaît avec son premier mot et part avec le dernier.
 - Un visage ou un objet important passe avant : déplace la cartouche pour ce bloc (`"bas"`).
+- **Aucun tiret dans les sous-titres**, ni dans le hook : ni —, ni –, ni - en début de réplique, entre deux mots ou entre deux nombres. À la place, une virgule, un point, ou rien (« 20 à 30 ans », pas « 20-30 ans »). Le trait d'union d'un mot composé (« peut-être », « est-ce ») reste. `blocs.py` remplace ceux de la transcription, et `sous_titres.py` refuse un cartouche qui en a encore (un bloc écrit à la main, un hook).
 - **Les textes à l'écran** (carton, document, notification) suivent la vitesse de lecture : environ 24 caractères par seconde, 0,7 s au moins par ligne, jamais coupés avant la fin.
 
 ## Les deux formats
@@ -91,7 +92,7 @@ Aucun temps mort, aucune phrase lente. Resserre les blancs, coupe chaque clip av
 - [ ] Aucune bouche qui parle sans voix, aucune voix sans la bonne bouche ; lip-sync juste.
 - [ ] Rien de figé plus d'1,5 s sans que ce soit voulu ; aucun temps mort ; aucun ralenti non voulu.
 - [ ] Voix claires, au même niveau ; musique et ambiance sous elles ; aucun trou de son.
-- [ ] Sous-titres justes, calés, lisibles, sans rien cacher d'important, dans les deux formats.
+- [ ] Sous-titres justes, calés, lisibles, sans tiret, sans rien cacher d'important, dans les deux formats.
 - [ ] Aucun prix. La fin appelle à l'action, à l'oral et à l'écrit.
 - [ ] Le film colle à l'animatique validé, ou l'écart est dit.
 

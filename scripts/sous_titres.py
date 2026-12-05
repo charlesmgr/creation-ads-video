@@ -5,7 +5,8 @@ blocs.json : {"styles": {"marie": {"fond": "#FFFFFF", "texte": "#111111", "mot":
                         {"style": "marie", "debut": 4.3, "fin": 6.0, "texte": "Je n'ai rien signé, moi.", "mots": [{"m": "Je", "d": 4.36, "f": 4.5}, …]}]}
 - bas : hauteur du CENTRE du cartouche depuis le bas de l'image (0.40 par défaut, dans les deux formats). - separees : un cartouche par ligne.
 - fond absent : texte nu, réservé à la mention « histoire vraie » ({"texte": "#FFFFFF", "taille": 40, "bas": 0.24}).
-- mot : couleur du mot dit (facultatif, demande « mots »). - police : chemin .ttf/.ttc, index : graisse dans le .ttc. Une ligne trop longue est coupée en 2 lignes équilibrées ; 3 lignes ou plus = refus."""
+- mot : couleur du mot dit (facultatif, demande « mots »). - police : chemin .ttf/.ttc, index : graisse dans le .ttc. Une ligne trop longue est coupée en 2 lignes équilibrées ; 3 lignes ou plus = refus.
+Pas de tiret dans un cartouche (—, –, ou - hors d'un mot composé) : refus, avec la liste des cartouches à corriger."""
 import argparse, json, re, subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -13,6 +14,9 @@ import commun as c
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('blocs'); ap.add_argument('sortie'); ap.add_argument('--format', choices=['9x16', '4x5'], required=True); ap.add_argument('--duree', type=float, required=True); ap.add_argument('--apercu')
 a = ap.parse_args(); W, H = 1080, {'9x16': 1920, '4x5': 1350}[a.format]; FPS = 25; N = round(a.duree * FPS); d = json.loads(Path(a.blocs).read_text(encoding='utf-8')); alertes = []
+tirets = [f"{b.get('debut', 0):.2f} s : « {' / '.join(b.get('lignes') or [b.get('texte', '')])} »" for b in d.get('blocs', [])
+          if c.TIRET.search(' '.join((b.get('lignes') or [b.get('texte', '')]) + [m['m'] for m in b.get('mots', [])]))]
+if tirets: c.stop('pas de tiret dans les sous-titres : une virgule, un point ou rien à la place (le trait d\'union de « peut-être » reste).\n  ' + '\n  '.join(tirets))
 PETITS = {'le', 'la', 'les', 'de', 'des', 'du', 'un', 'une', 'et', 'à', 'a', 'the', 'of', 'to', 'and', 'in', 'my', 'que', 'qui', 'ne', 'je', 'i', 'il', 'elle'}
 
 

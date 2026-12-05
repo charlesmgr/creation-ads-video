@@ -33,7 +33,7 @@ N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à so
 6. **Jamais un prix, ni dit ni écrit** : il change selon les pays.
 7. **La fin appelle très fort à l'action** : on sait quoi faire, et on en a envie.
 8. **Dès qu'on raconte une histoire, l'ad porte la notion d'« histoire vraie »** (texte, phrase ou carton), parce qu'elle fait monter la tension. Exception : le docu et les formats qui ne racontent pas une histoire.
-9. **Les sous-titres sont en cartouche**, grands, à 40 % du bas, calés sur la voix, un style par personne, jamais néon, jamais de la couleur du décor.
+9. **Les sous-titres sont en cartouche**, grands, à 40 % du bas, calés sur la voix, un style par personne, jamais néon, jamais de la couleur du décor, jamais de tiret.
 10. **Le hook est ultra puissant.** Tous les moyens sont bons : une scène violente, un plan qui n'existe nulle part ailleurs dans l'ad.
 
 **La méthode**

@@ -3,14 +3,25 @@
 - debut : instant du film où commence la piste de voix ; entree : secondes coupées au début de cette piste ; fin : instant du film où la personne suivante prend l'image.
 - max : caractères par cartouche (2 lignes). Coupe à la ponctuation, sinon au sens, jamais après un petit mot, jamais un mot seul.
 Rejouer la commande remplace les cartouches de cette réplique. Le style doit exister dans blocs.json ("styles"), sinon il est créé en blanc : choisir ensuite ses couleurs.
-Le texte suit la transcription : relire les noms propres et les nombres contre le script."""
+Le texte suit la transcription : relire les noms propres et les nombres contre le script.
+Pas de tiret dans les sous-titres : un tiret de la transcription devient une virgule sur le mot d'avant, ou disparaît en début de réplique."""
 import argparse, json, re
 from pathlib import Path
+import commun as c
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('mots'); ap.add_argument('blocs'); ap.add_argument('--style', required=True); ap.add_argument('--debut', type=float, required=True)
 ap.add_argument('--entree', type=float, default=0); ap.add_argument('--fin', type=float); ap.add_argument('--max', type=int, default=34); a = ap.parse_args()
 PETITS = set('avec sans chez comme mais donc si quand with without but if from le la les l de des du d un une et ou à a au aux en dans sur par pour que qui ne je tu il elle on nous vous ils elles mon ma mes ton ta tes son sa ses ce cette ces se me te y the of to and in on at my your his her a an i is el los las y un una der die das und ein eine il lo gli e di che o os as e um uma'.split())
 mots = [m for m in json.loads(Path(a.mots).read_text(encoding='utf-8'))['mots'] if m['d'] >= a.entree - 0.05]
+propres = []
+for m in mots:      # pas de tiret : « Marc — mon mari — a signé » devient « Marc, mon mari, a signé »
+    w = re.sub(r'(\d)\s*[-—–]\s*(\d)', r'\1 à \2', m['m'])      # 20-30 ans : 20 à 30 ans
+    w = re.sub(r'([.,!?;:…])\s*,', r'\1', c.TIRET.sub(', ', w).replace(' ,', ','))
+    avant = w.startswith(',')
+    w = re.sub(r'\s+', ' ', w.lstrip(', ')).strip()
+    if avant and propres and not re.search(r'[.,!?;:…»"]$', propres[-1]['m']): propres[-1]['m'] += ','
+    if w: propres.append({**m, 'm': w})
+mots = propres
 t = lambda s: round(s - a.entree + a.debut, 3)
 L = lambda g: len(' '.join(m['m'] for m in g))
 petit = lambda m: re.sub(r'\W', '', m['m'].lower()) in PETITS and not re.search(r'[.,!?;:…]$', m['m'])

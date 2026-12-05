@@ -1,8 +1,10 @@
 """Socle des scripts : clés lues à l'exécution (jamais affichées), appels HTTP, état du projet et enveloppe de budget."""
-import contextlib, fcntl, json, os, subprocess, sys, time, urllib.error, urllib.request
+import contextlib, fcntl, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
+# Pas de tiret dans les sous-titres : —, –, ou un - qui n'est pas entre deux lettres (le trait d'union de « peut-être » reste).
+TIRET = re.compile(r'[—–‒―]|(?<![^\W\d_])-|-(?![^\W\d_])')
 CONF = Path(os.environ.get('CREA_ADS_CONF') or Path.home() / '.config/creation-ads-video')
 
 
