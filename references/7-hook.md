@@ -54,3 +54,4 @@ Invente l'angle depuis l'histoire et le produit. Ceux-ci ne sont ni une liste à
 - [ ] L'ad répond à la question ouverte, et le raccord avec la suite est fluide.
 - [ ] La cartouche et la première image diffèrent des ads précédentes de la marque.
 - [ ] Un hook tiède est remplacé, même s'il est juste.
+- [ ] Un drama : le hook tease sans révéler la chute ([formats/drama.md](../formats/drama.md) § 4). Un hook poussé plus loin en dit souvent plus : refais le test.

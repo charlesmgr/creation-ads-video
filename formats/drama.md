@@ -73,7 +73,8 @@ Une bonne histoire ne coche pas toutes les cases. Cherche les trois ou quatre re
 
 Les deux sont des « Toujours ». Leur forme est libre.
 
-- **Le hook** : le moment le plus fort de l'histoire, une image qui n'existe nulle part ailleurs, une phrase impossible à laisser passer, une scène violente. Il peut ouvrir sur le pic puis revenir en arrière, ou commencer au début si le début est le plus fort.
+- **Le hook** : le moment le plus fort de l'histoire, une image qui n'existe nulle part ailleurs, une phrase impossible à laisser passer, une scène violente. Il peut ouvrir sur le pic, coupé avant qu'il bascule, puis revenir en arrière, ou commencer au début si le début est le plus fort.
+- **L'intro tease, elle ne spoile pas.** Elle donne une raison de rester, pas la fin de l'histoire. Elle peut montrer le danger, la crise, l'enjeu, la question, un bout de la scène forte coupé avant son issue. Elle ne révèle jamais une grande partie de la chute : ni qui gagne, ni le retournement, ni comment ça finit, ni la révélation finale. Le spectateur doit sentir qu'il va se passer quelque chose de fort, sans savoir quoi. Par exemple, « Le jour du vote, il souriait encore. » tease ; « Son propre cousin l'a trahi au vote. » spoile. Dis-le dans le brief des hooks, et refais le test à l'étape 7, quand le hook est poussé plus loin.
 - **L'« histoire vraie »** : un texte discret pendant le hook, un carton de cinéma (« CECI EST UNE HISTOIRE VRAIE. »), une phrase du narrateur, une date et un lieu. Choisis la forme qui fait le plus monter la tension dans cette histoire.
 - **Pour les fabriquer** : un texte sans fond est un style sans `fond` dans `blocs.json`, plus petit, sous la bande des sous-titres (`"taille": 40, "bas": 0.24`). C'est la seule exception à la cartouche. Un carton plein écran : `carton.py`.
 
@@ -117,6 +118,7 @@ Les 3 $ de préproduction peuvent manquer sur un long drama (beaucoup de voix, p
 La review juge si l'histoire passionne, pas si elle suit un plan. Un agent qui n'a rien lu d'autre lit le récit (plus tard, voit l'animatique), et répond scène par scène.
 
 - [ ] Après chaque scène, il dit ce qu'il veut savoir. S'il ne veut rien savoir, la scène est à reprendre.
+- [ ] Après l'intro seule (le hook et les premières secondes), il dit ce qu'il attend et comment ça finira selon lui. S'il devine la chute, le retournement ou qui gagne, l'intro en dit trop.
 - [ ] Il dit où il aurait décroché, et à quel moment il a ressenti quelque chose.
 - [ ] Il dit ce qu'il avait deviné. Le moment fort l'a surpris, et il le trouve logique.
 - [ ] Il décrit le personnage principal comme une vraie personne : ce qu'elle veut, ce qu'elle risque, ce qu'elle a choisi.
