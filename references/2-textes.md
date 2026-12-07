@@ -4,7 +4,7 @@ On livre un texte qui se lit d'une traite, 5 à 10 hooks, et la fin. Antigravity
 
 ## Le déroulé
 
-1. **Le brief** (`textes/brief-1.md`). Antigravity ne sait rien et ne se souvient de rien : chaque tour reçoit un brief complet. Mets-y la fiche, les trois ou quatre ressorts du format qui portent ce texte (jamais toute la liste, ni un minutage), la question de l'histoire et celle que le spectateur emporte au clic, la durée et le nombre de mots, les faits autorisés, deux ou trois phrases dans le ton voulu, et ce que tu attends en sortie.
+1. **Le brief** (`textes/brief-1.md`). Antigravity ne sait rien et ne se souvient de rien : chaque tour reçoit un brief complet. Mets-y la fiche, les trois ou quatre ressorts du format qui portent ce texte (jamais toute la liste, ni un minutage), la question de l'histoire et celle que le spectateur emporte au clic, la durée et le nombre de mots, les faits autorisés, le temps de base du récit et l'emploi des autres temps (« La langue », plus bas), deux ou trois phrases dans le ton voulu, et ce que tu attends en sortie.
 2. `python3 $S/ecrire.py textes/brief-1.md textes/v1.md`, en arrière-plan (parfois plus de 10 min).
 3. **Deux lectures séparées** : la tienne, et celle de Codex (`relire.py consigne.md validations/texte-v1 --texte textes/v1.md`). Chacune annote, phrase citée à l'appui. Tu tries : garde ce qui sert l'ad, écarte le reste.
 4. **Le tour suivant** : le brief, le texte, les annotations retenues. Antigravity réécrit lui-même. Deux ou trois tours suffisent ; s'il tourne en rond, c'est le brief ou le concept qui cloche.
@@ -22,7 +22,8 @@ Une seule incohérence suffit pour que le spectateur ne croie plus à rien : un 
 - deux phrases qui se contredisent ;
 - un fait, une décision ou un changement de camp sans cause ;
 - une chose plantée qui ne revient jamais (des relevés trouvés, puis oubliés), ou qui revient sans avoir été plantée ;
-- un passage que le lecteur à froid comprend de travers.
+- un passage que le lecteur à froid comprend de travers ;
+- un temps qui change sans raison : deux temps de base pour les mêmes faits, un événement à l'imparfait, un avant raconté sans plus-que-parfait (« La langue », plus bas).
 
 Le reste (une héroïne passive, une scène molle) n'en est pas : il va aux annotations du tour suivant (« Le déroulé », point 4), pas dans cette boucle.
 
@@ -43,6 +44,7 @@ Elle sert à tous les tours.
 - **Les lieux et les objets** : où est chacun ; l'état de chaque objet (perdu, rendu, cassé) et qui l'a.
 - **Les noms et la façon de parler** : les prénoms, les liens, qui tutoie qui ; deux prénoms qui se confondent à l'oreille.
 - **Ce qui est planté, et où ça paie** : chaque promesse, prédiction ou détail montré. Les phrases miroirs et les échos, mot pour mot.
+- **Les temps des verbes** : le temps de base de chaque couche (le récit, le retour à aujourd'hui, les répliques) ; chaque changement, avec sa phrase et sa raison.
 - **Les métiers** : les gestes de la loi, de la médecine, de l'entreprise, dans le bon ordre et avec les bons mots. Ceux du pays où se passe l'histoire ; s'il n'est pas dit, ceux du pays de l'ad.
 
 Dans une drama, le registre est un fichier à part. Il reprend la bible (`textes/bible.md`) et la précise scène par scène.
@@ -87,7 +89,7 @@ Puis `python3 $S/ecrire.py textes/brief-v3.md textes/v3.md` : le texte va dans `
 
 Le script est le texte dans la langue de l'ad, celui que les voix disent. Au-delà de 3 min, il part du récit validé ; en dessous, le texte unique est déjà le script. Il passe la boucle de cohérence avec deux familles en plus :
 - **la fidélité au récit**, quand il en a un : chaque événement, chaque fait, chaque phrase miroir, chaque écho mot pour mot ; rien d'inventé, rien de perdu. Seuls changent les mots qui ne se disent pas dans cette langue ;
-- **ce que seul un script montre** : qui est à l'image, où, et ce qu'il tient ; qui parle à qui ; une voix et une balise pour chaque réplique ; le même temps de récit partout.
+- **ce que seul un script montre** : qui est à l'image, où, et ce qu'il tient ; qui parle à qui ; une voix et une balise pour chaque réplique ; les temps justes dans cette langue, sans changement que le récit n'a pas.
 
 Le registre du récit sert au script. Le brief de correction donne à Antigravity le récit validé, le script et la liste.
 
@@ -118,7 +120,15 @@ Son texte remplace l'écriture : pas de brief pour l'histoire, pas d'autres hist
 - **Le test de chaque phrase : est-ce qu'une vraie personne dirait ça, à voix haute, dans cette situation ?** Sinon, elle saute.
 - Des gens précis, avec leur façon de parler. Des gestes qu'on ferait vraiment.
 - Pas de tics d'IA : « ce n'est pas X, c'est Y », « pas de X, pas de Y, juste Z », les listes de trois adjectifs, les phrases-slogans en rafale, les questions rhétoriques à la chaîne, « et le plus fou, c'est que… ».
-- Des phrases cousues entre elles, un seul temps de récit, des détails concrets (« la première nuit entière depuis mars »).
+- Des phrases cousues entre elles, des détails concrets (« la première nuit entière depuis mars »).
+- **Les temps, justes et tenus du début à la fin.** On n'alterne jamais au hasard entre passé simple, passé composé, imparfait et présent. Le texte choisit un temps de base pour raconter, et chaque autre temps a son emploi :
+  - **le temps de base** porte les événements, ce qui arrive et fait avancer. Ce qui se dit à voix haute raconte au passé composé ou au présent. Le passé simple sonne écrit : il va au récit qui se lit comme une nouvelle, ou à un conteur, et alors pour tous les événements ;
+  - **l'imparfait** porte le décor, les états, les habitudes, ce qui dure ; jamais l'action qui fait avancer (« Il signait. » pour « Il a signé. ») ;
+  - **le plus-que-parfait** dit ce qui était arrivé avant le moment raconté (« tout ce qu'elle m'avait annoncé est arrivé ») ; dans un récit au présent, c'est le passé composé ;
+  - **le conditionnel** dit l'avenir vu du passé (« elle m'a dit qu'il viendrait ») et ce qui n'a pas eu lieu (« j'aurais signé ») ;
+  - **les répliques** sont au temps de celui qui parle, dans sa scène : ce n'est pas un changement.
+
+  Changer de temps de base demande une raison qu'on entend : le narrateur revient à aujourd'hui (« Aujourd'hui, je… »), un souvenir s'annonce, le présent saisit le pic exprès. Jamais deux temps de base pour les mêmes faits. Dans une autre langue, la même rigueur avec ses temps à elle (en allemand, le Perfekt à l'oral ; en espagnol, l'indefinido et l'imperfecto à leur place) : le lecteur natif les vérifie.
 - Écrit directement dans la langue de l'ad, et relu par un lecteur qui se place en natif du pays, à l'âge de la cible. N'exclus personne sans raison : on parle à la situation que vit une grande part de la cible.
 
 **La durée**
@@ -148,6 +158,7 @@ Si l'appel de fin est le moment le plus tiède du texte, il se réécrit.
 
 - [ ] Lu à froid, le lecteur raconte l'histoire sans erreur et sait ce qu'on vend.
 - [ ] Chaque phrase passe à voix haute ; aucun tic d'IA.
+- [ ] Les temps sont justes et tenus : un temps de base, chaque autre temps à son emploi, aucun changement sans raison qu'on entende.
 - [ ] Chaque réaction a sa cause, chaque fait montré a sa raison.
 - [ ] Zéro incohérence : un tour complet de « La cohérence » n'a rien trouvé (le temps, les chiffres, qui sait quoi, les raisons d'agir, les lieux et les objets, les noms, les échos). Le script est fidèle au récit validé.
 - [ ] Le produit compte vraiment dans ce qui arrive.
