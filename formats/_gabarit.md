@@ -17,7 +17,7 @@ Ces règles priment sur les fichiers d'étapes, pas sur les « Toujours » de SK
 <Qui parle et comment. Le style. Les sous-titres s'ils diffèrent.>
 
 ## Fabriquer
-<Ce qui change dans les sept étapes : outils, lots, coût.>
+<Ce qui change dans les huit étapes : outils, lots, coût.>
 
 ## Histoire vraie
 <Oui ou non, et sous quelle forme.>

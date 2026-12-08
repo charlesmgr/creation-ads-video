@@ -38,9 +38,9 @@ N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à so
 
 **La méthode**
 
-11. **Sept étapes, chacune relue par toi puis validée par l'utilisateur.** Rien ne passe sans son accord.
+11. **Huit étapes, chacune relue par toi puis validée par l'utilisateur.** Rien ne passe sans son accord.
 12. **Le scénario et le script sont parfaitement cohérents avant d'être montrés.** Tu les relis pour trouver chaque incohérence, Antigravity les corrige, et la boucle recommence jusqu'à zéro ([2-textes.md](references/2-textes.md), « La cohérence »). Les temps en font partie : un temps de base tenu, chaque autre temps à son emploi, jamais une alternance au hasard entre passé simple, passé composé, imparfait et présent ([2-textes.md](references/2-textes.md), « La langue »).
-13. **Aucun plan vidéo payant avant la validation de l'animatique.** Les scripts le refusent.
+13. **Aucun visuel avant la validation du scénario enrichi, aucun plan vidéo payant avant celle de l'animatique.** Le scénario enrichi précise chaque lieu, chaque plan, chaque émotion ([3-decoupage.md](references/3-decoupage.md)). Les scripts le refusent.
 14. **Le budget** : 40 $ par ad, tous appels d'IA confondus, dont 3 $ au plus jusqu'à l'animatique (10 $ pour un drama) ; 250 $ pour un long drama. S'il en faut plus, demande l'enveloppe **avant** de commencer. Le coût s'annonce avant chaque étape payante, et l'accord vaut pour la liste montrée.
 15. **Ce qui est validé ne bouge plus.** On ne refait que ce qui est refusé, et chaque retouche repasse la review complète.
 16. **Celui qui relit n'est pas celui qui a fait**, et ses critères sont écrits avant la génération, en oui / non. Jamais de note sur 10.
@@ -95,16 +95,17 @@ L'utilisateur peut entrer à n'importe quelle étape : avec un scénario, des ph
 
    Chaque point cite le passage et propose une solution. Il tranche ; tu n'appliques que ce qu'il accepte.
 4. **Fabrique seulement ce qui manque** pour la suite, puis fais valider l'étape avec ses mots : `projet.py valider <étape> "…"`. Pour une étape d'avant qu'il a passée, ajoute `--saute "fourni par l'utilisateur"`.
-5. **Les garde-fous restent** : le budget, et aucun plan vidéo payant avant un animatique validé (`--derogation` seulement s'il le demande).
+5. **Les garde-fous restent** : le budget, aucun visuel avant un scénario enrichi validé, et aucun plan vidéo payant avant un animatique validé (`--derogation` seulement s'il le demande).
 
 | Il arrive avec | Ça devient | Ce qui manque souvent |
 |---|---|---|
 | Un scénario, un script | `textes/final.md`, après la relecture de [2-textes.md](references/2-textes.md) (« Un texte fourni ») | les hooks, une fin qui appelle assez fort, la forme de l'« histoire vraie » |
+| Un découpage, une liste de plans | `decoupage/v1.md`, complété puis relu par la boucle de [3-decoupage.md](references/3-decoupage.md) | l'émotion de chacun et sa cause, la lumière de chaque lieu, les tenues scène par scène, les plans muets |
 | Des photos de personnes, du produit, de lieux | `references/`, nommées comme les autres | les angles et les tenues qui manquent, la fiche de chaque lieu et sa phrase de lumière |
 | Des voix déjà choisies | `audio/voix/`, et chaque `voice_id` noté (`projet.py decision`) | une prise sur la vraie réplique, les balises, la vérification des mots |
-| Un storyboard, des images de plans | `images/`, et `images/decoupage.md` reconstruit depuis elles | les références qu'elles supposent, la bande des sous-titres libre, la zone du 4:5 |
+| Un storyboard, des images de plans | `images/`, et `decoupage/scenario-enrichi.md` reconstruit depuis elles | les références qu'elles supposent, la bande des sous-titres libre, la zone du 4:5 |
 | Un animatique, un montage | `animatique/` | les voix, le mixage ou les sous-titres s'ils manquent ; puis sa validation, avant toute vidéo payante |
-| Une ad finie, à décliner | `livraison/` | l'étape 7 pour de nouveaux hooks, ou une autre langue |
+| Une ad finie, à décliner | `livraison/` | l'étape 8 pour de nouveaux hooks, ou une autre langue |
 
 **Les formats**
 
@@ -120,7 +121,7 @@ L'utilisateur peut entrer à n'importe quelle étape : avec un scénario, des ph
 
 Le format prime sur les fichiers d'étapes quand ils diffèrent. Il ne prime jamais sur les « Toujours ».
 
-## Les sept étapes
+## Les huit étapes
 
 Lis le fichier d'une étape quand tu y arrives, pas avant.
 
@@ -128,13 +129,14 @@ Lis le fichier d'une étape quand tu y arrives, pas avant.
 |---|---|---|---|
 | 1. Le concept | donné par l'utilisateur, dans la fiche | cette page | `fiche` |
 | 2. Les textes | le texte à lire d'une traite, sans aucune incohérence, 5 à 10 hooks, la fin | [references/2-textes.md](references/2-textes.md) | `textes` |
-| 3. Les références | personnages, lieux, objets, voix, musique, ambiances | [references/3-references.md](references/3-references.md) | `references` |
-| 4. Les images | l'image de départ de chaque plan, hook compris | [references/4-images.md](references/4-images.md) | `images` |
-| 5. L'animatique | le film entier en images fixes, avec son vrai son | [references/5-animatique.md](references/5-animatique.md) | `animatique` |
-| 6. La vidéo | un lot de 30 s, puis un lot d'1 min, puis tout | [references/6-video.md](references/6-video.md) | `lot-30s`, `lot-1min`, `video` |
-| 7. Le hook | le hook poussé au maximum, et ses variantes | [references/7-hook.md](references/7-hook.md) | `hook` |
+| 3. Le découpage | le scénario enrichi : chaque lieu, chaque personnage et son arc d'émotion, chaque scène, chaque plan, sans aucune incohérence | [references/3-decoupage.md](references/3-decoupage.md) | `decoupage` |
+| 4. Les références | ce que le scénario enrichi demande : personnages, lieux, objets, voix, musique, ambiances | [references/4-references.md](references/4-references.md) | `references` |
+| 5. Les images | l'image de départ de chaque plan, hook compris | [references/5-images.md](references/5-images.md) | `images` |
+| 6. L'animatique | le film entier en images fixes, avec son vrai son | [references/6-animatique.md](references/6-animatique.md) | `animatique` |
+| 7. La vidéo | un lot de 30 s, puis un lot d'1 min, puis tout | [references/7-video.md](references/7-video.md) | `lot-30s`, `lot-1min`, `video` |
+| 8. Le hook | le hook poussé au maximum, et ses variantes | [references/8-hook.md](references/8-hook.md) | `hook` |
 
-**Le hook ne commence pas à l'étape 7.** Il s'écrit à l'étape 2, s'image à l'étape 4, se voit dans l'animatique, se tourne avec le premier lot (sauf drama : voir son fichier). L'étape 7 le pousse plus loin et le décline.
+**Le hook ne commence pas à l'étape 8.** Il s'écrit à l'étape 2, se découpe à l'étape 3, s'image à l'étape 5, se voit dans l'animatique, se tourne avec le premier lot (sauf drama : voir son fichier). L'étape 8 le pousse plus loin et le décline.
 
 **La boucle, à chaque étape**
 1. Écris les critères de la review, propres à cette ad, en oui / non.
@@ -150,17 +152,18 @@ Lis le fichier d'une étape quand tu y arrives, pas avant.
 
 Des pages locales, chacune lancée en arrière-plan : l'utilisateur voit tout sur une seule page. Quand il clique « Envoyer », la page se ferme et le script affiche ses réponses (le détail est dans `validations/`). **Les visages et les voix se choisissent ; tout le reste est validé d'avance, et il n'invalide que ce qui ne va pas.**
 
-- **Les visages**, en phase 1 de l'étape 3, en même temps que les autres assets : `valider_visages.py`. Pour chaque personnage, quatre visages candidats, par GPT, en grand. Il valide un visage d'un clic, ou répond « Aucun ne convient » et dit ce qui ne va pas. Rien n'est validé d'avance.
+- **Les visages**, en phase 1 de l'étape 4, en même temps que les autres assets : `valider_visages.py`. Pour chaque personnage, quatre visages candidats, par GPT, en grand. Il valide un visage d'un clic, ou répond « Aucun ne convient » et dit ce qui ne va pas. Rien n'est validé d'avance.
 - **Les voix** : `valider_voix.py`. Un bloc par personnage : sa photo, sa vraie réplique, ses voix candidates, ta préférée marquée. Il choisit une voix d'un clic, ou répond « Aucune ne convient » et dit ce qui manque. Rien n'est choisi d'avance.
 - **Les assets** : `valider_assets.py`. En phase 1, avec les visages : les lieux, les objets, les écrans, la musique, les ambiances, les bruitages. En phase 2, quand visages et lieux sont validés : les personnages dans leurs tenues, sur leur page à eux, le visage validé en incrustation. Plus tard, sur d'autres pages : les images des plans, les plans vidéo. Groupés et en grand, la référence en incrustation ; un clic ouvre en plein écran. **Tout est validé par défaut** : il invalide ce qui ne va pas et écrit le problème.
-- **Ensuite, la boucle** : `suivi.py` dit ce qui est validé, à refaire (avec ses mots), en attente, et les images périmées (faites depuis une référence qui a changé). Refais seulement ce qu'il a refusé, avec GPT : range la version refusée dans `archives/`, la nouvelle reprend son chemin. Repasse la review, puis rouvre la page avec seulement ceux-là, avec `avant` (la version refusée) et `remarque` (ses mots). Jusqu'à « Tout est validé. ». Note ses mots : `projet.py refuser <étape> "…"`, puis `valider` quand tout passe. Le détail : [3-references.md](references/3-references.md), « La boucle de validation ».
+- **Ensuite, la boucle** : `suivi.py` dit ce qui est validé, à refaire (avec ses mots), en attente, et les images périmées (faites depuis une référence qui a changé). Refais seulement ce qu'il a refusé, avec GPT : range la version refusée dans `archives/`, la nouvelle reprend son chemin. Repasse la review, puis rouvre la page avec seulement ceux-là, avec `avant` (la version refusée) et `remarque` (ses mots). Jusqu'à « Tout est validé. ». Note ses mots : `projet.py refuser <étape> "…"`, puis `valider` quand tout passe. Le détail : [4-references.md](references/4-references.md), « La boucle de validation ».
 - **Les textes** : un texte qui se lit d'une traite, sans tableau ni commentaire autour.
+- **Le scénario enrichi** : le fichier, ouvert pour lui, dans l'ordre du film, avec son bilan en une ligne.
 - **L'animatique et les rendus** : le fichier, ouvert pour lui, plus une phrase.
 
 ## Une ad de plusieurs minutes
 
 - **Un agent par minute de film**, jamais un agent pour tout : c'est ce qui limite les erreurs. Chaque lot finit à la fin d'une scène.
-- **Tu coordonnes** : un brief commun, un dossier par lot, des fichiers permis et interdits, un plafond de dépense par lot. Le gabarit du brief est dans [references/6-video.md](references/6-video.md).
+- **Tu coordonnes** : un brief commun, un dossier par lot, des fichiers permis et interdits, un plafond de dépense par lot. Le gabarit du brief est dans [references/7-video.md](references/7-video.md).
 - **La production par paliers** : un lot de 30 s à valider, puis un lot d'1 min, puis tout le reste. Plus vite seulement si l'utilisateur le demande.
 - Un seul rendu à la fois, puis le film entier rendu depuis 0:00 et revu en entier.
 

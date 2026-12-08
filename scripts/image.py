@@ -1,5 +1,6 @@
 """Images par Codex CLI (GPT, Sunburst), 0 $ d'API. Un lot = un JSON ; plusieurs images en parallèle.
-  image.py <lot.json> [--par 4] [--seulement id1 id2]
+  image.py <lot.json> [--par 4] [--seulement id1 id2] [--derogation "raison"]
+Aucun visuel avant la validation du scénario enrichi (étape 3, projet.py valider decoupage) : refus, sauf --derogation si l'utilisateur l'a demandé.
 lot.json : {"commun": "consignes valables pour toutes (style, appareil, grain ; la phrase de lumière seulement si toutes sont dans le même lieu : un lot par lieu)",
             "images": [{"id": "marie-A", "sortie": "references/marie-A.png", "prompt": "…", "refs": ["references/x.png"]}]}
 Chemins relatifs au dossier de l'ad. 5 références au plus par image. Une image déjà présente est sautée : pour la refaire, ranger
@@ -12,8 +13,16 @@ from PIL import Image
 import commun as c
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('lot'); ap.add_argument('--par', type=int, default=4); ap.add_argument('--seulement', nargs='*')
+ap.add_argument('--derogation', help="un visuel avant la validation du scénario enrichi, si l'utilisateur l'a demandé : la raison")
 a = ap.parse_args()
 R = c.racine(); lot = json.loads(Path(a.lot).read_text(encoding='utf-8')); J = R / 'images' / '_journaux'; J.mkdir(parents=True, exist_ok=True)
+P = c.lire_projet(R)
+if 'decoupage' in P['etapes'] and not c.validee(P, 'decoupage'):     # absente d'une ad créée avant cette étape : pas de contrôle
+    if not a.derogation:
+        c.stop("aucun visuel avant la validation du scénario enrichi (étape 3) : le faire valider (projet.py valider decoupage \"…\"), "
+               "ou passer --derogation \"raison\" si l'utilisateur l'a demandé.")
+    with c.ouvrir_projet(R) as p:
+        p['decisions'].append({'quand': time.strftime('%Y-%m-%d %H:%M'), 'texte': f"visuels avant le scénario enrichi ({Path(a.lot).name}) : {a.derogation}"})
 
 
 def format_ok(out):

@@ -1,6 +1,6 @@
 # creation-ads-video
 
-Un skill Claude Code qui pilote la création d'ads vidéo Meta, du concept au MP4 : textes, références, images, animatique, vidéo, hook. Claude fait les appels et relit, tu valides chaque étape.
+Un skill Claude Code qui pilote la création d'ads vidéo Meta, du concept au MP4 : textes, découpage, références, images, animatique, vidéo, hook. Claude fait les appels et relit, tu valides chaque étape.
 
 ## Installer
 

@@ -8,7 +8,7 @@
   projet.py decision "<décision>"
   projet.py budget <montant> "<accord de l'utilisateur>" [--animatique <plafond>]
   projet.py regler <n° de dépense> <montant réel> ["note"]
-Étapes : fiche, textes, references, images, animatique, lot-30s, lot-1min, video, hook"""
+Étapes : fiche, textes, decoupage, references, images, animatique, lot-30s, lot-1min, video, hook"""
 import argparse, json, time
 from pathlib import Path
 import commun as c
@@ -32,7 +32,7 @@ if a.cmd == 'init':
     d = Path(a.dossier)
     if (d / 'projet.json').exists():
         c.stop(f'{d}/projet.json existe déjà')
-    for n in ('fourni', 'textes', 'references', 'images', 'audio', 'animatique', 'video', 'validations', 'livraison'):
+    for n in ('fourni', 'textes', 'decoupage', 'references', 'images', 'audio', 'animatique', 'video', 'validations', 'livraison'):
         (d / n).mkdir(parents=True, exist_ok=True)
     budget = a.budget or (250.0 if a.long_drama else 40.0)
     drama = a.long_drama or a.format.lower().startswith('drama')  # un drama : 10 $ jusqu'à l'animatique, 3 $ sinon
@@ -44,6 +44,7 @@ elif a.cmd == 'etat':
     p = c.lire_projet()
     print(f"{p['nom']} · {p['format']} · {p['duree_s']} s")
     for e in c.ETAPES:
+        if e not in p['etapes']: continue      # une étape ajoutée au skill après la création de cette ad
         v = p['etapes'][e]; print(f"  {e:11s} {v['statut']:9s} {v.get('mots', '')[:90]}")
     print(f"Budget : {c.depense(p):.2f} / {p['budget']:.2f} $ (préproduction {c.depense(p, 'preproduction'):.2f} / {p['plafond_animatique']:.2f} $)")
     for d in p['decisions'][-12:]:
@@ -56,7 +57,7 @@ elif a.cmd == 'etat':
 else:
     with c.ouvrir_projet() as p:
         if a.cmd == 'valider':
-            i = c.ETAPES.index(a.etape); avant = [e for e in c.ETAPES[:min(i, c.ETAPES.index('animatique') + 1)] if not c.validee(p, e)]
+            i = c.ETAPES.index(a.etape); avant = [e for e in c.ETAPES[:min(i, c.ETAPES.index('animatique') + 1)] if e in p['etapes'] and not c.validee(p, e)]
             if avant and not a.saute: c.stop(f"étapes d'avant non validées : {', '.join(avant)}. --saute \"raison\" si l'utilisateur a demandé de les passer.")
             if avant: p['decisions'].append({'quand': quand, 'texte': f"{', '.join(avant)} sautée(s) avant {a.etape} : {a.saute}"})
             p['etapes'][a.etape] = {'statut': 'validée', 'mots': a.texte, 'quand': quand}

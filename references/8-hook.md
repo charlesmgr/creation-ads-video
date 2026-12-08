@@ -1,6 +1,6 @@
-# Étape 7. Le hook
+# Étape 8. Le hook
 
-Les 5 premières secondes décident de tout. Lis ce fichier dès l'étape 2, pour l'écrire ; applique-le à l'étape 4, pour l'imager ; pousse-le au maximum ici.
+Les 5 premières secondes décident de tout. Lis ce fichier dès l'étape 2, pour l'écrire ; reprends-le à l'étape 3, pour le découper, et à l'étape 5, pour l'imager ; pousse-le au maximum ici.
 
 ## Le but
 

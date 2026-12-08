@@ -3,7 +3,7 @@ Pour chaque page (visages, assets, personnages, voix, tours compris) : ce qui es
 Puis les images périmées : faites depuis une référence qui a changé depuis (un lieu refait, un visage rechoisi).
   suivi.py [--page visages]
 Une page = une famille de fichiers validations/<nom>.json, <nom>-2.json, <nom>-3.json… Pour un élément, le dernier tour qui le contient fait foi.
-Les pages de l'étape 3 : visages, assets, voix (phase 1), personnages (phase 2). Quand la phase 1 est validée, il le dit : les tenues peuvent partir."""
+Les pages de l'étape 4 : visages, assets, voix (phase 1), personnages (phase 2). Quand la phase 1 est validée, il le dit : les tenues peuvent partir."""
 import argparse, hashlib, json, re
 from pathlib import Path
 import commun as c

@@ -1,16 +1,16 @@
-# Étape 3. Les références, les voix, la musique
+# Étape 4. Les références, les voix, la musique
 
-Tout ce qui revient à l'écran ou à l'oreille a sa référence validée avant le premier plan. C'est ce qui tient la cohérence de toute l'ad.
+Tout ce qui revient à l'écran ou à l'oreille a sa référence validée avant le premier plan. C'est ce qui tient la cohérence de toute l'ad. Tout part du scénario enrichi validé (`decoupage/scenario-enrichi.md`, [3-decoupage.md](3-decoupage.md)) : on ne fabrique que ce que ses plans demandent.
 
 ## Le déroulé
 
-1. **La liste**, tirée du texte validé :
+1. **La liste** : celle du bilan du scénario enrichi, recopiée telle quelle :
    - chaque personnage × chaque tenue × chaque âge ;
-   - chaque lieu × chaque lumière ;
+   - chaque lieu × chaque axe × chaque lumière ;
    - chaque objet × chaque état (neuf, cassé, ouvert), et chaque écran avec son contenu ;
    - chaque voix, les musiques, les ambiances et les bruitages qui comptent.
 2. **Le style de l'ad**, choisi pour elle : la lumière, l'appareil, le grain, la palette. Joue là-dessus, deux ads ne se ressemblent pas.
-3. **La fiche de chaque lieu** (`references/lieux.md`) : le plan vu de haut (murs, portes, fenêtres, meubles), la place de chacun scène par scène, les axes de caméra, ce qu'il y a derrière chaque personne. Plus **une phrase de lumière** recopiée mot pour mot dans chaque prompt du lieu : la source, sa couleur, ce qu'elle éclaire, ce qui reste sombre.
+3. **Les lieux** sont décrits dans le scénario enrichi : le plan vu de haut, les axes, la place de chacun scène par scène, ce qu'il y a derrière chaque personne, et **la phrase de lumière** de chaque moment, recopiée mot pour mot dans chaque prompt du lieu. Les tenues, les âges et l'état des objets aussi : ne les réinvente pas dans un prompt.
 4. **Phase 1 : les visages et les autres assets**, en même temps, tous par GPT :
    - les visages, plusieurs par personnage (« Les visages ») ;
    - les lieux, les objets et les écrans, sans personnage ; la musique, les ambiances et les bruitages ;
@@ -60,7 +60,7 @@ Tout part d'eux : les tenues, les âges, les plans, et la voix qu'on choisit sur
 
 Phase 2 : seulement quand `suivi.py` dit « Phase 1 validée » (les visages, les lieux, les objets).
 
-- **Chaque personnage × chaque tenue × chaque âge**, plus un trois-quarts, par GPT, chacun depuis son visage validé (`references/<id>-visage.png`) : « the person in the first reference, keep the exact face and identity ». Lot `references/lots/personnages.json`, sorties `references/personnages/<id>-<tenue>.png`.
+- **Chaque personnage × chaque tenue × chaque âge** que demande le scénario enrichi, plus un trois-quarts, par GPT, chacun depuis son visage validé (`references/<id>-visage.png`) : « the person in the first reference, keep the exact face and identity ». Lot `references/lots/personnages.json`, sorties `references/personnages/<id>-<tenue>.png`.
 - **Un personnage dans un décor** part aussi de ce lieu, dans sa version validée la plus récente : le visage en première référence, le lieu en deuxième (`"refs": ["references/<id>-visage.png", "references/lieux/<lieu>.png"]` : c'est ce qui permet à `suivi.py` de voir qu'un lieu a changé), et la phrase de lumière du lieu recopiée mot pour mot. Même mur, mêmes meubles, même lumière, même échelle.
 - **Un lieu refait** (à n'importe quel tour, même après la phase 2) rend périmées les images de personnages faites depuis son ancienne version. `suivi.py` les liste : refais-les depuis la nouvelle, puis remontre-les. Pareil pour un visage rechoisi.
 - **Ta review** : le même visage partout, comparé au visage validé, en zoom ; le personnage posé dans le lieu tel qu'il est validé (le décor, la lumière, la taille) ; les mains, les proportions, la tenue qui va avec l'époque et le métier.
@@ -99,12 +99,12 @@ Une ambiance de pièce par lieu, en boucle, et un vrai bruitage par événement 
 
 ## Les critères de la review
 
-- [ ] Chaque ligne de la liste a sa référence.
+- [ ] Chaque ligne de la liste du scénario enrichi a sa référence, et rien n'est fait en plus.
 - [ ] Les visages : quatre par personnage, ultra-réalistes, revus un à un, et aucun qui « fait IA » n'est montré.
 - [ ] Même visage dans toutes les tenues et tous les angles, comparé au visage validé.
 - [ ] Personne ne ressemble à un acteur, un mannequin ou un visage généré (lecteur sans contexte : « est-ce que ça fait IA ? »).
 - [ ] Mains, proportions, échelle des objets, textes lus en zoom.
-- [ ] Chaque lieu correspond à son plan et à la phrase du texte qui s'y joue.
+- [ ] Chaque lieu correspond à sa description dans le scénario enrichi : son plan, son axe, sa lumière.
 - [ ] Un personnage dans un décor : le lieu dans sa version validée, sa lumière, son échelle. Aucune image périmée (`suivi.py`).
 - [ ] Chaque voix : native, l'âge du personnage, jamais lente, tous les mots justes, niveau régulier.
 - [ ] La musique : propre à cette ad, sans paroles sous une voix, chaque section au bon moment.

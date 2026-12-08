@@ -21,7 +21,7 @@ Le but : que l'utilisateur ne voie que des choses déjà bonnes, et que tu appre
 - la peau ni cireuse ni craquelée ; les yeux, les dents, les cheveux, les reflets.
 
 **Puis la scène entière**, toutes ses images ensemble :
-1. **Le registre de la scène** : Codex lit la fiche du lieu, le découpage et les références, et liste tout ce qui doit rester pareil (meubles et leur orientation, places, mur derrière chacun, âge, coiffure, tenue, bijoux, main qui tient quoi, état de chaque objet plan par plan, lumière). Il n'est pas écrit d'avance : il change à chaque scène.
+1. **Le registre de la scène** : Codex lit le scénario enrichi (le lieu, la scène et ses plans) et les références, et liste tout ce qui doit rester pareil (meubles et leur orientation, places, mur derrière chacun, âge, coiffure, tenue, bijoux, main qui tient quoi, état de chaque objet plan par plan, lumière). Il n'est pas écrit d'avance : il change à chaque scène.
 2. **Tes décisions** : ce qui n'est pas un défaut, ce qui est hors champ.
 3. **Deux passes indépendantes** : `python3 $S/relire.py consigne.md validations/scene-2 --images images/P05.png … --passes 2`, par groupes d'une dizaine d'images, dans l'ordre du film.
 4. Tu vérifies chaque signalement.
@@ -37,7 +37,7 @@ Le but : que l'utilisateur ne voie que des choses déjà bonnes, et que tu appre
 
 ## La vidéo
 
-Planche de chaque plan, puis planche du film à 2 images par seconde sans le son, puis le mixage complet écouté deux fois par le juge. Le détail est dans [6-video.md](6-video.md).
+Planche de chaque plan, puis planche du film à 2 images par seconde sans le son, puis le mixage complet écouté deux fois par le juge. Le détail est dans [7-video.md](7-video.md).
 
 ## Le journal
 

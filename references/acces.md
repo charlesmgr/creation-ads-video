@@ -13,7 +13,7 @@ Elles se cherchent dans cet ordre :
 
 Antigravity et Codex ont leur propre connexion, sans clé. Une clé qui manque se demande à l'utilisateur, qui la met lui-même dans `reglages.env` ; ne prends pas celle d'une autre personne ni d'un autre projet.
 
-**La musique demande la permission « Music Generation »** sur la clé ElevenLabs, à activer par l'utilisateur dans son tableau de bord. `acces.py` dit si elle y est. Sans elle, l'étape 3 avance sur le reste et la musique attend.
+**La musique demande la permission « Music Generation »** sur la clé ElevenLabs, à activer par l'utilisateur dans son tableau de bord. `acces.py` dit si elle y est. Sans elle, l'étape 4 avance sur le reste et la musique attend.
 
 ## Les outils locaux
 
@@ -43,6 +43,6 @@ Les tarifs bougent : compare le registre aux soldes réels à la fin de chaque �
 
 - Chaque script payant inscrit la dépense **avant** l'appel et refuse au-delà de l'enveloppe. Un appel raté et non facturé se remet à zéro dans le registre.
 - Jusqu'à la validation de l'animatique : 3 $ en tout, 10 $ pour un drama (`projet.py init` le règle d'après le format). Au-delà, demande, puis `projet.py budget <total> "<ses mots>" --animatique <plafond>`.
-- Avant l'étape 6, chiffre la vidéo entière depuis le découpage : secondes de Kling, secondes de HeyGen, plus 25 % de reprises. Si ça ne tient pas, dis-le à ce moment-là, avec deux choix : une enveloppe plus grande, ou des plans en moins.
+- Avant l'étape 7, chiffre la vidéo entière depuis le bilan du scénario enrichi : secondes de Kling, secondes de HeyGen, plus 25 % de reprises. Si ça ne tient pas, dis-le à ce moment-là, avec deux choix : une enveloppe plus grande, ou des plans en moins.
 - `--a-blanc` sur `kling.py` et `heygen.py` montre la requête et son prix sans rien envoyer.
 - Une génération lancée est payée : son identifiant est noté, reprends-la au lieu de relancer.

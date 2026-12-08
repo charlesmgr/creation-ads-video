@@ -1,4 +1,4 @@
-# Étape 6. La vidéo
+# Étape 7. La vidéo
 
 L'animatique est validé : le film existe déjà, il reste à l'animer. On produit par paliers, pour que chaque remarque serve au palier suivant.
 
@@ -16,7 +16,7 @@ Une ad de moins de 45 s se livre en un seul lot. L'utilisateur peut demander d'a
 python3 $S/kling.py P03 --depart images/P03.png --fin images/P03-fin.png --prompt "…" --duree 4 --sortie video/P03.mp4
 ```
 
-**Le prompt**, en anglais, en 2 à 5 phrases : qui fait quoi, l'émotion sur le visage, ce que fait la caméra, ce qui vit autour.
+**Le prompt**, en anglais, en 2 à 5 phrases, tiré du plan du scénario enrichi : qui fait quoi, l'émotion sur le visage, ce que fait la caméra, ce qui vit autour.
 - **Une action par plan**, qui commence et finit. Des verbes actifs, à vitesse naturelle. N'empile pas « slowly », « subtle », « gently » : tout se fige. « Static camera » et « nothing else moves » aussi.
 - L'image de fin quand un visage se tourne, qu'un objet change de main, ou que l'état final compte. Sinon, l'image de départ seule.
 - Plusieurs personnes dans un plan muet, c'est possible : chacune a son action et son émotion.
@@ -105,8 +105,8 @@ Un agent par minute de film, chacun jusqu'à la fin d'une scène. Écris `video/
 ```markdown
 # Lot N : scènes X à Y, de 1:02 à 2:01
 But : ces plans, animés, contrôlés, montés, au niveau du film entier.
-À lire : fiche.md, textes/final.md (scènes X à Y), references/lieux.md, images/decoupage.md (plans Pxx à Pyy),
-         formats/<format>.md, references/6-video.md et review.md du skill, video/brief-commun.md.
+À lire : fiche.md, decoupage/scenario-enrichi.md (les lieux, les personnages, les objets, les scènes X à Y, plans Pxx à Pyy),
+         formats/<format>.md, references/7-video.md et review.md du skill, video/brief-commun.md.
 Remarques de l'utilisateur à appliquer : …
 Passation : plans voisins déjà montés, tenues, lumière, état des objets en entrant et en sortant.
 Budget du lot : … $ (au plus une reprise par plan ; au-delà, tu t'arrêtes et tu me le dis).

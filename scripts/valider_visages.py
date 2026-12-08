@@ -1,4 +1,4 @@
-"""Page de validation des visages : la première de l'étape 3. Tous les personnages sur une seule page ; pour chacun, ses visages
+"""Page de validation des visages : la première de l'étape 4. Tous les personnages sur une seule page ; pour chacun, ses visages
 candidats, faits par GPT. L'utilisateur valide un visage d'un clic, ou répond « Aucun ne convient » et dit pourquoi.
 Rien n'est validé d'avance.
   valider_visages.py <visages.json> [--sans-ouvrir] [--port N]

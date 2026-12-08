@@ -26,7 +26,7 @@ REMOTION = reglage('REMOTION_KIT')
 # Tarifs de référence en $ (relevés le 03/12/2026, sauf Kling le 05/11 et HeyGen le 25/11). À recaler sur les soldes réels.
 TARIFS = {'kling_720p_s': 0.157, 'heygen_avatar6_s': 0.10, 'voix_v4_1000car': 0.08, 'musique_min': 0.15, 'bruitage_min': 0.12}
 
-ETAPES = ['fiche', 'textes', 'references', 'images', 'animatique', 'lot-30s', 'lot-1min', 'video', 'hook']
+ETAPES = ['fiche', 'textes', 'decoupage', 'references', 'images', 'animatique', 'lot-30s', 'lot-1min', 'video', 'hook']
 
 
 def stop(msg):

@@ -102,7 +102,7 @@ Son texte remplace l'écriture : pas de brief pour l'histoire, pas d'autres hist
 3. **Les critères d'abord**, en oui / non (`textes/criteres.md`) : ceux de la review plus bas et ceux du « Contrôler » du format. Puis la lecture à froid (les questions du point 6) et celle de Codex, et les lectures de « La cohérence » (le registre et ses trois lectures). Elles repèrent ce qui affaiblit son histoire, sans la ramener vers une autre forme : un critère pensé pour un film de 5 min ne s'applique pas tel quel à une ad de 45 s.
 4. **Montre-lui le bilan**, court, comme le dit SKILL.md (« Arriver avec du travail déjà fait ») : ce qui bloque, ce qui coûtera cher, trois suggestions au plus. Chaque point cite la phrase et propose une solution. Les incohérences sont toutes listées, à part des trois suggestions, chacune avec ses deux phrases.
 5. **Ses décisions** : une retouche qu'il dicte ou accepte, tu l'appliques mot pour mot. Une réécriture plus large passe par Antigravity, avec son texte, ses décisions, et la consigne de ne rien changer d'autre ; compare ensuite les deux versions phrase à phrase : aucun autre mot n'a bougé. Les corrections d'incohérences qu'il accepte suivent la boucle de « La cohérence », jusqu'à zéro. Ce qu'elle change de plus que ce qu'il a accepté lui est montré.
-6. **Après ses décisions, ce qui manque**, écrit depuis son texte et montré à part, sous lui : les hooks (leur brief suit [7-hook.md](7-hook.md) ; 5 à 10, 3 gardés), la fin si elle n'appelle pas assez fort (pour une drama de voyance, celle de [drama-voyance.md](../formats/drama-voyance.md)), la forme de l'« histoire vraie ». Un hook se place devant son ouverture ; il ne la remplace que s'il le choisit.
+6. **Après ses décisions, ce qui manque**, écrit depuis son texte et montré à part, sous lui : les hooks (leur brief suit [8-hook.md](8-hook.md) ; 5 à 10, 3 gardés), la fin si elle n'appelle pas assez fort (pour une drama de voyance, celle de [drama-voyance.md](../formats/drama-voyance.md)), la forme de l'« histoire vraie ». Un hook se place devant son ouverture ; il ne la remplace que s'il le choisit.
 7. `textes/final.md` : son texte avec ses décisions, puis les hooks retenus.
 
 ## Ce qui fait un bon texte
@@ -139,7 +139,7 @@ Son texte remplace l'écriture : pas de brief pour l'histoire, pas d'autres hist
 
 ## Le hook, dès maintenant
 
-Fais écrire **5 à 10 hooks**, chacun avec : le texte à l'écran (5 à 8 mots environ, 2 lignes de 16 caractères, en une ou deux cartouches), la phrase dite s'il y en a une, et l'image en mouvement des premières secondes. Les règles et les tests sont dans [7-hook.md](7-hook.md) : lis-le avant d'écrire le brief. Garde 3 hooks vraiment différents et dis lequel tu retiendrais.
+Fais écrire **5 à 10 hooks**, chacun avec : le texte à l'écran (5 à 8 mots environ, 2 lignes de 16 caractères, en une ou deux cartouches), la phrase dite s'il y en a une, et l'image en mouvement des premières secondes. Les règles et les tests sont dans [8-hook.md](8-hook.md) : lis-le avant d'écrire le brief. Garde 3 hooks vraiment différents et dis lequel tu retiendrais.
 
 ## La fin
 
@@ -171,6 +171,6 @@ Si l'appel de fin est le moment le plus tiède du texte, il se réécrit.
 
 ## Montrer
 
-Le texte qui se lit d'une traite, ses répliques en clair, les 3 hooks à la fin. Pas de tableau, pas de commentaire. Une ligne dessous : nombre de mots, durée, tours de cohérence (et ce qu'ils ont corrigé, en une ligne), coût de l'étape suivante. Le découpage technique attend son accord.
+Le texte qui se lit d'une traite, ses répliques en clair, les 3 hooks à la fin. Pas de tableau, pas de commentaire. Une ligne dessous : nombre de mots, durée, tours de cohérence (et ce qu'ils ont corrigé, en une ligne), coût de l'étape suivante. Le découpage ([3-decoupage.md](3-decoupage.md)) attend son accord.
 
-Une fois validé, copie le texte et les hooks retenus dans **`textes/final.md`** : toutes les étapes et tous les agents partent de ce fichier.
+Une fois validé, copie le texte et les hooks retenus dans **`textes/final.md`** : le découpage part de ce fichier, et la suite du scénario enrichi qui en sort.

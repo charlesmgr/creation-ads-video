@@ -74,7 +74,7 @@ Une bonne histoire ne coche pas toutes les cases. Cherche les trois ou quatre re
 Les deux sont des « Toujours ». Leur forme est libre.
 
 - **Le hook** : le moment le plus fort de l'histoire, une image qui n'existe nulle part ailleurs, une phrase impossible à laisser passer, une scène violente. Il peut ouvrir sur le pic, coupé avant qu'il bascule, puis revenir en arrière, ou commencer au début si le début est le plus fort.
-- **L'intro tease, elle ne spoile pas.** Elle donne une raison de rester, pas la fin de l'histoire. Elle peut montrer le danger, la crise, l'enjeu, la question, un bout de la scène forte coupé avant son issue. Elle ne révèle jamais une grande partie de la chute : ni qui gagne, ni le retournement, ni comment ça finit, ni la révélation finale. Le spectateur doit sentir qu'il va se passer quelque chose de fort, sans savoir quoi. Par exemple, « Le jour du vote, il souriait encore. » tease ; « Son propre cousin l'a trahi au vote. » spoile. Dis-le dans le brief des hooks, et refais le test à l'étape 7, quand le hook est poussé plus loin.
+- **L'intro tease, elle ne spoile pas.** Elle donne une raison de rester, pas la fin de l'histoire. Elle peut montrer le danger, la crise, l'enjeu, la question, un bout de la scène forte coupé avant son issue. Elle ne révèle jamais une grande partie de la chute : ni qui gagne, ni le retournement, ni comment ça finit, ni la révélation finale. Le spectateur doit sentir qu'il va se passer quelque chose de fort, sans savoir quoi. Par exemple, « Le jour du vote, il souriait encore. » tease ; « Son propre cousin l'a trahi au vote. » spoile. Dis-le dans le brief des hooks, et refais le test à l'étape 8, quand le hook est poussé plus loin.
 - **L'« histoire vraie »** : un texte discret pendant le hook, un carton de cinéma (« CECI EST UNE HISTOIRE VRAIE. »), une phrase du narrateur, une date et un lieu. Choisis la forme qui fait le plus monter la tension dans cette histoire.
 - **Pour les fabriquer** : un texte sans fond est un style sans `fond` dans `blocs.json`, plus petit, sous la bande des sous-titres (`"taille": 40, "bas": 0.24`). C'est la seule exception à la cartouche. Un carton plein écran : `carton.py`.
 
@@ -103,7 +103,8 @@ En voyance, la fin suit [drama-voyance.md](drama-voyance.md) § 2 à 4, et s'éc
 | Fiche | le concept tel que l'utilisateur l'a donné, mot pour mot. Au-delà de 5 min : `--long-drama`, 250 $ |
 | Textes | les histoires possibles si le concept est ouvert, la page des personnages, le récit, puis le script |
 | Références | chaque âge et chaque époque ; les cartons |
-| Images | le storyboard complet, relu scène entière. Pour chaque plan et chaque personnage : l'émotion juste, d'après ce qu'il sait à ce moment |
+| Découpage | le scénario enrichi complet, relu scène entière. Pour chaque plan et chaque personnage : l'émotion juste, d'après ce qu'il sait à ce moment ; l'arc de chacun sur tout le film ; en voyance, chaque écho de la séance a son plan |
+| Images | le storyboard complet, fidèle au scénario enrichi, relu scène entière |
 | Animatique | par actes si le film dépasse 5 min, puis en entier |
 | `lot-30s` | les 30 s qui disent le mieux si le look, les voix et le mixage sont bons. Pas forcément le début |
 | `lot-1min` | la minute la plus difficile ou la plus forte, hook compris s'il n'est pas encore tourné |

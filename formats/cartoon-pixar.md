@@ -24,7 +24,7 @@ Ces règles priment sur les fichiers d'étapes. **L'ultra-réalisme ne s'appliqu
 ## Dessiner le monde
 
 1. **Pense toute la scène dans ce style.** On ne décalque pas une version réaliste, et on ne donne jamais une photo en référence : elle tire tout vers la photo. Le spectateur doit voir une vraie différence.
-2. **Les fiches d'abord**, validées à l'étape 3 : chaque personnage (face, trois quarts, profil, dos, quatre expressions, échelle à côté des autres), chaque lieu, chaque objet. Formes, couleurs, matières, lumière propres à cette ad.
+2. **Les fiches d'abord**, validées à l'étape 4 : chaque personnage (face, trois quarts, profil, dos, quatre expressions, échelle à côté des autres), chaque lieu, chaque objet. Formes, couleurs, matières, lumière propres à cette ad.
 3. **La fiche « canon » du visage** (yeux, nez, bouche, sourcils, proportions, marques) se vérifie plan après plan : le même visage du début à la fin.
 4. **Un style net et nommable par ses qualités** : volumes, matières, palette, lumière de cinéma. Ne cite ni studio, ni film, ni artiste dans les prompts, et ne copie aucun personnage connu : le style s'écrit en mots, et le nôtre doit se reconnaître.
 5. **Chaque lieu et chaque objet à deux faces** (une porte, une boîte) se fixe des deux côtés dans la même fiche.

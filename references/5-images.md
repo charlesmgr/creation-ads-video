@@ -1,18 +1,10 @@
-# Étape 4. Les images de chaque plan
+# Étape 5. Les images de chaque plan
 
 On livre l'image de départ de chaque plan, hook compris, et l'image d'arrivée quand le geste l'exige. Tout est à 0 $ : c'est ici qu'on prend le temps, parce qu'un défaut d'image se paie ensuite en vidéo.
 
-## Le découpage d'abord (`images/decoupage.md`)
+## Une image par plan du scénario enrichi
 
-Phrase par phrase, un plan par idée. Pour chaque plan :
-- son numéro, sa phrase, sa durée ;
-- ce qu'on voit, le cadrage, l'axe de caméra sur le plan du lieu ;
-- qui est là, où, vers quel bord de l'image chacun regarde ;
-- l'émotion de chacun à cet instant, d'après ce qu'il sait ;
-- **l'action** : un geste qui commence et finit dans le plan ;
-- l'outil : **HeyGen si on y parle (une seule personne dans l'image), Kling sinon**, ou un recadrage d'une image validée.
-
-Vérifie qu'il n'y a **aucun temps mort** : une phrase longue reçoit plusieurs plans. Varie les tailles de plan. Une réplique se joue sur le visage qui la dit ; la réaction de l'autre est un plan à part, muet.
+Les plans sont écrits et validés à l'étape 3 (`decoupage/scenario-enrichi.md`) : une image par plan, hook compris, dans l'ordre du film. Chaque prompt part de son plan : le cadrage, l'axe, qui est où et regarde vers quel bord, l'émotion de chacun, l'action qui commence, les objets et leur état. Tu n'ajoutes ni ne retires de plan en silence : un plan qui change s'écrit d'abord dans le scénario enrichi, et tu le dis.
 
 ## Fabriquer les images
 
@@ -37,7 +29,7 @@ C'est l'étape la plus exigeante. Suis la méthode « images » de [review.md](r
 - [ ] Le lieu suit son plan : mêmes meubles, mêmes murs derrière les mêmes personnes, même lumière.
 - [ ] Échelle juste de chaque objet et animal, la même d'un plan à l'autre.
 - [ ] Textes lus lettre à lettre en zoom ; aucun texte parasite.
-- [ ] Chaque émotion est celle de l'instant.
+- [ ] Chaque image suit son plan du scénario enrichi : le cadrage, l'axe, les places, les regards, l'émotion de chacun.
 - [ ] L'essentiel tient dans le 4:5 et laisse la bande des sous-titres libre.
 - [ ] Les images de suite, sans le son, racontent l'histoire.
 - [ ] Les images du hook arrêtent le pouce, vues une seconde.

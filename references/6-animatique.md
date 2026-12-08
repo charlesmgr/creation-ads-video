@@ -1,4 +1,4 @@
-# Étape 5. L'animatique
+# Étape 6. L'animatique
 
 Le film entier en images fixes, à sa vraie durée, avec ses vraies voix, sa musique, ses bruitages et ses sous-titres. C'est le dernier moment où changer d'avis ne coûte presque rien. Il se juge comme un film.
 
@@ -9,7 +9,7 @@ Le film entier en images fixes, à sa vraie durée, avec ses vraies voix, sa mus
 3. **Le plan de montage** (`animatique/plan.json`, lu par `monter.py`) : chaque plan en nombre entier d'images (25 par seconde), calé sur les mots. Le mouvement de chaque image se choisit d'après la scène : une poussée (`"zoom": [1.0, 1.06]`), un recul, une coupe sèche, l'immobilité. Le même zoom partout fait diaporama.
 4. **Les actions se voient** : pour un geste important, monte l'image de départ puis l'image d'arrivée. Un plan de plus d'1,5 s sans rien qui bouge est trop long, sauf une immobilité voulue.
 5. **Le mixage** (`mix.json`, lu par `mixer.py`) : les voix, la musique très bas, l'ambiance du lieu, les bruitages aux bonnes images.
-6. **Les cartouches** : `blocs.py` découpe chaque réplique transcrite et la pose à son heure dans `blocs.json`, que lit `sous_titres.py`. Choisis les couleurs de chaque style, ajoute le hook à la main, relis chaque coupe. Les cartons plein écran se font avec `carton.py` et se montent comme un plan. Les règles : les sous-titres dans [6-video.md](6-video.md).
+6. **Les cartouches** : `blocs.py` découpe chaque réplique transcrite et la pose à son heure dans `blocs.json`, que lit `sous_titres.py`. Choisis les couleurs de chaque style, ajoute le hook à la main, relis chaque coupe. Les cartons plein écran se font avec `carton.py` et se montent comme un plan. Les règles : les sous-titres dans [7-video.md](7-video.md).
 7. `monter.py`, `master.sh`, `controle.py`, dans cet ordre.
 
 ```bash
