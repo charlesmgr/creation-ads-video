@@ -59,7 +59,7 @@ Tout part d'eux : les tenues, les âges, les plans, et la voix qu'on choisit sur
    - la lumière du jour, douce, sur un fond uni et neutre ; un haut simple et neutre ;
    - **l'ultra-réalisme d'abord** : une vraie photo, une personne ordinaire décrite par ses traits (« De vraies gens » plus haut), l'âge exact, l'origine, la corpulence.
 2. `python3 $S/image.py references/lots/visages.json`, en arrière-plan.
-3. **Ta review, avant de montrer**, chaque visage à 100 % : les yeux, les dents, les oreilles, la peau, les cheveux, la symétrie. Puis un agent sans contexte : « est-ce que ça fait IA ? ». Un visage qui échoue se refait et n'est pas montré. Deux personnages se distinguent par plusieurs traits forts.
+3. **La review par le juge GPT, avant de montrer** (`juger_images.py`, son verdict décide), chaque visage à 100 % : les yeux, les dents, les oreilles, la peau, les cheveux, la symétrie. Puis un agent sans contexte : « est-ce que ça fait IA ? ». Un visage qui échoue se refait et n'est pas montré. Deux personnages se distinguent par plusieurs traits forts.
 4. **La page des visages** (`validations/visages.json`, `valider_visages.py`) : il valide un visage par personnage, ou répond « Aucun ne convient » et dit ce qui ne va pas. Rien n'est validé d'avance. Marque ta préférence (`"preferee": true`) et dis en une ligne pourquoi (`note`).
 5. **Le visage validé** est copié en `references/<id>-visage.png`. C'est la référence d'origine du personnage : tout ce qui le montre part de ce fichier.
 
@@ -70,7 +70,7 @@ Phase 2 : seulement quand `suivi.py` dit « Phase 1 validée » (les visages, le
 - **Chaque personnage × chaque tenue × chaque âge** que demande le scénario enrichi, plus un trois-quarts, chacun depuis son visage validé (`references/<id>-visage.png`) : « the person in the first reference, keep the exact face and identity ». Lot `references/lots/personnages.json`, sorties `references/personnages/<id>-<tenue>.png`.
 - **Un personnage dans un décor** part aussi de ce lieu, dans sa version validée la plus récente : le visage en première référence, le lieu en deuxième (`"refs": ["references/<id>-visage.png", "references/lieux/<lieu>.png"]` : c'est ce qui permet à `suivi.py` de voir qu'un lieu a changé), et la phrase de lumière du lieu recopiée mot pour mot. Même mur, mêmes meubles, même lumière, même échelle.
 - **Un lieu refait** (à n'importe quel tour, même après la phase 2) rend périmées les images de personnages faites depuis son ancienne version. `suivi.py` les liste : refais-les depuis la nouvelle, puis remontre-les. Pareil pour un visage rechoisi.
-- **Ta review** : le même visage partout, comparé au visage validé, en zoom ; le personnage posé dans le lieu tel qu'il est validé (le décor, la lumière, la taille) ; les mains, les proportions, la tenue qui va avec l'époque et le métier.
+- **La review par le juge GPT** (`juger_images.py`) : le même visage partout, comparé au visage validé, en zoom ; le personnage posé dans le lieu tel qu'il est validé (le décor, la lumière, la taille) ; les mains, les proportions, la tenue qui va avec l'époque et le métier.
 - **Leur page à eux** (`validations/personnages.json`, `valider_assets.py`), groupée par personnage, chaque image avec le visage validé en `reference`, et le lieu dit dans `note`. Tout est validé d'avance : il invalide ce qui ne va pas.
 
 ## Les voix
@@ -135,7 +135,7 @@ Les pages s'ouvrent dans le navigateur, chacune lancée en arrière-plan. Les fi
    - pour un visage refusé, quatre nouveaux candidats, avec de nouveaux noms (`-5.png` à `-8.png`) ;
    - pour un son, la même chose avec `eleven.py` ;
    - une image périmée se refait de la même façon, depuis la nouvelle référence, et repasse sur sa page au tour suivant, avec en `remarque` ce qui a changé (« le bistrot a été refait »).
-4. **Relis** ce qui a été refait, avec les mêmes critères, et ses voisins : une retouche en casse souvent une autre.
+4. **Le juge GPT relit** ce qui a été refait, avec les mêmes critères, et ses voisins : une retouche en casse souvent une autre.
 5. **Rouvre la page**, au tour suivant (`assets-2.json`) : seulement ce qui a été refait, avec `remarque` (ses mots) et, sur une page d'assets, `avant` (la version refusée) : il compare d'un coup d'œil.
 6. **Recommence** jusqu'à ce que `suivi.py` dise « Tout est validé. ». Note ses mots en chemin (`projet.py refuser references "…"`).
 

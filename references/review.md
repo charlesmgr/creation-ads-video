@@ -14,21 +14,11 @@ Le but : que l'utilisateur ne voie que des choses déjà bonnes, et que tu appre
 
 ## Les images
 
-À l'étape 5, la relecture suit la méthode légère de [5-images.md](5-images.md) (« Relire, sans y passer la journée ») : planche par scène, une passe Codex sur les plans à risque, et seulement ce qui se verrait à l'écran. Ce qui suit vaut pour les références (étape 4) et pour les images des plans à risque.
+**GPT juge les images, et son verdict décide** : les références de l'étape 4 comme les images des plans de l'étape 5. Charles, 10/12/2026 : « la relecture des images sera dorénavant faite par gpt ». `juger_images.py <lot.json> --corriger --placer` : la méthode et les critères sont dans [5-images.md](5-images.md) (« La relecture : GPT juge »).
 
-**Une par une, à 100 %**, en zoomant tour à tour sur chaque main, chaque visage, chaque texte, chaque bord :
-- les doigts comptés, les articulations, la longueur des bras, l'inclinaison du corps, les pieds au sol ;
-- **la bonne main, par la géométrie** : suis le bras depuis l'épaule, dis quelle face tu vois (ongles visibles : le dos), puis où est le pouce. Une main droite vue de dos, doigts vers le haut, a le pouce à gauche de l'image ; vue de la paume, à droite. Tourne ce repère avec les doigts. **Ne crois jamais Codex sur ce point** : il se trompe avec assurance ;
-- les objets construits comme en vrai, à leur taille, entiers ;
-- la peau ni cireuse ni craquelée ; les yeux, les dents, les cheveux, les reflets.
-
-**Puis la scène entière**, toutes ses images ensemble :
-1. **Le registre de la scène** : Codex lit le scénario enrichi (le lieu, la scène et ses plans) et les références, et liste tout ce qui doit rester pareil (meubles et leur orientation, places, mur derrière chacun, âge, coiffure, tenue, bijoux, main qui tient quoi, état de chaque objet plan par plan, lumière). Il n'est pas écrit d'avance : il change à chaque scène.
-2. **Tes décisions** : ce qui n'est pas un défaut, ce qui est hors champ.
-3. **Deux passes indépendantes** : `python3 $S/relire.py consigne.md validations/scene-2 --images images/P05.png … --passes 2`, par groupes d'une dizaine d'images, dans l'ordre du film.
-4. Tu vérifies chaque signalement.
-
-**« Est-ce que ça fait IA ? »** : un agent sans contexte regarde chaque image et répond oui ou non, en montrant l'endroit. Un oui, même sur une image sans faute, se refait : visage plus ordinaire, lumière nommée, cadre moins posé.
+- Ton rôle : donner au juge le bon dossier (les références, le plan, les remarques de l'utilisateur), appliquer ses corrections, montrer. Tu ne re-juges pas une image qu'il valide, et tu ne refuses pas une correction qu'il demande.
+- Ses critères sont dans le script (`CRITERES`), écrits avant la génération, en oui / non ; « est-ce que ça fait IA ? » en fait partie.
+- Il voit le plan d'avant pour les raccords, image par image. Une incohérence que seule la scène entière montre (une tenue qui change d'un plan à l'autre) et que l'utilisateur relève devient un critère de plus.
 
 ## Les voix et le son
 

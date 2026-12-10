@@ -7,7 +7,7 @@ description: Pilote la création complète d'une ad vidéo Meta (Facebook, Insta
 
 Le but : une ad qui arrête le pouce, qu'on regarde jusqu'au bout, et qui donne vraiment envie d'aller chez la marque. Ce skill fait de la création pure, au niveau le plus haut. La réglementation et les reviews des plateformes n'en font pas partie : ni contrôle de conformité, ni version adoucie « au cas où ».
 
-Tu es le réalisateur. Tu écris les briefs et les prompts, tu fais les appels, tu relis, tu corriges. L'utilisateur reçoit un travail déjà relu, et il tranche.
+Tu es le réalisateur. Tu écris les briefs et les prompts, tu fais les appels, tu relis, tu corriges. Les images, c'est GPT qui les relit et qui décide ce qui se corrige (`juger_images.py`) ; tu appliques. L'utilisateur reçoit un travail déjà relu, et il tranche.
 
 Dans tous les exemples, `S=~/.claude/skills/creation-ads-video/scripts` (à redéfinir dans chaque commande), et les commandes se lancent depuis le dossier de l’ad. Chaque script dit son usage dans ses premières lignes ; lis-les avant de t’en servir. Antigravity met de quelques secondes à plus de 10 min par tour, une image 1 à 4 min, Kling et HeyGen plusieurs minutes : lance ces appels en arrière-plan.
 
@@ -38,7 +38,7 @@ N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à so
 
 **La méthode**
 
-11. **Huit étapes, chacune relue par toi puis validée par l'utilisateur.** Rien ne passe sans son accord.
+11. **Huit étapes, chacune relue (les images par GPT, qui décide seul ce qui se corrige ; le reste par toi) puis validée par l'utilisateur.** Rien ne passe sans son accord.
 12. **Le scénario et le script sont parfaitement cohérents avant d'être montrés.** Tu les relis pour trouver chaque incohérence, Antigravity les corrige, et la boucle recommence jusqu'à zéro ([2-textes.md](references/2-textes.md), « La cohérence »). Les temps en font partie : un temps de base tenu, chaque autre temps à son emploi, jamais une alternance au hasard entre passé simple, passé composé, imparfait et présent ([2-textes.md](references/2-textes.md), « La langue »).
 13. **Aucun visuel avant la validation du scénario enrichi, aucun plan vidéo payant avant celle de l'animatique.** Le scénario enrichi précise chaque lieu, chaque plan, chaque émotion ([3-decoupage.md](references/3-decoupage.md)). Les scripts le refusent.
 14. **Le budget** : 40 $ par ad, tous appels d'IA confondus, dont 3 $ au plus jusqu'à l'animatique (10 $ pour un drama) ; 250 $ pour un long drama. S'il en faut plus, demande l'enveloppe **avant** de commencer. Le coût s'annonce avant chaque étape payante, et l'accord vaut pour la liste montrée.
@@ -52,7 +52,8 @@ N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à so
 |---|---|---|
 | Écrire les textes | Antigravity, modèle Neon, effort high | `ecrire.py` |
 | Les images | GPT (Codex CLI, Sunburst) ou Antigravity CLI, au choix de l'utilisateur, 0 $ ; 20 à la fois | `plans.py` (les prompts, depuis le scénario enrichi), `image.py` |
-| La seconde paire d'yeux | Codex CLI, 0 $ | `relire.py` |
+| Juger les images (références et plans) | GPT par Codex CLI, 0 $ : son verdict décide | `juger_images.py` |
+| La seconde paire d'yeux (les textes) | Codex CLI, 0 $ | `relire.py` |
 | Voix, musique, bruitages | ElevenLabs en API directe (`eleven_v4`, `music_v2_5`) | `eleven.py` |
 | Les plans muets | Kling v4 en 720p | `kling.py` |
 | Les plans où l'on parle | HeyGen Avatar 6 | `heygen.py` |
@@ -144,7 +145,7 @@ Lis le fichier d'une étape quand tu y arrives, pas avant.
 1. Écris les critères de la review, propres à cette ad, en oui / non.
 2. Annonce le coût de l'étape s'il y en a un. Attends l'accord.
 3. Fabrique.
-4. Relis selon [references/review.md](references/review.md), corrige, relis encore. Note le verdict : `projet.py review <étape> "…"`.
+4. Relis selon [references/review.md](references/review.md) (les images : le juge GPT), corrige, relis encore. Note le verdict : `projet.py review <étape> "…"`.
 5. Montre à l'utilisateur, avec ce que l'étape a coûté, ce que coûtera la suivante, et tes doutes restants, dits franchement.
 6. Note sa réponse avec ses mots : `projet.py valider` ou `projet.py refuser` (avec `--vu` si ta review l'avait déjà signalé).
 

@@ -36,9 +36,9 @@ Chaque prompt reçoit, en plus du plan (image, cadre, émotion, action, objets) 
 
 **Avant de générer**, lis le « Contrôle » que `plans.py` affiche : un plan parlé sans regard écrit, un lieu sans phrase de lumière, une tenue sans description. Corrige le scénario enrichi, pas le prompt. Les choix propres à l'ad (alias de références, écrans, ce qui n'a pas d'image) vont dans `images/plans.json` (voir l'en-tête du script).
 
-**Une scène d'essai d'abord** : la plus difficile (contrechamps, départ + arrivée, un visage qui parle). Tu la relis, puis tu lances tout le reste (`image.py images/lots/departs.json`, puis les arrivées).
+**Une scène d'essai d'abord** : la plus difficile (contrechamps, départ + arrivée, un visage qui parle). Le juge la relit, puis tu lances tout le reste (`image.py images/lots/departs.json`, puis les arrivées).
 
-**20 images à la fois**, avec le moteur choisi pour l'ad (GPT ou Antigravity, `projet.py images`) : dès qu'une finit, la suivante part, et chacune s'affiche dès qu'elle est faite. Relis-les pendant que les suivantes tournent. Un quota épuisé arrête les envois à ce moteur : relance le même lot à son retour, ou avec l'autre moteur (`--moteur`) ; les images faites sont sautées.
+**20 images à la fois**, avec le moteur choisi pour l'ad (GPT ou Antigravity, `projet.py images`) : dès qu'une finit, la suivante part, et chacune s'affiche dès qu'elle est faite. Le juge les relit dès qu'un lot est fini. Un quota épuisé arrête les envois à ce moteur : relance le même lot à son retour, ou avec l'autre moteur (`--moteur`) ; les images faites sont sautées.
 
 ## Fabriquer les images
 
@@ -48,17 +48,28 @@ Chaque prompt reçoit, en plus du plan (image, cadre, émotion, action, objets) 
 - **Un visage qui parlera** : de face ou de trois quarts, assez grand, la bouche fermée ou à peine ouverte, l'expression de la scène (HeyGen la garde), rien devant la bouche, les mains loin du visage ou hors champ, le regard vers celui à qui il parle, juste à côté de l'objectif.
 - À éviter dès l'image, parce que la vidéo le casse : une main refermée sur de petits objets, deux mains qui se tiennent, un volant en gros plan, un personnage minuscule, un outil qui touche le visage, un texte à lire sur un objet qui bouge.
 
-## Relire, sans y passer la journée
+## La relecture : GPT juge
 
-1. **Toi, scène par scène, sur une planche** (toutes les images de la scène côte à côte, dans l'ordre) : les raccords (tenue, manches, objets et leur état, qui est de quel côté), les regards, l'état de départ de chaque action. Puis, à 100 %, seulement les mains et les visages qui parlent.
-2. **Codex, une seule passe, sur les plans à risque** : départ + arrivée, plans parlés, le hook, l'image du film. Consigne courte : raccord, regard, instant de départ, anatomie, échelle ; « bloquant » veut dire « un spectateur le verrait ».
-3. **Ne retouche que ce qui se verrait à l'écran.** Un cadrage décalé de quelques points, un écran vide (son image vient au montage), ce qui relève du goût : non.
-4. **Un défaut qui revient** sur plusieurs plans (une manche, un numéro, un regard) se corrige à la source, le scénario enrichi, `plans.py` ou une référence, puis ces plans se refont ensemble.
-5. **Plus d'une image sur dix à reprendre : arrête-toi** et cherche la cause (prompt, référence) avant de retoucher. Dis-le à l'utilisateur.
+**Toujours** : chaque image passe devant le juge GPT, et son verdict décide. Tu ne re-juges pas : pas de retouche de ton propre chef sur une image qu'il valide, pas de veto sur une correction qu'il demande. Charles, 10/12/2026 : « la relecture des images sera dorénavant faite par gpt ».
 
-Une retouche est une EDIT de l'image (« Keep the image IDENTICAL… Change ONLY this: … »). Elle sort dans `images/_retouches/` tant qu'une relecture lit encore les images, puis prend leur place ; l'ancienne va dans `images/archives/`, et le `.refs.json` de la nouvelle pointe vers elle.
+```bash
+python3 $S/juger_images.py images/lots/departs.json --corriger --placer    # juge, corrige (2 tours), met en place
+python3 $S/juger_images.py images/lots/arrivees.json --corriger --placer
+```
 
-## Les critères de la review
+1. **Le juge reçoit** l'image, ses références, la demande qui l'a faite (et le prompt du plan pour une retouche), l'image du plan d'avant pour les raccords, les mots de l'utilisateur sur la version refusée (`--remarques` : il vérifie d'abord ce point, et ne rouvre pas ce que l'utilisateur a déjà vu et accepté), et ses critères (dans le script, les mêmes que plus bas). Il ne signale que ce qu'un spectateur verrait à l'écran.
+2. **`--corriger`** : la retouche qu'il écrit (ou l'image refaite depuis le plan quand la composition entière est fausse) passe par `image.py`, puis il rejuge ; 2 tours au plus.
+3. **Plusieurs candidats d'un plan** (`-b`, `-c`) : il juge chacun et choisit le meilleur ; les autres vont dans `rebuts/`.
+4. **Ce qu'il n'a pas validé** après les tours part quand même sur la page, avec sa note, et tu le signales à l'utilisateur.
+5. **Un défaut qui revient** sur plusieurs plans se corrige à la source (le scénario enrichi, `plans.py` ou une référence), puis ces plans se refont ensemble. Plus d'une image sur dix à corriger : arrête-toi, cherche la cause, et dis-le à l'utilisateur.
+6. **Un refus de l'utilisateur que le juge avait laissé passer** devient un critère de plus dans `juger_images.py` (`CRITERES`), et une règle de `plans.py` si le prompt en est la cause.
+
+Une retouche est une EDIT de l'image (« Keep the image IDENTICAL… Change ONLY this: … »). Elle sort dans `images/_retouches/`, puis prend sa place quand le juge la valide (`--placer`) ; l'ancienne va dans `images/archives/`, et le `.refs.json` de la nouvelle pointe vers elle.
+
+## Les critères du juge
+
+`juger_images.py` les donne au juge ; une ligne ajoutée ici s'ajoute aussi dans ses `CRITERES`.
+
 
 - [ ] Chaque main : cinq doigts, la bonne main au bout du bon bras (vérifiée par la géométrie, voir review.md).
 - [ ] Le nombre de personnes est celui du plan : aucun double, aucun inconnu au fond, dans un miroir ou une vitre.
