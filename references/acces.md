@@ -17,8 +17,8 @@ Antigravity et Codex ont leur propre connexion, sans clé. Une clé qui manque s
 
 ## Les outils locaux
 
-- Antigravity : `~/.local/bin/agy` (`AGY_BIN`).
-- Codex : `/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex` (`CODEX_BIN`).
+- Antigravity : `~/.local/bin/agy` (`AGY_BIN`). Les textes, et les images quand l'ad l'a choisi.
+- Codex : `/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex` (`CODEX_BIN`). Les relectures, et les images quand l'ad l'a choisi (GPT).
 - Whisper : `~/.venvs/mlx-asr` (`ASR_PYTHON`).
 - ffmpeg, php, node, Pillow. Remotion, si besoin d'une animation que ffmpeg ne fait pas : le dossier donné par `REMOTION_KIT`.
 
@@ -28,7 +28,7 @@ Un outil rangé ailleurs se règle dans `reglages.env`, sous le nom entre parent
 
 | Génération | Prix |
 |---|---|
-| Image, relecture par Codex ; texte par Antigravity ; transcription | 0 $ |
+| Image par Codex ou Antigravity ; relecture par Codex ; texte par Antigravity ; transcription | 0 $ |
 | Voix `eleven_v4` | 0,08 $ les 1 000 caractères |
 | Musique `music_v2_5` | 0,15 $ la minute (`plan` gratuit) |
 | Bruitage | 0,12 $ la minute |

@@ -6,6 +6,7 @@
   projet.py refuser <étape> "<ce qu'il a relevé>" [--vu]     --vu : la review l'avait déjà signalé
   projet.py review <étape> "<verdict de ma review, défauts corrigés>"
   projet.py decision "<décision>"
+  projet.py images gpt|antigravity     le moteur des images de cette ad, choisi par l'utilisateur
   projet.py budget <montant> "<accord de l'utilisateur>" [--animatique <plafond>]
   projet.py regler <n° de dépense> <montant réel> ["note"]
 Étapes : fiche, textes, decoupage, references, images, animatique, lot-30s, lot-1min, video, hook"""
@@ -23,6 +24,7 @@ for nom in ('valider', 'refuser', 'review'):
     if nom == 'valider': x.add_argument('--saute')
     if nom == 'refuser': x.add_argument('--vu', action='store_true')
 x = s.add_parser('decision'); x.add_argument('texte')
+x = s.add_parser('images'); x.add_argument('moteur', choices=['gpt', 'antigravity'])
 x = s.add_parser('budget'); x.add_argument('montant', type=float); x.add_argument('accord'); x.add_argument('--animatique', type=float)
 x = s.add_parser('regler'); x.add_argument('n', type=int); x.add_argument('montant', type=float); x.add_argument('note', nargs='?', default='')
 a = ap.parse_args()
@@ -47,6 +49,7 @@ elif a.cmd == 'etat':
         if e not in p['etapes']: continue      # une étape ajoutée au skill après la création de cette ad
         v = p['etapes'][e]; print(f"  {e:11s} {v['statut']:9s} {v.get('mots', '')[:90]}")
     print(f"Budget : {c.depense(p):.2f} / {p['budget']:.2f} $ (préproduction {c.depense(p, 'preproduction'):.2f} / {p['plafond_animatique']:.2f} $)")
+    print('Images : ' + {'gpt': 'GPT (Codex CLI)', 'antigravity': 'Antigravity CLI'}.get(p.get('images'), "moteur pas encore choisi : le demander à l'utilisateur"))
     for d in p['decisions'][-12:]:
         print(f"  décision {d['quand']} : {d['texte']}")
     for e in c.ETAPES:
@@ -67,6 +70,9 @@ else:
             p['journal'].append({'quand': quand, 'etape': a.etape, 'type': 'refus', 'texte': a.texte, 'vu_par_la_review': a.vu})
         elif a.cmd == 'review':
             p['journal'].append({'quand': quand, 'etape': a.etape, 'type': 'review', 'texte': a.texte})
+        elif a.cmd == 'images':
+            if p.get('images') != a.moteur: p['decisions'].append({'quand': quand, 'texte': f"images par {a.moteur} (avant : {p.get('images') or 'pas choisi'})"})
+            p['images'] = a.moteur
         elif a.cmd == 'decision':
             p['decisions'].append({'quand': quand, 'texte': a.texte})
         elif a.cmd == 'budget':

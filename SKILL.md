@@ -1,6 +1,6 @@
 ---
 name: creation-ads-video
-description: Pilote la création complète d'une ad vidéo Meta (Facebook, Instagram), du concept au MP4 livré, pour toute marque et tout format (voix off, podcast, drama, docu, cartoon, Pixar, témoignage, face caméra). Claude écrit les prompts et fait lui-même les appels (Antigravity pour les textes, Codex pour les images, ElevenLabs pour les voix, la musique et les bruitages, Kling et HeyGen pour les plans), relit tout, puis fait valider chaque étape. À utiliser dès que l'utilisateur veut créer, produire, décliner ou reprendre une ad, une pub vidéo, une créa Meta, un hook, un script d'ad, un animatique ou un storyboard d'ad, même s'il ne nomme pas le skill, s'il ne parle que d'une seule étape, ou s'il arrive avec un scénario, des images, des voix ou un montage déjà prêts.
+description: Pilote la création complète d'une ad vidéo Meta (Facebook, Instagram), du concept au MP4 livré, pour toute marque et tout format (voix off, podcast, drama, docu, cartoon, Pixar, témoignage, face caméra). Claude écrit les prompts et fait lui-même les appels (Antigravity pour les textes, GPT par Codex ou Antigravity pour les images, ElevenLabs pour les voix, la musique et les bruitages, Kling et HeyGen pour les plans), relit tout, puis fait valider chaque étape. À utiliser dès que l'utilisateur veut créer, produire, décliner ou reprendre une ad, une pub vidéo, une créa Meta, un hook, un script d'ad, un animatique ou un storyboard d'ad, même s'il ne nomme pas le skill, s'il ne parle que d'une seule étape, ou s'il arrive avec un scénario, des images, des voix ou un montage déjà prêts.
 ---
 
 # Création d'ads vidéo pour Meta
@@ -9,7 +9,7 @@ Le but : une ad qui arrête le pouce, qu'on regarde jusqu'au bout, et qui donne 
 
 Tu es le réalisateur. Tu écris les briefs et les prompts, tu fais les appels, tu relis, tu corriges. L'utilisateur reçoit un travail déjà relu, et il tranche.
 
-Dans tous les exemples, `S=~/.claude/skills/creation-ads-video/scripts` (à redéfinir dans chaque commande), et les commandes se lancent depuis le dossier de l’ad. Chaque script dit son usage dans ses premières lignes ; lis-les avant de t’en servir. Antigravity met de quelques secondes à plus de 10 min par tour, une image Codex 1 à 4 min, Kling et HeyGen plusieurs minutes : lance ces appels en arrière-plan.
+Dans tous les exemples, `S=~/.claude/skills/creation-ads-video/scripts` (à redéfinir dans chaque commande), et les commandes se lancent depuis le dossier de l’ad. Chaque script dit son usage dans ses premières lignes ; lis-les avant de t’en servir. Antigravity met de quelques secondes à plus de 10 min par tour, une image 1 à 4 min, Kling et HeyGen plusieurs minutes : lance ces appels en arrière-plan.
 
 ## Deux niveaux de règles
 
@@ -51,7 +51,7 @@ N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à so
 | Pour | Outil | Script |
 |---|---|---|
 | Écrire les textes | Antigravity, modèle Neon, effort high | `ecrire.py` |
-| Les images | Codex CLI (Sunburst), 0 $ | `plans.py` (les prompts, depuis le scénario enrichi), `image.py` |
+| Les images | GPT (Codex CLI, Sunburst) ou Antigravity CLI, au choix de l'utilisateur, 0 $ ; 20 à la fois | `plans.py` (les prompts, depuis le scénario enrichi), `image.py` |
 | La seconde paire d'yeux | Codex CLI, 0 $ | `relire.py` |
 | Voix, musique, bruitages | ElevenLabs en API directe (`eleven_v4`, `music_v2_5`) | `eleven.py` |
 | Les plans muets | Kling v4 en 720p | `kling.py` |
@@ -66,6 +66,7 @@ Pas d'autre modèle sur un échec : on change le prompt, l'image de départ ou l
 ## Démarrer
 
 1. **Reprise** : si un `projet.json` existe pour cette ad, lance `projet.py etat` dans son dossier et reprends là où elle en est. Les décisions notées priment sur ce que tu déduirais.
+   **Le moteur des images** : `projet.py etat` le dit. Pas encore choisi : demande-le tout de suite (« GPT ou Antigravity ? »). Déjà choisi : dis-le en une ligne, il peut en changer pour cette session (`projet.py images gpt|antigravity`).
    **Travail déjà fait** : s'il arrive avec un scénario, des images, des voix ou un montage, lis aussi « Arriver avec du travail déjà fait », plus bas.
 2. **Sinon, lis le fichier du format** (tableau plus bas), et seulement celui-là : il dit ce que la fiche doit contenir en plus.
 3. **La fiche.** Remplis-la avec ce que l'utilisateur a donné et ce que tu trouves (site de la marque, page du produit, fichiers du projet). Ne demande que ce qui manque vraiment, en une fois :
@@ -74,12 +75,13 @@ Pas d'autre modèle sur un échec : on change le prompt, l'image de départ ou l
    - le concept (il est déjà donné), le format, la durée, le ton ;
    - l'offre et le geste attendu au clic, sans prix ;
    - les **faits** : avis, témoignages, chiffres, études, garanties. L'histoire peut s'inventer ; un chiffre, une étude, un ingrédient, une personne réelle ou un document viennent de la fiche, et tu n'en inventes pas. Une vraie histoire de client rend l'« histoire vraie » bien plus forte : demande s'il y en a une ;
-   - le budget, s'il sort du cadre.
+   - le budget, s'il sort du cadre ;
+   - **le moteur des images**, s'il ne l'a pas dit : GPT (par Codex, en 1088 × 1920) ou Antigravity (Gemini, des images plus petites, un quota qui s'épuise vite). Les deux tournent en CLI, à 0 $.
 4. **Crée le dossier** dans le projet de la marque, jamais dans un dossier temporaire. Marque sans projet connu : demande où, en proposant un endroit.
    ```bash
    python3 $S/projet.py init <dossier> --nom "…" --format drama --duree 90
    ```
-   Ajoute `--long-drama` au-delà de 5 min. Écris la fiche dans `fiche.md`, fais-la valider (`projet.py valider fiche "…"`).
+   Ajoute `--long-drama` au-delà de 5 min. Note le moteur des images (`projet.py images gpt` ou `antigravity`). Écris la fiche dans `fiche.md`, fais-la valider (`projet.py valider fiche "…"`).
 5. **Vérifie les accès**, gratuitement : `python3 $S/acces.py`. Dis tout de suite ce qui manque et l'étape que ça bloque.
 
 ## Arriver avec du travail déjà fait
@@ -152,10 +154,10 @@ Lis le fichier d'une étape quand tu y arrives, pas avant.
 
 Des pages locales, chacune lancée en arrière-plan : l'utilisateur voit tout sur une seule page. Quand il clique « Envoyer », la page se ferme et le script affiche ses réponses (le détail est dans `validations/`). **Les visages et les voix se choisissent ; tout le reste est validé d'avance, et il n'invalide que ce qui ne va pas.**
 
-- **Les visages**, en phase 1 de l'étape 4, en même temps que les autres assets : `valider_visages.py`. Pour chaque personnage, quatre visages candidats, par GPT, en grand. Il valide un visage d'un clic, ou répond « Aucun ne convient » et dit ce qui ne va pas. Rien n'est validé d'avance.
+- **Les visages**, en phase 1 de l'étape 4, en même temps que les autres assets : `valider_visages.py`. Pour chaque personnage, quatre visages candidats, par le moteur choisi, en grand. Il valide un visage d'un clic, ou répond « Aucun ne convient » et dit ce qui ne va pas. Rien n'est validé d'avance.
 - **Les voix** : `valider_voix.py`. Un bloc par personnage : sa photo, sa vraie réplique, ses voix candidates, ta préférée marquée. Il choisit une voix d'un clic, ou répond « Aucune ne convient » et dit ce qui manque. Rien n'est choisi d'avance.
 - **Les assets** : `valider_assets.py`. En phase 1, avec les visages : les lieux, les objets, les écrans, la musique, les ambiances, les bruitages. En phase 2, quand visages et lieux sont validés : les personnages dans leurs tenues, sur leur page à eux, le visage validé en incrustation. Plus tard, sur d'autres pages : les images des plans, les plans vidéo. Groupés et en grand, la référence en incrustation ; un clic ouvre en plein écran. **Tout est validé par défaut** : il invalide ce qui ne va pas et écrit le problème.
-- **Ensuite, la boucle** : `suivi.py` dit ce qui est validé, à refaire (avec ses mots), en attente, et les images périmées (faites depuis une référence qui a changé). Refais seulement ce qu'il a refusé, avec GPT : range la version refusée dans `archives/`, la nouvelle reprend son chemin. Repasse la review, puis rouvre la page avec seulement ceux-là, avec `avant` (la version refusée) et `remarque` (ses mots). Jusqu'à « Tout est validé. ». Note ses mots : `projet.py refuser <étape> "…"`, puis `valider` quand tout passe. Le détail : [4-references.md](references/4-references.md), « La boucle de validation ».
+- **Ensuite, la boucle** : `suivi.py` dit ce qui est validé, à refaire (avec ses mots), en attente, et les images périmées (faites depuis une référence qui a changé). Refais seulement ce qu'il a refusé, avec le moteur choisi : range la version refusée dans `archives/`, la nouvelle reprend son chemin. Repasse la review, puis rouvre la page avec seulement ceux-là, avec `avant` (la version refusée) et `remarque` (ses mots). Jusqu'à « Tout est validé. ». Note ses mots : `projet.py refuser <étape> "…"`, puis `valider` quand tout passe. Le détail : [4-references.md](references/4-references.md), « La boucle de validation ».
 - **Les textes** : un texte qui se lit d'une traite, sans tableau ni commentaire autour.
 - **Le scénario enrichi** : le fichier, ouvert pour lui, dans l'ordre du film, avec son bilan en une ligne.
 - **L'animatique et les rendus** : le fichier, ouvert pour lui, plus une phrase.

@@ -15,6 +15,8 @@ d'un prompt trop pauvre, pas du modèle. Chaque prompt reçoit donc :
  - les références dans cet ordre : les personnes (4 au plus), puis la vue du lieu (plan large ou moyen) ou les objets (plan serré),
    puis le visage de chacun en plan serré ; 5 au plus ;
  - des mains seules (`*-mains`) portent les manches de la tenue que le personnage a dans cette scène.
+ - les personnes comptées (« exactement 2 : … »), les corps (le poids posé), les visages (ceux des références), le lieu
+   (une perspective, des meubles entiers), les ombres qui suivent la lumière (10/12/2026, « pousse au max les prompts »).
 
 Le scénario suit le format de 3-decoupage.md. Réglages propres à l'ad, facultatifs, dans images/plans.json :
   {"alias": {"ecrin": "references/objets/bague-ecrin.png",
@@ -47,7 +49,22 @@ AVANT = ("THE INSTANT: this image is the instant just BEFORE the action below. N
          "fallen, broken, opened, bled or been thrown; nobody has knelt, cried out, turned or touched yet; someone who arrives is only at "
          "the edge of the frame. If WHAT WE SEE describes the result of the action, draw the state just before it.")
 TENUE = ("COSTUMES (this text wins over the reference images when they differ; numbers, armbands, badges, ribbons and crests stay "
-         "visible whenever that part of the body is in frame):")
+         "visible whenever that part of the body is in frame). Each garment is built like a real one: its collar, its buttons in a line, "
+         "its seams, sleeves ending at the wrists, folds where the body bends, the same on both sides of the body:")
+GENS = ("PEOPLE IN THE FRAME: exactly {n}: {noms}, each of them once. Every other part of the frame shows the place itself.")
+GENS_FOULE = ("PEOPLE IN THE FRAME: {noms}, each of them once; around them only the extras that WHAT WE SEE and OBJECTS AND EXTRAS describe, each a "
+              "distinct person with their own face, build, posture and clothes.")
+CORPS = ("BODIES (check each person before finishing): two arms and two legs, at natural angles, with the proportions of a real body "
+         "of that age; the weight carried by what carries it: feet flat on the ground, a seated person's thighs on the seat and back "
+         "against the backrest, elbows resting on the table when they lean; hair and clothes fall with gravity. Bodies, furniture and "
+         "objects each keep their own space and touch only where they meet.")
+VISAGES = ("FACES: each face with a reference image is exactly that face, at the age given: the same eyes, nose, mouth, ears, hairline, hair length and "
+           "colour, skin, marks, glasses and jewellery. Two eyes looking in the same direction, round irises of the same colour, natural "
+           "teeth, two ears at the same height. Each expression is the emotion of this instant, played by a real person.")
+LIEU_REEL = ("THE PLACE: one coherent perspective from the camera position, vertical lines straight, one horizon. Every piece of "
+             "furniture is complete and stands on the floor (a chair on its four legs, a table on its legs); doors, windows, walls and "
+             "furniture are where the camera axis and the place reference put them, with only what they show on surfaces.")
+
 PRES = ("The place reference shows the place along this camera axis. The camera stands at the distance of the framing: behind each "
         "person only what lies behind their position in the place; what stands between the camera and them (a table, a chair) is out "
         "of frame or a soft edge in the foreground, never behind them.")
@@ -81,6 +98,7 @@ PAPIERS = ("PAPERS, DRAWINGS, PHOTOS AND CARDS (critical, check their orientatio
 MOTS_PAPIER = re.compile(r"\b(feuilles?|papiers?|contrats?|cahiers?|carnets?|dessins?|lettres?|photos?|photomaton|cartes?|badges?|"
                          r"documents?|dossiers?|livres?|enveloppes?|affiches?|journal|journaux|tickets?|pages?|ordonnances?|test|"
                          r"bâtonnet|écriteau|pancarte)\b", re.I)
+MOTS_FOULE = re.compile(r"\b(foule|public|supporters?|spectateurs?|passants?|clients?|élèves|joueurs|équipes?|invités|gens|monde)\b", re.I)
 MOTS_MAINS = re.compile(r"\bmains?\b|doigts?|paume|poing|poignet|pouce|-mains", re.I)
 OBJETS_REELS = ("REAL OBJECTS, built like the real thing: a phone seen from the back shows its camera module (two or three round "
                 "lenses and a small flash, in a top corner) and its plain back; seen from the front, its screen (a plain glow); on a "
@@ -305,10 +323,12 @@ def construire(p, avertir):
         tenues.append(f"- {nom}{f' at {age}' if age else ''}" + (f" ({silh})" if silh else '') + f": {quoi}" +
                       (" — only the hands are seen; their sleeves are those of this costume" if r.endswith('-mains') else ''))
     # un personnage nommé dans le plan (ses mains, son dos…) sans image de référence : sa tenue de la scène, en mots
-    bouts_plan = [x for x in re.split(r'[;.]', ' ; '.join([p.get('image', ''), p.get('action', '')])) if 'hors champ' not in x]
+    bouts_plan = [x for x in re.split(r'[;.]', ' ; '.join([p.get('image', ''), p.get('action', '')])) if not re.search(r'hors (?:du )?(?:champ|cadre)', x)]
     deja = {q[0] for _, _, q in persos}
+    sans_ref = []   # nommés dans le plan, sans image de référence
     for nom in PERSOS:
         if nom in deja or not any(re.search(r'\b' + re.escape(nom) + r'\b', x) for x in bouts_plan): continue
+        sans_ref.append(nom)
         t_ = next((k for k, v in TENUES.items() if v['nom'] == nom and p['scene'] in scenes_de(v['scenes']) and not k.endswith('-mains')), None)
         if t_: tenues.append(f"- {nom} (no reference image in this shot; only what the framing shows): {TENUES[t_]['quoi']}")
     # les références, 5 au plus
@@ -351,6 +371,16 @@ def construire(p, avertir):
     gens = {}
     for r, f_, (nom, age, prefixe) in persos:
         if not r.endswith('-mains'): gens[nom] = (age, hauteur(nom, prefixe))
+    for nom in sans_ref: gens.setdefault(nom, (PERSOS[nom]['age'], hauteur(nom, '')))
+    mains_de = sorted({q[0] for r, _, q in persos if r.endswith('-mains')} - set(gens))
+    foule = bool(figur) or bool(MOTS_FOULE.search(p.get('image', '')))
+    if gens:
+        noms = ', '.join(gens) + (f", and the hands of {', '.join(mains_de)}" if mains_de else '')
+        compte = (GENS_FOULE if foule else GENS).format(n=len(gens) + len(mains_de), noms=noms)
+    elif mains_de:
+        compte = f"PEOPLE IN THE FRAME: only the hands of {', '.join(mains_de)}" + ('' if foule else '; nobody else is in the frame') + '.'
+    else:
+        compte = ''
     tailles = ''
     if len(gens) >= 2:
         for nom, (age, h) in gens.items():
@@ -383,14 +413,19 @@ def construire(p, avertir):
         ("REFERENCES: " + '; '.join(legende) + '.') if legende else '',
         PARLE if parle else '',
         PLUIE_PARLE if pluie else '',
-        MAINS if (persos or MOTS_MAINS.search(tout)) else '',
+        MAINS if (persos or sans_ref or MOTS_MAINS.search(tout)) else '',
         MAINS_SUJET if mains_sujet else '',
         ("LEFT AND RIGHT HANDS IN THIS SHOT (the character's own left and right): " + ' ; '.join(x.strip() for x in cote) + '.') if cote else '',
         tailles,
+        compte,
+        CORPS if gens else '',
+        VISAGES if gens and not p['cadrage'].lower().startswith('insert') else '',
         PAPIERS if papiers else '',
         OBJETS_REELS if MOTS_REELS.search(tout) else '',
+        LIEU_REEL if lieu else '',
         CASSE if p['type'].startswith('Kling') else '',
-        f"Light: {lumiere}" if lumiere else ''] if x)
+        (f"Light: {lumiere} The shadows fall away from this light; windows, mirrors and glass reflect only what is in the place."
+         if lumiere else '')] if x)
     if not lumiere and lieu: avertir(f"{p['id']} : pas de phrase de lumière `{lum}` au § 2 `{lieu}`")
     sortie = f"images/{p['id']}{'-depart' if 'arrivée' in p['type'] else ''}.png"
     return {'id': p['id'], 'sortie': sortie, 'prompt': prompt, 'refs': [f for _, f, _, _ in choix]}

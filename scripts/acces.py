@@ -20,7 +20,7 @@ def js(b):
 
 
 print('— Outils locaux')
-for nom, chemin in (('Antigravity (écrivain)', c.AGY), ('Codex (images et relecture)', c.CODEX), ('Transcription mlx-whisper', c.ASR)):
+for nom, chemin in (('Antigravity (textes, images au choix)', c.AGY), ('Codex (images au choix, relecture)', c.CODEX), ('Transcription mlx-whisper', c.ASR)):
     ligne(Path(chemin).exists(), nom, '' if Path(chemin).exists() else chemin + ' absent')
 for b in ('ffmpeg', 'ffprobe', 'php', 'node'):
     ligne(bool(shutil.which(b)), b)

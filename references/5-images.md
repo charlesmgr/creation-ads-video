@@ -24,18 +24,24 @@ Chaque prompt reçoit, en plus du plan (image, cadre, émotion, action, objets) 
 - **les mains, en vigilance renforcée** : cinq doigts, chaque main au bout du bon bras, la gauche et la droite situées dans l'image (face caméra, de dos, ou vues par leur propriétaire), une prise réelle ; « les mains sont le sujet » pour un insert sur des mains ; la main gauche ou droite que le plan nomme ;
 - **les feuilles, dessins, photos et badges à l'endroit pour le spectateur**, la tête des personnages en haut de l'image ; une feuille qu'on lit fait face à celui qui la lit. La consigne est écrite en positif : nommer « à l'envers » le fait dessiner (essai du 10/12/2026) ;
 - **les tailles relatives** (ligne Silhouette du § 3) dès que deux personnes sont dans le plan : une enfant de 1,20 m arrive à la poitrine de sa mère, pas à son épaule ;
+- **les personnes à l'image, comptées** : « exactement 2 : Rosa, Lucinda, chacune une fois », et le reste du cadre montre le lieu ; dans une foule, les figurants décrits, chacun avec son visage ;
+- **les corps, les visages et le lieu, en vigilance** : deux bras, deux jambes, le poids posé (les pieds au sol, l'assise sur la chaise) ; chaque visage celui de sa référence, les deux yeux dans la même direction ; une seule perspective, les verticales droites, chaque meuble entier et posé au sol ; les ombres qui suivent la lumière ; chaque vêtement construit comme un vrai (col, boutons alignés, coutures) ;
 - **les objets réels construits comme en vrai** : un téléphone vu de dos montre ses objectifs (Charles, 10/12/2026 : « montre-le de dos, avec les objectifs appareil photo », 9 images refusées) ;
 - **la taille de plan définie en anglais** (« a medium close-up: from the top of the head to the middle of the chest »), la mise en place de la scène (« Qui, où »), et le plan d'avant dans le même lieu, pour les raccords ;
 - **les références dans cet ordre** : les personnes (4 au plus) ; puis la vue du lieu en plan large ou moyen, ou les objets en plan serré ; puis, en plan serré, le visage validé de chacun, au bon âge. 5 au plus.
 
+**Le modèle reçoit le prompt entier, mot pour mot**, et vérifie l'image avant de l'enregistrer : les personnes, les corps, les objets, le lieu, les papiers, le cadre. Il la refait jusqu'à trois fois si un point manque (`image.py`, pour les deux moteurs). Un prompt long n'est pas un défaut : chaque ligne y empêche une erreur qu'on a vue.
+
 **Avant de générer**, lis le « Contrôle » que `plans.py` affiche : un plan parlé sans regard écrit, un lieu sans phrase de lumière, une tenue sans description. Corrige le scénario enrichi, pas le prompt. Les choix propres à l'ad (alias de références, écrans, ce qui n'a pas d'image) vont dans `images/plans.json` (voir l'en-tête du script).
 
-**Une scène d'essai d'abord** : la plus difficile (contrechamps, départ + arrivée, un visage qui parle). Tu la relis, puis tu lances tout le reste (`image.py images/lots/departs.json --par 16`, puis les arrivées).
+**Une scène d'essai d'abord** : la plus difficile (contrechamps, départ + arrivée, un visage qui parle). Tu la relis, puis tu lances tout le reste (`image.py images/lots/departs.json`, puis les arrivées).
+
+**20 images à la fois**, avec le moteur choisi pour l'ad (GPT ou Antigravity, `projet.py images`) : dès qu'une finit, la suivante part, et chacune s'affiche dès qu'elle est faite. Relis-les pendant que les suivantes tournent. Un quota épuisé arrête les envois à ce moteur : relance le même lot à son retour, ou avec l'autre moteur (`--moteur`) ; les images faites sont sautées.
 
 ## Fabriquer les images
 
 - **9:16**, l'essentiel dans la zone du 4:5 (les 285 px du haut et du bas tombent à la coupe), et la **bande des sous-titres libre** : de 51 à 66 % de la hauteur en partant du haut, les deux formats confondus. Ce qui compte tient donc entre 16 et 50 %, ou entre 67 et 84 %.
-- **L'image d'arrivée est une retouche de l'image de départ**, seule en entrée (`plans.py` l'écrit ainsi). Demandée comme une image neuve, elle revient recadrée.
+- **L'image d'arrivée est une retouche de l'image de départ**, seule en entrée (`plans.py` l'écrit ainsi). Demandée comme une image neuve, elle revient recadrée. Elle se fait avec le même moteur que le départ : Antigravity rend des images plus petites (756 × 1344) que GPT (1088 × 1920), et un départ et une arrivée de tailles différentes ne s'enchaînent pas dans Kling.
 - Plusieurs plans dans le même axe : retouche de l'image validée de cet axe, pour garder le décor. Un plan se cherche d'abord dans un recadrage d'une image validée.
 - **Un visage qui parlera** : de face ou de trois quarts, assez grand, la bouche fermée ou à peine ouverte, l'expression de la scène (HeyGen la garde), rien devant la bouche, les mains loin du visage ou hors champ, le regard vers celui à qui il parle, juste à côté de l'objectif.
 - À éviter dès l'image, parce que la vidéo le casse : une main refermée sur de petits objets, deux mains qui se tiennent, un volant en gros plan, un personnage minuscule, un outil qui touche le visage, un texte à lire sur un objet qui bouge.
@@ -53,10 +59,12 @@ Une retouche est une EDIT de l'image (« Keep the image IDENTICAL… Change ONLY
 ## Les critères de la review
 
 - [ ] Chaque main : cinq doigts, la bonne main au bout du bon bras (vérifiée par la géométrie, voir review.md).
-- [ ] Chaque corps : proportions justes, personne ne flotte ; l'échelle de chaque personne, objet et meuble est la même d'un plan à l'autre.
+- [ ] Le nombre de personnes est celui du plan : aucun double, aucun inconnu au fond, dans un miroir ou une vitre.
+- [ ] Chaque corps : proportions justes, personne ne flotte, chaque assise et chaque pied portent leur poids ; l'échelle de chaque personne, objet et meuble est la même d'un plan à l'autre.
 - [ ] Même visage, même âge, même tenue (manches, numéro, brassard, badge, ruban), mêmes bijoux d'un plan à l'autre de la scène.
 - [ ] Chaque regard va où le plan le dit ; personne ne regarde l'objectif sans que ce soit écrit.
 - [ ] L'image montre l'instant d'avant l'action, pas son résultat.
+- [ ] Une seule perspective, les verticales droites, chaque meuble entier et posé au sol ; les ombres suivent la lumière.
 - [ ] Le lieu suit son plan : mêmes meubles, mêmes murs derrière les mêmes personnes, même lumière ; en contrechamp, rien ne passe derrière quelqu'un qui était devant lui.
 - [ ] Chaque feuille, dessin, photo, carte ou badge est à l'endroit pour le spectateur (les visages et les personnages la tête en haut) ; une feuille qu'on lit fait face à celui qui la lit.
 - [ ] Un téléphone vu de dos montre ses objectifs ; chaque objet est construit comme en vrai.

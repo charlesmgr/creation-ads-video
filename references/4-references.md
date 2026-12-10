@@ -11,13 +11,13 @@ Tout ce qui revient à l'écran ou à l'oreille a sa référence validée avant 
    - chaque voix, les musiques, les ambiances et les bruitages qui comptent.
 2. **Le style de l'ad**, choisi pour elle : la lumière, l'appareil, le grain, la palette. Joue là-dessus, deux ads ne se ressemblent pas.
 3. **Les lieux** sont décrits dans le scénario enrichi : le plan vu de haut, les axes, la place de chacun scène par scène, ce qu'il y a derrière chaque personne, et **la phrase de lumière** de chaque moment, recopiée mot pour mot dans chaque prompt du lieu. Les tenues, les âges et l'état des objets aussi : ne les réinvente pas dans un prompt.
-4. **Phase 1 : les visages et les autres assets**, en même temps, tous par GPT :
+4. **Phase 1 : les visages et les autres assets**, en même temps, tous par le moteur choisi (GPT ou Antigravity) :
    - les visages, plusieurs par personnage (« Les visages ») ;
    - les lieux, les objets et les écrans, sans personnage ; la musique, les ambiances et les bruitages ;
    - les voix, dès que les visages sont validés : la page des voix montre le visage choisi.
 5. **Phase 2 : les personnages dans leurs tenues**, seulement quand les visages et les lieux sont validés, chacun depuis son visage et, s'il est dans un décor, depuis ce lieu (« Les personnages »).
 
-Chaque phase passe par la boucle de validation (plus bas) : les pages s'ouvrent dans le navigateur, l'utilisateur envoie, tu refais avec GPT ce qu'il a refusé, puis tu rouvres la page avec seulement ce qui a changé. Jusqu'à ce que tout soit validé.
+Chaque phase passe par la boucle de validation (plus bas) : les pages s'ouvrent dans le navigateur, l'utilisateur envoie, tu refais avec le moteur choisi ce qu'il a refusé, puis tu rouvres la page avec seulement ce qui a changé. Jusqu'à ce que tout soit validé.
 
 **Valider** : les visages et les voix se choisissent ; tout le reste est validé d'avance, et l'utilisateur n'invalide que ce qui ne va pas.
 
@@ -26,6 +26,13 @@ Chaque phase passe par la boucle de validation (plus bas) : les pages s'ouvrent 
 `image.py` prend un lot en JSON et lance plusieurs images à la fois (0 $, 1 à 4 min chacune).
 
 **L'ordre du prompt**, en anglais : l'identité, la tenue, la scène, la composition, la photo (appareil, objectif, lumière, grain), « a real photo, not an advertisement, not CGI », puis « Avoid: … ».
+
+**Tout décrire.** Une référence sert à des dizaines de plans : un détail qu'elle invente se recopie partout. Le prompt décrit chaque chose qui sera dans l'image, avec sa matière, sa couleur, sa taille et sa place, tirées du scénario enrichi :
+- un lieu : le sol, les murs, le plafond, chaque meuble et sa place sur le plan du lieu, ce qui est posé sur chaque surface, chaque porte et chaque fenêtre, ce qu'on voit derrière ; la phrase de lumière ; une seule perspective, les verticales droites, chaque meuble entier et posé au sol ;
+- une personne : ses traits, sa taille en mètres, sa corpulence, sa coiffure, chaque pièce de sa tenue (col, boutons, matière, couleur), ses accessoires, ses mains ;
+- un objet : ses dimensions en centimètres, ses matières, comment il est construit en vrai (un téléphone vu de dos montre ses objectifs), son état.
+
+`image.py` donne le prompt entier au modèle, mot pour mot, et lui fait vérifier l'image avant de l'enregistrer.
 
 **De vraies gens**
 - Décris une personne ordinaire par ses traits : le front, le nez, les dents, la corpulence, les cheveux. Bannis handsome, beautiful, chiseled, strong jaw, elegant, model, actor. C'est ce qui sépare un visage vrai d'un visage « IA ».
@@ -47,7 +54,7 @@ Chaque phase passe par la boucle de validation (plus bas) : les pages s'ouvrent 
 
 Tout part d'eux : les tenues, les âges, les plans, et la voix qu'on choisit sur la photo. Un visage qui change plus tard oblige à tout refaire. L'utilisateur les choisit donc d'abord, parmi plusieurs.
 
-1. **Quatre visages par personnage**, par GPT, depuis la même description, dans un même lot (`references/lots/visages.json`), écrits dans `references/visages/<id>-1.png` à `-4.png`. Le visage est la seule chose qui change :
+1. **Quatre visages par personnage**, par le moteur choisi, depuis la même description, dans un même lot (`references/lots/visages.json`), écrits dans `references/visages/<id>-1.png` à `-4.png`. Le visage est la seule chose qui change :
    - un portrait de face, la tête et les épaules, le regard vers l'objectif, une expression naturelle ;
    - la lumière du jour, douce, sur un fond uni et neutre ; un haut simple et neutre ;
    - **l'ultra-réalisme d'abord** : une vraie photo, une personne ordinaire décrite par ses traits (« De vraies gens » plus haut), l'âge exact, l'origine, la corpulence.
@@ -60,7 +67,7 @@ Tout part d'eux : les tenues, les âges, les plans, et la voix qu'on choisit sur
 
 Phase 2 : seulement quand `suivi.py` dit « Phase 1 validée » (les visages, les lieux, les objets).
 
-- **Chaque personnage × chaque tenue × chaque âge** que demande le scénario enrichi, plus un trois-quarts, par GPT, chacun depuis son visage validé (`references/<id>-visage.png`) : « the person in the first reference, keep the exact face and identity ». Lot `references/lots/personnages.json`, sorties `references/personnages/<id>-<tenue>.png`.
+- **Chaque personnage × chaque tenue × chaque âge** que demande le scénario enrichi, plus un trois-quarts, chacun depuis son visage validé (`references/<id>-visage.png`) : « the person in the first reference, keep the exact face and identity ». Lot `references/lots/personnages.json`, sorties `references/personnages/<id>-<tenue>.png`.
 - **Un personnage dans un décor** part aussi de ce lieu, dans sa version validée la plus récente : le visage en première référence, le lieu en deuxième (`"refs": ["references/<id>-visage.png", "references/lieux/<lieu>.png"]` : c'est ce qui permet à `suivi.py` de voir qu'un lieu a changé), et la phrase de lumière du lieu recopiée mot pour mot. Même mur, mêmes meubles, même lumière, même échelle.
 - **Un lieu refait** (à n'importe quel tour, même après la phase 2) rend périmées les images de personnages faites depuis son ancienne version. `suivi.py` les liste : refais-les depuis la nouvelle, puis remontre-les. Pareil pour un visage rechoisi.
 - **Ta review** : le même visage partout, comparé au visage validé, en zoom ; le personnage posé dans le lieu tel qu'il est validé (le décor, la lumière, la taille) ; les mains, les proportions, la tenue qui va avec l'époque et le métier.
@@ -122,7 +129,7 @@ Les pages s'ouvrent dans le navigateur, chacune lancée en arrière-plan. Les fi
 
 1. **Ouvre la page** quand tout ce qu'elle montre est prêt et relu. Les pages d'une même phase peuvent être ouvertes en même temps.
 2. **Quand il envoie**, `python3 $S/suivi.py` : ce qui est validé, ce qui est à refaire avec ses mots, ce qui attend encore, et les images périmées.
-3. **Refais avec GPT**, sans attendre les autres pages :
+3. **Refais avec le moteur choisi**, sans attendre les autres pages :
    - range la version refusée dans `archives/`, à côté d'elle (`references/lieux/archives/bistrot-v1.png`) : la nouvelle reprend son chemin ;
    - réécris son prompt depuis ses mots, puis `image.py lot.json --seulement <ids>` ;
    - pour un visage refusé, quatre nouveaux candidats, avec de nouveaux noms (`-5.png` à `-8.png`) ;
