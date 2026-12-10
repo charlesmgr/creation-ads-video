@@ -34,7 +34,7 @@ Chaque prompt reçoit, en plus du plan (image, cadre, émotion, action, objets) 
 
 **Le modèle reçoit le prompt entier, mot pour mot**, et vérifie l'image avant de l'enregistrer : les personnes, les corps, les objets, le lieu, les papiers, le cadre. Il la refait jusqu'à trois fois si un point manque (`image.py`, pour les deux moteurs). Un prompt long n'est pas un défaut : chaque ligne y empêche une erreur qu'on a vue.
 
-**Avant de générer**, lis le « Contrôle » que `plans.py` affiche : un plan parlé sans regard écrit, un lieu sans phrase de lumière, une tenue sans description. Corrige le scénario enrichi, pas le prompt. Les choix propres à l'ad (alias de références, écrans, ce qui n'a pas d'image) vont dans `images/plans.json` (voir l'en-tête du script).
+**Avant de générer**, lis le « Contrôle » que `plans.py` affiche : un plan parlé sans regard écrit, un lieu sans phrase de lumière, une tenue sans description. Corrige le scénario enrichi, pas le prompt. Relis aussi la tenue et les objets de chaque plan à refaire contre leurs références validées : si le texte et l'image validée diffèrent, c'est le texte qui s'aligne sur ce que l'utilisateur a validé (10/12/2026 : le tableau disait « chemise blanche », la référence et toute la scène montraient un tee-shirt ; le juge a imposé la chemise, et le raccord cassait). Les choix propres à l'ad (alias de références, écrans, ce qui n'a pas d'image) vont dans `images/plans.json` (voir l'en-tête du script).
 
 **Une scène d'essai d'abord** : la plus difficile (contrechamps, départ + arrivée, un visage qui parle). Le juge la relit, puis tu lances tout le reste (`image.py images/lots/departs.json`, puis les arrivées).
 
@@ -53,22 +53,34 @@ Chaque prompt reçoit, en plus du plan (image, cadre, émotion, action, objets) 
 **Toujours** : chaque image passe devant le juge GPT, et son verdict décide. Tu ne re-juges pas : pas de retouche de ton propre chef sur une image qu'il valide, pas de veto sur une correction qu'il demande. Charles, 10/12/2026 : « la relecture des images sera dorénavant faite par gpt ».
 
 ```bash
-python3 $S/juger_images.py images/lots/departs.json --corriger --placer    # juge, corrige (2 tours), met en place
+python3 $S/juger_images.py images/lots/departs.json --corriger --placer    # juge, corrige (1 tour, 3 candidats), met en place
 python3 $S/juger_images.py images/lots/arrivees.json --corriger --placer
 ```
 
-1. **Le juge reçoit** l'image, ses références, la demande qui l'a faite (et le prompt du plan pour une retouche), l'image du plan d'avant pour les raccords, les mots de l'utilisateur sur la version refusée (`--remarques` : il vérifie d'abord ce point, et ne rouvre pas ce que l'utilisateur a déjà vu et accepté), et ses critères (dans le script, les mêmes que plus bas). Il ne signale que ce qu'un spectateur verrait à l'écran.
-2. **`--corriger`** : la retouche qu'il écrit (ou l'image refaite depuis le plan quand la composition entière est fausse) passe par `image.py`, puis il rejuge ; 2 tours au plus.
-3. **Plusieurs candidats d'un plan** (`-b`, `-c`) : il juge chacun et choisit le meilleur ; les autres vont dans `rebuts/`.
-4. **Ce qu'il n'a pas validé** après les tours part quand même sur la page, avec sa note, et tu le signales à l'utilisateur.
-5. **Un défaut qui revient** sur plusieurs plans se corrige à la source (le scénario enrichi, `plans.py` ou une référence), puis ces plans se refont ensemble. Plus d'une image sur dix à corriger : arrête-toi, cherche la cause, et dis-le à l'utilisateur.
-6. **Un refus de l'utilisateur que le juge avait laissé passer** devient un critère de plus dans `juger_images.py` (`CRITERES`), et une règle de `plans.py` si le prompt en est la cause.
+1. **Le juge reçoit** l'image, ses références, la demande qui l'a faite (et le prompt du plan pour une retouche), l'image du plan d'avant pour les raccords, les mots de l'utilisateur sur la version refusée (`--remarques` : il vérifie d'abord ce point, et ne rouvre pas ce que l'utilisateur a déjà vu et accepté), et ses critères (dans le script, les mêmes que plus bas).
+2. **Seul un défaut bloquant renvoie une image en correction** (Charles, 10/12/2026 : « il n'invalide pas une image pour des détails »). Chaque défaut porte le numéro de son critère bloquant ; le reste (quelques pourcents de cadrage, une main qui touche la bande des sous-titres, une larme peu lisible) va dans ses `details`, et l'image est « ok ». Le script l'impose : un défaut sans numéro devient un détail.
+3. **`--corriger`** : la retouche qu'il écrit (ou l'image refaite depuis le plan quand la composition entière est fausse) part en 3 candidats à la fois (`--candidats 3`), par `image.py`, puis il les juge et garde le meilleur ; un tour (`--tours 1`). Trois candidats en parallèle coûtent la même attente qu'un seul ; des tours en série, non (10/12/2026 : 25 min pour une image refaite en série, « c un vrai problème »).
+4. **Plusieurs candidats d'un plan** (`-b`, `-c`) : il juge chacun et choisit le meilleur ; les autres vont dans `rebuts/`.
+5. **Ce qu'il n'a pas validé** après le tour part quand même sur la page, avec sa note, et tu le signales à l'utilisateur.
+6. **Un défaut qui revient** sur plusieurs plans se corrige à la source (le scénario enrichi, `plans.py` ou une référence), puis ces plans se refont ensemble. Plus d'une image sur dix à corriger : arrête-toi, cherche la cause, et dis-le à l'utilisateur.
+7. **Un refus de l'utilisateur que le juge avait laissé passer** devient un critère de plus dans `juger_images.py` (`CRITERES`), et une règle de `plans.py` si le prompt en est la cause. Une image que le juge refuse et que l'utilisateur valide est un détail de plus dans « ce qui ne bloque pas ».
+
+**Refaire un plan refusé par l'utilisateur** : corrige d'abord sa cause dans le scénario enrichi, puis trois candidats d'un coup, jugés avec ses mots :
+
+```bash
+python3 $S/plans.py --plans P09-05 --candidats 3 --sortie images/lots/tour4    # P09-05, -b, -c dans images/_retouches/
+python3 $S/image.py images/lots/tour4/departs.json --par 3
+python3 $S/juger_images.py images/lots/tour4/departs.json --plans images/lots/tour4/departs.json \
+        --remarques validations/<page>.reponses.json --corriger --placer
+```
+
+Le même objet raté deux fois (une portière qui flotte, un écrin pris pour un téléphone) : ne retouche plus, change le cadrage pour qu'il ne pose plus problème (la voiture vue de face, portières fermées). Charles, 10/12/2026 : « change completement l'image tu n'y arrive pas ».
 
 Une retouche est une EDIT de l'image (« Keep the image IDENTICAL… Change ONLY this: … »). Elle sort dans `images/_retouches/`, puis prend sa place quand le juge la valide (`--placer`) ; l'ancienne va dans `images/archives/`, et le `.refs.json` de la nouvelle pointe vers elle.
 
 ## Les critères du juge
 
-`juger_images.py` les donne au juge ; une ligne ajoutée ici s'ajoute aussi dans ses `CRITERES`.
+`juger_images.py` les donne au juge ; une ligne ajoutée ici s'ajoute aussi dans ses `CRITERES`. **Ce qui bloque** (un seul point suffit pour la correction) :
 
 
 - [ ] Chaque main : cinq doigts, la bonne main au bout du bon bras (vérifiée par la géométrie, voir review.md).
@@ -84,8 +96,12 @@ Une retouche est une EDIT de l'image (« Keep the image IDENTICAL… Change ONLY
 - [ ] Une chose large (stade, terrain, but) sort par les bords de l'image verticale ; rien n'est resserré pour tenir en entier.
 - [ ] Une enfant à côté d'un adulte a sa vraie taille (la même d'un plan à l'autre).
 - [ ] Textes lus lettre à lettre en zoom ; aucun texte parasite.
-- [ ] L'essentiel tient dans le 4:5 et laisse la bande des sous-titres libre.
-- [ ] Les images de suite, sans le son, racontent l'histoire ; celles du hook arrêtent le pouce, vues une seconde.
+- [ ] Aucun visage dans la bande des sous-titres ; l'essentiel tient dans le 4:5.
+- [ ] Ça ne fait pas IA au premier regard : peau naturelle, visage de vraie personne, lumière qui vient du lieu.
+
+**Ce qui ne bloque pas** (une phrase dans les détails, jamais une correction) : un cadrage décalé de quelques pourcents, une main ou un bras qui entre dans la bande des sous-titres, une personne effleurée par un bord, une larme ou un reflet peu lisible, le contact un peu confus de deux mains qui se tiennent (chacune avec ses cinq doigts), une expression un peu moins forte que demandé. Dans le doute, ce n'est pas bloquant.
+
+**Toi, après le juge** : les images de suite, sans le son, racontent l'histoire ; celles du hook arrêtent le pouce, vues une seconde.
 
 ## Montrer
 

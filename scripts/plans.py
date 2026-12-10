@@ -3,6 +3,8 @@ que image.py fabrique. Le lancer depuis le dossier de l'ad.
   plans.py                      tous les plans ; affiche d'abord le contrôle (ce qui manque au scénario pour un bon prompt)
   plans.py --voir P07-06        le prompt d'un plan (et de son arrivée), sans rien écrire
   plans.py --plans P07-01 …     seulement ces plans ;  --sortie <dossier> : écrire les lots ailleurs
+  plans.py --plans P09-05 --candidats 3 --sortie images/lots/x   refaire un plan refusé : 3 candidats dans images/_retouches/
+                                (P09-05, P09-05-b, P09-05-c), fabriqués en parallèle, puis juger_images.py choisit (10/12/2026)
 
 Pourquoi ce script (10/12/2026, Soccer Star : 70 images sur 288 à retoucher, « le process déconne ») : neuf défauts sur dix venaient
 d'un prompt trop pauvre, pas du modèle. Chaque prompt reçoit donc :
@@ -34,6 +36,7 @@ import commun as c
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('--voir', nargs='*'); ap.add_argument('--plans', nargs='*'); ap.add_argument('--sortie')
+ap.add_argument('--candidats', type=int, default=1)
 a = ap.parse_args()
 R = c.racine()
 T = (R / 'decoupage/scenario-enrichi.md').read_text(encoding='utf-8')
@@ -513,6 +516,9 @@ if __name__ == '__main__':
         for x in D + A_: print(f"===== {x['id']}  refs : {x['refs']}\n{x['prompt']}\n")
         sys.exit()
     print('Contrôle :' if alertes else 'Contrôle : rien à signaler.'); [print(' -', x) for x in alertes]
+    if a.candidats > 1:   # un plan à refaire : plusieurs candidats à côté, jamais par-dessus l'image en place
+        D = [dict(d, id=d['id'] + s_, sortie=f"images/_retouches/{Path(d['sortie']).stem}{s_}.png")
+             for d in D for s_ in [''] + [f'-{l}' for l in 'bcdefgh'][:a.candidats - 1]]
     out = Path(a.sortie) if a.sortie else R / 'images/lots'; out.mkdir(parents=True, exist_ok=True)
     for n, im in (('departs', D), ('arrivees', A_)):
         (out / f'{n}.json').write_text(json.dumps({'commun': COMMUN, 'images': im}, ensure_ascii=False, indent=1), encoding='utf-8')

@@ -18,7 +18,8 @@ Le but : que l'utilisateur ne voie que des choses déjà bonnes, et que tu appre
 
 - Ton rôle : donner au juge le bon dossier (les références, le plan, les remarques de l'utilisateur), appliquer ses corrections, montrer. Tu ne re-juges pas une image qu'il valide, et tu ne refuses pas une correction qu'il demande.
 - Ses critères sont dans le script (`CRITERES`), écrits avant la génération, en oui / non ; « est-ce que ça fait IA ? » en fait partie.
-- Il voit le plan d'avant pour les raccords, image par image. Une incohérence que seule la scène entière montre (une tenue qui change d'un plan à l'autre) et que l'utilisateur relève devient un critère de plus.
+- **Il n'invalide pas une image pour des détails** (Charles, 10/12/2026) : seul un défaut bloquant, numéroté d'après ses critères, la renvoie en correction ; le reste va dans ses détails. Une correction part en 3 candidats à la fois, sur un seul tour.
+- Il voit le plan d'avant pour les raccords, image par image. Une incohérence que seule la scène entière montre (une tenue qui change d'un plan à l'autre) et que l'utilisateur relève devient un critère de plus. Il juge contre le texte : avant de lancer, vérifie que le texte (tenues, objets) dit la même chose que les références validées, sinon il fait respecter le texte et casse le raccord.
 
 ## Les voix et le son
 

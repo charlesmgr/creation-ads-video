@@ -38,7 +38,7 @@ N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à so
 
 **La méthode**
 
-11. **Huit étapes, chacune relue (les images par GPT, qui décide seul ce qui se corrige ; le reste par toi) puis validée par l'utilisateur.** Rien ne passe sans son accord.
+11. **Huit étapes, chacune relue (les images par GPT, qui décide seul ce qui se corrige, et seulement pour un défaut bloquant ; le reste par toi) puis validée par l'utilisateur.** Rien ne passe sans son accord.
 12. **Le scénario et le script sont parfaitement cohérents avant d'être montrés.** Tu les relis pour trouver chaque incohérence, Antigravity les corrige, et la boucle recommence jusqu'à zéro ([2-textes.md](references/2-textes.md), « La cohérence »). Les temps en font partie : un temps de base tenu, chaque autre temps à son emploi, jamais une alternance au hasard entre passé simple, passé composé, imparfait et présent ([2-textes.md](references/2-textes.md), « La langue »).
 13. **Aucun visuel avant la validation du scénario enrichi, aucun plan vidéo payant avant celle de l'animatique.** Le scénario enrichi précise chaque lieu, chaque plan, chaque émotion ([3-decoupage.md](references/3-decoupage.md)). Les scripts le refusent.
 14. **Le budget** : 40 $ par ad, tous appels d'IA confondus, dont 3 $ au plus jusqu'à l'animatique (10 $ pour un drama) ; 250 $ pour un long drama. S'il en faut plus, demande l'enveloppe **avant** de commencer. Le coût s'annonce avant chaque étape payante, et l'accord vaut pour la liste montrée.

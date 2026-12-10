@@ -75,7 +75,7 @@ for nom in sorted(familles):
 
 perimees = []
 for f in R.rglob('*.refs.json'):
-    if 'archives' in f.relative_to(R).parts: continue
+    if {'archives', 'rebuts'} & set(f.relative_to(R).parts): continue   # les anciennes versions et les candidats écartés
     base = f.name[:-len('.refs.json')]
     image = next((f.parent / (base + e) for e in ('.png', '.jpg', '.jpeg', '.webp') if (f.parent / (base + e)).exists()), None)
     if not image: continue

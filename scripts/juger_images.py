@@ -6,9 +6,15 @@ juge l'image, ses références, ce qu'elle doit montrer, le plan d'avant (les ra
   --seulement P07-01 …                  seulement ces images (id ou nom de fichier)
   --remarques validations/x.reponses.json   les mots de l'utilisateur sur la version refusée : le juge vérifie d'abord ce point
   --plans images/lots/departs.json …    où trouver le prompt du plan quand l'image est une retouche (par défaut : departs et arrivées)
-  --corriger [--tours 2]                corrige ce que le juge demande (retouche de l'image, ou image refaite), avec image.py, et rejuge
+  --corriger [--tours 1] [--candidats 3]   corrige ce que le juge demande (retouche de l'image, ou image refaite), en plusieurs
+                                        candidats à la fois (même attente qu'un seul), avec image.py, et rejuge
   --placer                              met chaque image retenue à sa place (son dossier, ou images/ pour ce qui sort de images/_retouches/) ; l'ancienne va dans archives/
   --par 10
+
+Seuls les défauts BLOQUANTS renvoient une image en correction (Charles, 10/12/2026 : « il n'invalide pas une image pour des
+détails ») : chaque défaut porte le numéro de son critère bloquant ; un défaut sans numéro devient un détail de la note, et une
+image sans défaut bloquant est « ok ». Un tour de correction par défaut, avec 3 candidats en parallèle : 25 min pour une image
+refaite en série (générer, juger, corriger, juger, corriger, juger), c'était trop.
 
 Les verdicts vont dans validations/juge/ (un fichier par image) et validations/juge/bilan.json. Plusieurs candidats du même plan
 (P24-05, P24-05-b, P24-05-c, et les corrections -t1, -t2) : chacun est jugé, puis le juge choisit le meilleur parmi ceux qu'il
@@ -22,7 +28,8 @@ import commun as c
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('lots', nargs='+'); ap.add_argument('--seulement', nargs='*'); ap.add_argument('--remarques')
 ap.add_argument('--plans', nargs='*', default=['images/lots/departs.json', 'images/lots/arrivees.json'])
-ap.add_argument('--corriger', action='store_true'); ap.add_argument('--tours', type=int, default=2)
+ap.add_argument('--corriger', action='store_true'); ap.add_argument('--tours', type=int, default=1)
+ap.add_argument('--candidats', type=int, default=3)
 ap.add_argument('--placer', action='store_true'); ap.add_argument('--par', type=int, default=10)
 a = ap.parse_args()
 R = c.racine()
@@ -30,26 +37,30 @@ J = R / 'validations/juge'; J.mkdir(parents=True, exist_ok=True)
 T = R / 'images/_retouches'
 S = Path(__file__).resolve().parent
 
-CRITERES = """1. Les mains : chaque main visible a cinq doigts (un pouce, quatre doigts), des articulations naturelles ; elle est au bout d'un bras visible de la bonne personne (suis chaque bras depuis l'épaule) ; une main qui tient un objet l'entoure, en contact réel ; deux mains de personnes différentes ne fusionnent pas.
-2. Les personnes : le nombre que le texte donne, chacune une fois ; aucun double, aucun inconnu au fond, dans un miroir ou une vitre.
-3. Les corps : deux bras, deux jambes, des proportions réelles pour l'âge ; le poids posé (pieds au sol, assise sur le siège) ; les tailles relatives justes (une enfant de 1,20 m arrive à la poitrine d'une femme de 1,63 m).
-4. Les visages : chaque personne qui a une référence a exactement son visage, sa couleur de peau, ses cheveux, sa carrure et son âge ; deux yeux dans la même direction ; la tenue est celle que le texte décrit (numéro, brassard, badge, ruban visibles quand la partie du corps l'est).
-5. Les regards : chacun regarde où le texte le dit ; personne ne regarde l'objectif si ce n'est pas écrit.
-6. L'instant : l'image montre l'instant d'avant l'action décrite, pas son résultat (sauf pour une image d'arrivée).
-7. Le lieu : une seule perspective, les verticales droites, chaque meuble entier et posé au sol ; les ombres suivent la lumière ; le lieu a l'apparence de sa référence.
-8. Les feuilles : un cahier, une page, un dessin qu'une personne lit, écrit ou dessine lui fait face (vu de la caméra, il peut être la tête en bas) ; une feuille que personne n'utilise, ou montrée à la caméra, est à l'endroit pour le spectateur.
-9. Les objets : construits comme en vrai, à leur vraie taille et dans la couleur de leur référence (un téléphone vu de dos montre ses objectifs ; une portière tient à la voiture par ses charnières, à son bord avant ; un but mesure 7,32 × 2,44 m).
-10. L'image est verticale : une chose large (stade, terrain, tribune, but, voiture) sort par les bords ; rien n'est resserré ou compressé pour tenir en entier.
-11. Aucun texte lisible parasite, aucun logo, aucune marque.
-12. La bande de 51 à 66 % de la hauteur (depuis le haut) est libre de visages et de mains ; l'essentiel tient entre 16 et 84 %.
-13. Ça ne fait pas IA : peau naturelle (ni cireuse ni lisse), un visage de vraie personne (pas un mannequin), une lumière qui vient du lieu."""
+CRITERES = """CE QUI BLOQUE l'image (un seul suffit pour la renvoyer en correction) :
+1. Une main ratée qu'on voit : un doigt en trop ou en moins, des doigts fondus ou tordus, une main sans bras ou au bout du mauvais bras, un objet tenu qui flotte ou traverse la main.
+2. Les personnes : pas le nombre que le texte donne ; un double, un inconnu au fond, dans un miroir ou une vitre.
+3. Un corps faux : un membre en trop ou en moins, des proportions impossibles pour l'âge, quelqu'un qui flotte ; des tailles relatives fausses (une enfant de 1,20 m aussi grande que sa mère de 1,63 m).
+4. Une personne qui n'est pas celle de sa référence : un autre visage, une autre couleur de peau, d'autres cheveux, une autre carrure, un autre âge ; une tenue différente de sa référence et du texte (un autre vêtement, un numéro, un brassard, un badge qui manque) : le raccord casse.
+5. Un regard dans l'objectif que le texte ne demande pas, ou à l'opposé de ce que le texte dit.
+6. L'instant faux : l'image montre déjà le résultat de l'action (déjà tombé, déjà à genoux, le sang déjà là), sauf pour une image d'arrivée.
+7. Le lieu faux : une autre architecture que sa référence, une perspective impossible, un meuble coupé ou qui flotte.
+8. Une feuille dans le mauvais sens : un cahier, une page, un dessin qu'une personne lit, écrit ou dessine ne lui fait pas face (vu de la caméra, il peut être la tête en bas, et c'est juste) ; une feuille que personne n'utilise, ou montrée à la caméra, à l'envers pour le spectateur.
+9. Un objet faux : mal construit, à la mauvaise taille ou d'une autre couleur que sa référence (un téléphone vu de dos sans ses objectifs, une portière qui ne tient pas à la voiture par son bord avant, un but trop petit pour le gardien, un écrin qu'on prend pour un téléphone).
+10. Une chose large écrasée pour tenir en entier dans l'image verticale (un stade, un but, une voiture comprimés au lieu d'être coupés par les bords).
+11. Un texte lisible parasite, un logo, une marque.
+12. Un visage dans la bande des sous-titres (de 51 à 66 % de la hauteur, depuis le haut).
+13. Ça fait IA au premier regard : peau cireuse ou lisse, visage de mannequin, lumière qui ne vient de nulle part.
+
+CE QUI NE BLOQUE PAS (au plus une phrase dans « details », jamais un défaut) : un cadrage décalé de quelques pourcents par rapport aux chiffres du texte (une tête à 21 % au lieu de 25 %, des genoux à 78 % au lieu de 84 %, un plan un peu plus large ou plus serré) ; une main ou un bras qui entre dans la bande des sous-titres ; une personne effleurée par un bord ; une larme, une goutte, un reflet peu lisible ; le point de contact de deux mains qui se tiennent, un peu confus, tant que chaque main a ses cinq doigts ; une expression un peu moins forte que demandé ; tout ce qu'un spectateur ne remarque pas sur un téléphone pendant les quelques secondes du plan. Dans le doute, ce n'est pas bloquant : l'utilisateur ne veut pas qu'une image soit invalidée pour des détails."""
 
 REPONSE = """Réponds UNIQUEMENT par ce JSON, sans rien autour :
 {"verdict": "ok" ou "a_corriger",
- "defauts": [{"ou": "la zone précise de l'image", "quoi": "ce qu'on voit", "correction": "en anglais : l'instruction de retouche, précise, de ce qui doit changer et comment"}],
+ "defauts": [{"critere": le numéro du critère bloquant (1 à 13), "ou": "la zone précise de l'image", "quoi": "ce qu'on voit", "correction": "en anglais : l'instruction de retouche, précise, de ce qui doit changer et comment"}],
+ "details": ["ce qui ne bloque pas, une phrase chacun"],
  "refaire": false,
  "note": "une phrase sur l'image"}
-« a_corriger » seulement s'il y a au moins un défaut qu'un spectateur verrait à l'écran, sur un téléphone, pendant les quelques secondes du plan. Un défaut mineur va dans la note, pas dans les défauts. « refaire » : true seulement si la composition entière est fausse et qu'une retouche ne suffira pas."""
+« defauts » ne contient QUE des défauts bloquants, chacun avec le numéro de son critère. « a_corriger » seulement s'il y en a au moins un ; sinon « ok », même avec des détails. « refaire » : true seulement si la composition entière est fausse et qu'une retouche ne suffira pas."""
 
 GARDE = ("This is an EDIT of the first reference image. Keep the image IDENTICAL: the same people, faces, hair, costumes, place, light, "
          "weather, camera, lens and framing; nothing else moves or changes size. Change ONLY this: ")
@@ -97,7 +108,8 @@ def juger(x):
     avant = next((f'images/{m.group(1)}{s_}.png' for s_ in ('', '-arrivee', '-depart') if m and (R / f'images/{m.group(1)}{s_}.png').exists()), None)
     if avant in refs or avant == x['sortie']: avant = None
     msg = ("Tu es le relecteur des images d'un film : une ad vidéo verticale, réaliste. Tu n'as pas fait ces images, et ton verdict "
-           "décide seul : « ok » l'envoie à l'utilisateur, « a_corriger » la renvoie en correction.\n\n"
+           "décide seul : « ok » l'envoie à l'utilisateur, « a_corriger » la renvoie en correction. Seul un défaut BLOQUANT (la liste "
+           "plus bas) renvoie une image en correction : l'utilisateur ne veut pas qu'une image soit invalidée pour des détails.\n\n"
            "L'IMAGE À JUGER est la première image jointe." +
            (f" Les suivantes sont ses références, dans l'ordre : {', '.join(Path(r).name for r in refs)} (personnes, lieu, objets : "
             "l'image doit leur être fidèle ; si la première référence est l'image avant retouche, juge le résultat, pas l'avant)." if refs else '') +
@@ -112,7 +124,15 @@ def juger(x):
            f"\nRegarde l'image en entier, puis chaque main, chaque visage, chaque objet, chaque bord, à 100 %. Les critères :\n{CRITERES}\n\n{REPONSE}")
     brut = codex(msg, [x['sortie']] + refs + ([avant] if avant else []), J / f'{img.stem}.reponse.md')
     v = json_de(brut) or {'verdict': 'sans_reponse', 'defauts': [], 'note': brut[-300:]}
-    v.update(id=x['id'], image=x['sortie'])
+    if v.get('verdict') != 'sans_reponse':   # seul un défaut bloquant (numéroté) renvoie l'image en correction
+        bloquants, details = [], list(v.get('details') or [])
+        for d in v.get('defauts') or []:
+            n = d.get('critere')
+            n = int(n) if isinstance(n, (int, float)) or (isinstance(n, str) and n.strip().isdigit()) else 0
+            (bloquants if 1 <= n <= 13 else details).append(d if 1 <= n <= 13 else d.get('quoi', ''))
+        v.update(defauts=bloquants, details=[d for d in details if d], verdict='a_corriger' if bloquants else 'ok')
+        if not bloquants: v['refaire'] = False
+    v.update(id=x['id'], image=x['sortie'], tour=x.get('_tour', 0))
     (J / f'{img.stem}.json').write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding='utf-8')
     return v
 
@@ -165,22 +185,36 @@ def placer(v):
 def corriger(vs, tour):
     """Une retouche par image à corriger (ou l'image refaite depuis son plan) → image.py → les nouvelles entrées à juger."""
     lot = []
+    suffixes = [''] + [f'-{l}' for l in 'bcdefgh'][:max(0, a.candidats - 1)]
     for v in vs:
-        img = Path(v['image']); x = ENTREES[v['image']]
-        if v.get('refaire') and PLANS.get(base(img.stem)):
-            p = PLANS[base(img.stem)]
-            lot.append(dict(p, id=f"{base(img.stem)}-t{tour}", sortie=f"images/_retouches/{base(img.stem)}-t{tour}.png"))
+        img = Path(v['image']); x = ENTREES[v['image']]; b = base(img.stem)
+        if v.get('refaire') and PLANS.get(b):
+            for s_ in suffixes: lot.append(dict(PLANS[b], id=f"{b}-t{tour}{s_}", sortie=f"images/_retouches/{b}-t{tour}{s_}.png", _tour=tour))
             continue
         quoi = ' '.join(d.get('correction', '') for d in v.get('defauts', []) if d.get('correction'))
         refs = [v['image']] + [r for r in x.get('refs', []) if r != v['image'] and not r.startswith(('images/P', 'images/_retouches', 'images/archives'))][:4]
-        lot.append({'id': f"{base(img.stem)}-t{tour}", 'sortie': f"images/_retouches/{base(img.stem)}-t{tour}.png", 'refs': refs,
-                    'prompt': GARDE + quoi + ' ' + BANDE + (' ' + MAINS if re.search(r'hand|finger|thumb|wrist', quoi, re.I) else '')})
+        prompt = GARDE + quoi + ' ' + BANDE + (' ' + MAINS if re.search(r'hand|finger|thumb|wrist', quoi, re.I) else '')
+        for s_ in suffixes:
+            lot.append({'id': f"{b}-t{tour}{s_}", 'sortie': f"images/_retouches/{b}-t{tour}{s_}.png", 'refs': refs, 'prompt': prompt, '_tour': tour})
     if not lot: return []
     f = R / f'images/lots/corrections-t{tour}.json'
+    f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps({'commun': '', 'images': lot}, ensure_ascii=False, indent=1), encoding='utf-8')
     print(f'\ncorrections, tour {tour} : {len(lot)} image(s) → {f.relative_to(R)}', flush=True)
     subprocess.run([sys.executable, str(S / 'image.py'), str(f), '--par', str(a.par)], cwd=R)
     return [x for x in lot if (R / x['sortie']).exists()]
+
+
+def groupes(vs):
+    g = {}
+    for v in vs: g.setdefault(base(Path(v['image']).stem), []).append(v)
+    return g
+
+
+def meilleur(vs):
+    """Parmi les essais du dernier tour d'une place, celui qui a le moins de défauts bloquants."""
+    dernier = max(v.get('tour', 0) for v in vs)
+    return min((v for v in vs if v.get('tour', 0) == dernier), key=lambda v: (v['verdict'] == 'sans_reponse', len(v.get('defauts', []))))
 
 
 ENTREES = {}
@@ -198,9 +232,7 @@ for v in verdicts: print(f"  {Path(v['image']).stem} : {v['verdict']}" + (' — 
 tour = 1
 while a.corriger and tour <= a.tours:
     places_ok = {base(Path(v['image']).stem) for v in verdicts if v['verdict'] == 'ok'}
-    garde = {}
-    for v in verdicts:   # une correction par place, depuis son dernier essai
-        if v['verdict'] != 'ok' and base(Path(v['image']).stem) not in places_ok: garde[base(Path(v['image']).stem)] = v
+    garde = {b: meilleur(vs) for b, vs in groupes(verdicts).items() if b not in places_ok}   # une correction par place, depuis son meilleur dernier essai
     nouvelles = corriger(list(garde.values()), tour)
     if not nouvelles: break
     for x in nouvelles: ENTREES[x['sortie']] = x
@@ -214,23 +246,28 @@ for v in verdicts: par_place.setdefault(base(Path(v['image']).stem), []).append(
 bilan = (json.loads((J / 'bilan.json').read_text(encoding='utf-8')) if (J / 'bilan.json').exists() else {})
 for place, vs in sorted(par_place.items()):
     ok = [v for v in vs if v['verdict'] == 'ok']
-    retenu = choisir(ok) if ok else vs[-1]
+    retenu = choisir(ok) if ok else meilleur(vs)
     for v in vs:
         if v is not retenu and a.placer and (R / v['image']).exists() and '/_retouches/' in v['image']:
             deplacer(R / v['image'], (R / v['image']).parent / 'rebuts' / Path(v['image']).name)
     chemin = placer(retenu) if a.placer and retenu['verdict'] == 'ok' else retenu['image']
     bilan[place] = {'verdict': retenu['verdict'], 'image': chemin, 'note': retenu.get('note', ''), 'choix': retenu.get('choix', ''),
-                    'defauts': retenu.get('defauts', []), 'candidats': len(vs)}
+                    'defauts': retenu.get('defauts', []), 'details': retenu.get('details', []), 'candidats': len(vs)}
     print(f"{place} : {retenu['verdict']} → {chemin}" + (f"  ({retenu['choix']})" if retenu.get('choix') else ''))
 
 # les .refs.json des images déplacées suivent les fichiers déplacés (jamais ceux des autres images : une image faite depuis
-# l'ancienne version doit rester signalée comme périmée par suivi.py)
-for dest in set(DEPLACES.values()):
-    f = R / Path(dest).with_suffix('.refs.json')
-    if f.exists():
-        d = json.loads(f.read_text(encoding='utf-8'))
-        d['refs'] = {DEPLACES.get(k, k): h for k, h in d.get('refs', {}).items()}
-        f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
+# l'ancienne version doit rester signalée comme périmée par suivi.py). Exception : un candidat rangé dans rebuts/ n'a pas changé ;
+# l'image retouchée depuis lui (une correction -t2 faite depuis -t1) suit son nouveau chemin, sinon suivi.py la croit périmée.
+vers_rebuts = {k: v for k, v in DEPLACES.items() if '/rebuts/' in v}
+propres = {R / Path(d).with_suffix('.refs.json') for d in DEPLACES.values()}
+autres = {f for f in R.rglob('*.refs.json') if 'archives' not in f.relative_to(R).parts} - propres if vers_rebuts else set()
+for f in propres | autres:
+    if not f.exists(): continue
+    table = DEPLACES if f in propres else vers_rebuts
+    d = json.loads(f.read_text(encoding='utf-8'))
+    refs = {table.get(k, k): h for k, h in d.get('refs', {}).items()}
+    if refs != d.get('refs', {}):
+        d['refs'] = refs; f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
 (J / 'bilan.json').write_text(json.dumps(bilan, ensure_ascii=False, indent=1), encoding='utf-8')
 n_ok = sum(1 for p in par_place if bilan[p]['verdict'] == 'ok')
 print(f"\nBilan : {n_ok} validée(s) par le juge sur {len(par_place)} ; le détail : {J.relative_to(R)}/bilan.json")
