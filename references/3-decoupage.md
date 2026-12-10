@@ -58,7 +58,8 @@ Puis ses plans, numérotés dans l'ordre du film (P01, P02…). Pour chacun :
 
 - L'en-tête : l'outil (`HeyGen`, `Kling`, `Kling (départ + arrivée)`, `Reprise Pss-nn`, `Image fixe`, `Écran`, `Carton`), la durée, la taille de plan, `axe <lieu>-<axe>`.
 - **Le Cadre dit où regarde chaque visage** (« regard vers le bord gauche », « vers le bas »), toujours pour un plan parlé ; sinon le prompt dit « personne ne regarde l'objectif ».
-- **L'Image dit quelle main tient quoi** (« l'écrin dans sa main gauche ») et, pour une feuille, un dessin ou une photo, qui la tient ou la lit, et si on doit en voir le contenu.
+- **L'Image dit quelle main tient quoi** (« l'écrin dans sa main gauche ») et, pour une feuille, un cahier, un dessin ou une photo, à qui il est, qui le tient, le lit ou y dessine (il lui fait face), et si on doit en voir le contenu.
+- **Une chose plus large que l'image verticale** (un stade, un terrain, une tribune, un but, une voiture de profil) : l'Image dit la partie qu'on en voit (« la moitié droite du but, coupée par le bord gauche »), jamais le tout.
 - **L'Image décrit l'instant de départ.** Quand l'avant et l'après comptent tous les deux (quelqu'un entre, tombe, saigne, une porte s'ouvre), c'est un plan départ + arrivée, et l'Action dit « départ, … ; arrivée, … ».
 - Les références : `<lieu>-<axe>-<lumière>`, `<perso><âge>-<tenue>` (`<perso><âge>-mains` pour des mains seules), `<objet>-<état>`.
 

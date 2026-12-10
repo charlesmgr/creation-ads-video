@@ -12,11 +12,16 @@ d'un prompt trop pauvre, pas du modèle. Chaque prompt reçoit donc :
  - l'instant AVANT l'action : rien de ce que l'action amène n'est déjà là (la chute, le sang, la porte ouverte, celui qui arrive) ;
  - l'axe en mots (§ 2, Axes, et « Qui est où ») : ce qu'on voit au fond ; ce qui est entre la caméra et la personne reste hors champ ;
  - chaque objet et chaque figurant EN MOTS (§ 3 et § 4), avec son état dans la scène, même quand son image n'a pas de place ;
- - les références dans cet ordre : les personnes (4 au plus), puis la vue du lieu (plan large ou moyen) ou les objets (plan serré),
-   puis le visage de chacun en plan serré ; 5 au plus ;
+ - les références dans cet ordre : les personnes (4 au plus ; au-delà, la 4e référence est une planche des personnes restantes,
+   images/lots/planches/), puis la vue du lieu (plan large ou moyen) ou les objets (plan serré), puis le visage de chacun en plan
+   serré ; 5 au plus ;
  - des mains seules (`*-mains`) portent les manches de la tenue que le personnage a dans cette scène.
  - les personnes comptées (« exactement 2 : … »), les corps (le poids posé), les visages (ceux des références), le lieu
    (une perspective, des meubles entiers), les ombres qui suivent la lumière (10/12/2026, « pousse au max les prompts »).
+ - les refus du 10/12/2026 (tour 2) : chaque feuille fait face à celui qui s'en sert (un cahier de dessin tourné vers l'enfant
+   qui dessine) ; l'image est verticale, une chose large (stade, tribune, but, voiture) est coupée par les bords, jamais
+   écrasée ; les objets à leur vraie taille (un but de 7,32 m, une portière accrochée à la voiture) ; chacun garde la peau,
+   les cheveux et la carrure de sa référence ; la vue du lieu donne son apparence, pas le cadrage.
 
 Le scénario suit le format de 3-decoupage.md. Réglages propres à l'ad, facultatifs, dans images/plans.json :
   {"alias": {"ecrin": "references/objets/bague-ecrin.png",
@@ -40,7 +45,10 @@ COMMUN = ("A film still: the first frame of a shot of a realistic cinematic dram
           "with visible pores, real fabric and real places; shot on a full-frame cinema camera, the light of the location, fine film grain, "
           "true-to-life colours, exposed so that faces, hands and the place read clearly, even at night (a film night, never black). Real "
           "scale and real proportions (35 mm lens, no wide-angle distortion): people, furniture and objects keep their true sizes relative "
-          "to each other. Every face is exactly the face of its reference image. Nobody looks into the camera lens unless GAZE says so. "
+          "to each other. The frame is VERTICAL: a wide subject (a stadium, a pitch, a stand, a goal, a long table, a car, a row of "
+          "people) keeps its real width and is CROPPED by the left and right edges of the image, continuing beyond them; the camera "
+          "shows only the part that matters, never the whole thing squeezed narrower to fit. Every person has exactly the face, skin "
+          "tone, hair colour and body build of their reference image. Nobody looks into the camera lens unless GAZE says so. "
           "Screens show only a plain glow (their images are added later). No readable text, no logos, no brands, no flags. Not a fashion "
           "shoot, not an advertisement, not CGI, not an illustration.")
 BANDE = ("Keep the band from 51% to 66% of the image height (measured from the top) free of faces and hands: it carries the subtitles. "
@@ -89,22 +97,55 @@ MAINS = ("HANDS (critical, check every hand before finishing): each visible hand
          "relaxed and simple, or stays out of frame.")
 MAINS_SUJET = ("THE HANDS ARE THE SUBJECT OF THIS SHOT: large, sharp, anatomically perfect, every finger countable; the skin, nails and "
                "marks exactly as described.")
-PAPIERS = ("PAPERS, DRAWINGS, PHOTOS AND CARDS (critical, check their orientation before finishing): every drawing, photo, ID card, "
-           "badge, poster or page that the camera sees is UPRIGHT for the viewer of the film, the way a props master turns it to the camera: "
-           "the people and faces drawn or printed on it have their heads toward the TOP of the image and their feet toward the bottom; a "
-           "drawn pitch, house or landscape has its ground toward the bottom of the image. A badge or ID card shows its photo upright, the "
-           "face the right way up. A sheet that a character holds up to read faces that character, so we see its plain back. Writing is only "
-           "short grey lines, never letters or numbers; a child's drawing is in coloured pencil.")
+PAPIERS = ("PAPERS, DRAWINGS, PHOTOS AND CARDS (critical, check their orientation before finishing): each paper faces the person "
+           "who uses it. A page, notebook or drawing that a character reads, writes or draws on, or that lies open in front of the "
+           "person who drew it, is turned toward that person, the way they would read it: the top of the page on the side away from "
+           "them, the bottom of the page toward them. When that person faces the camera, the camera sees that page upside down, and that "
+           "is right. A sheet a character holds up to read faces that character, so we see its plain back. A paper that nobody uses, "
+           "or that is shown to the camera (a poster on a wall, a photo held out, a badge or ID card worn on the chest), is upright for "
+           "the viewer: the people drawn or printed on it have their heads toward the TOP of the image. Writing is only short grey lines, "
+           "never letters or numbers; a child's drawing is in coloured pencil.")
 MOTS_PAPIER = re.compile(r"\b(feuilles?|papiers?|contrats?|cahiers?|carnets?|dessins?|lettres?|photos?|photomaton|cartes?|badges?|"
                          r"documents?|dossiers?|livres?|enveloppes?|affiches?|journal|journaux|tickets?|pages?|ordonnances?|test|"
                          r"bâtonnet|écriteau|pancarte)\b", re.I)
 MOTS_FOULE = re.compile(r"\b(foule|public|supporters?|spectateurs?|passants?|clients?|élèves|joueurs|équipes?|invités|gens|monde)\b", re.I)
 MOTS_MAINS = re.compile(r"\bmains?\b|doigts?|paume|poing|poignet|pouce|-mains", re.I)
-OBJETS_REELS = ("REAL OBJECTS, built like the real thing: a phone seen from the back shows its camera module (two or three round "
-                "lenses and a small flash, in a top corner) and its plain back; seen from the front, its screen (a plain glow); on a "
-                "handheld grip, the grip holds the phone's lower edge and the phone's back faces whoever is in front of the person filming. "
-                "A camera shows its lens; a TV or a screen its glass and frame.")
-MOTS_REELS = re.compile(r"\b(téléphones?|portables?|smartphones?|tel-|appareils? photo|caméras?|perche|poignée)\b|tel-[\w-]+", re.I)
+OBJETS_REELS = [   # (mots du plan, la phrase) : chaque objet construit comme en vrai, à sa vraie taille
+ (r"\b(téléphones?|portables?|smartphones?|appareils? photo|caméras|perche|poignée)\b|tel-[\w-]+|caméra de (?:télé|presse)",
+  "a phone seen from the back shows its camera module (two or three round lenses and a small flash, in a top corner) and its plain "
+  "back, in the colour of its reference; seen from the front, its screen (a plain glow); on a handheld grip, the grip holds the "
+  "phone's lower edge and the phone's back faces whoever is in front of the person filming. A camera shows its lens; a TV or a "
+  "screen its glass and frame"),
+ (r"\b(voitures?|portières?|taxis?|camionnettes?|berlines?)\b|voiture-[\w-]+",
+  "a car door, front or rear, hangs on hinges at its FRONT edge, joined to the body of the car; open, it swings outward from that "
+  "edge at an angle, its window frame in line with the roof; whoever gets out steps out between the open door and the body. A rear "
+  "door sits behind the front door, under the rear side window; a car is about 1.45 m high: its roof reaches an adult's shoulder"),
+ (r"\b(buts?|lucarnes?)\b|gardien de but",
+  "a football goal is 7.32 m wide and 2.44 m high: a standing adult reaches about three quarters of the crossbar, and a diving "
+  "goalkeeper, from fingertips to boots, spans about a third of the goal's width; in this vertical frame the goal is cropped by an "
+  "edge unless it is far away"),
+ (r"\b(stades?|tribunes?|gradins?|terrain de (?:foot|football))\b",
+  "a stadium keeps its real proportions: a pitch is about 105 m long and 68 m wide, a stand rises in long straight tiers; a vertical "
+  "frame shows only a slice of it (one stand, one corner, one part of the pitch), cut by the left and right edges"),
+]
+
+
+def planche(id_, fichiers):
+    """Plusieurs personnes côte à côte, à la même hauteur, sur une seule image de référence."""
+    from PIL import Image
+    ims = [Image.open(R / f).convert('RGB') for f in fichiers]
+    h = 1400; ims = [im.resize((round(im.width * h / im.height), h)) for im in ims]
+    pl = Image.new('RGB', (sum(im.width for im in ims) + 24 * (len(ims) - 1), h), 'white')
+    x = 0
+    for im in ims: pl.paste(im, (x, 0)); x += im.width + 24
+    sortie = Path('images/lots/planches') / f'{id_}.png'
+    (R / sortie).parent.mkdir(parents=True, exist_ok=True); pl.save(R / sortie)
+    return sortie.as_posix()
+
+
+def objets_reels(texte):
+    phrases = [ph for motif, ph in OBJETS_REELS if re.search(motif, texte, re.I)]
+    return ("REAL OBJECTS, built like the real thing, at their real size: " + '; '.join(phrases) + '.') if phrases else ''
 CASSE = ("AVOID (the video breaks it), unless WHAT WE SEE asks for it: a small object closed inside a fist, two hands clasped in "
          "close-up, an object in mid-fall, a ring being slipped on a finger, a tiny character, text on an object that moves.")
 PLUIE_PARLE = ("No rain drawn in the air in front of the face (the rain is added in the edit; HeyGen would freeze it): the face and the "
@@ -333,6 +374,9 @@ def construire(p, avertir):
         if t_: tenues.append(f"- {nom} (no reference image in this shot; only what the framing shows): {TENUES[t_]['quoi']}")
     # les références, 5 au plus
     choix = [(r, f, 'perso', q) for r, f, q in persos[:4]]
+    if len(persos) > 4:   # image.py prend 5 références au plus : les personnes au-delà de la 3e passent sur une planche
+        choix = [(r, f, 'perso', q) for r, f, q in persos[:3]]
+        choix.append(('planche', planche(p['id'], [f for _, f, _ in persos[3:]]), 'planche', [q for _, _, q in persos[3:]]))
     lieu_ref = [(vue_ref, resoudre(vue_ref, vue_ref), 'lieu', None)] if vue_ref and resoudre(vue_ref, vue_ref) else []
     objs = [(r, f, 'objet', None) for r, f in objets if f] + [(r, f, 'figurants', None) for r, f in figur if f]
     visages = []
@@ -347,9 +391,13 @@ def construire(p, avertir):
     if lieu_ref and lieu_ref[0] not in choix: avertir(f"{p['id']} : la vue du lieu n'a pas de place (5 références) ; le lieu passe en mots")
     legende = []
     for i, (r, f, genre, q) in enumerate(choix, 1):
-        if genre == 'lieu': legende.append(f"reference {i} = the place, seen along the camera axis of this shot")
+        if genre == 'lieu': legende.append(f"reference {i} = the place along this camera axis: keep its architecture, materials, colours "
+                                            f"and light; the framing is the one this text gives, often only a part of that view")
         elif genre == 'perso': legende.append(f"reference {i} = {q[0]}{f' at {q[1]}' if q[1] else ''}" + (", the hands only" if r.endswith('-mains') else ", exact face and build"))
         elif genre == 'visage': legende.append(f"reference {i} = the exact face of {q[0]}")
+        elif genre == 'planche': legende.append(f"reference {i} = a sheet of {len(q)} people side by side, from left to right: "
+                                               + ', '.join(f"{x[0]}{f' at {x[1]}' if x[1] else ''}" for x in q)
+                                               + "; exact face, skin tone, hair and build of each (the sheet is not a scene)")
         elif genre == 'figurants': legende.append(f"reference {i} = the extras « {r} »")
         else: legende.append(f"reference {i} = the real prop « {r} »: keep its look (shape, colour, material, size); its state at this "
                              f"instant (whole, open, torn, full…) is the one the text gives")
@@ -421,7 +469,7 @@ def construire(p, avertir):
         CORPS if gens else '',
         VISAGES if gens and not p['cadrage'].lower().startswith('insert') else '',
         PAPIERS if papiers else '',
-        OBJETS_REELS if MOTS_REELS.search(tout) else '',
+        objets_reels(tout),
         LIEU_REEL if lieu else '',
         CASSE if p['type'].startswith('Kling') else '',
         (f"Light: {lumiere} The shadows fall away from this light; windows, mirrors and glass reflect only what is in the place."
