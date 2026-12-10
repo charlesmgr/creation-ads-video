@@ -14,6 +14,8 @@ Le but : que l'utilisateur ne voie que des choses déjà bonnes, et que tu appre
 
 ## Les images
 
+À l'étape 5, la relecture suit la méthode légère de [5-images.md](5-images.md) (« Relire, sans y passer la journée ») : planche par scène, une passe Codex sur les plans à risque, et seulement ce qui se verrait à l'écran. Ce qui suit vaut pour les références (étape 4) et pour les images des plans à risque.
+
 **Une par une, à 100 %**, en zoomant tour à tour sur chaque main, chaque visage, chaque texte, chaque bord :
 - les doigts comptés, les articulations, la longueur des bras, l'inclinaison du corps, les pieds au sol ;
 - **la bonne main, par la géométrie** : suis le bras depuis l'épaule, dis quelle face tu vois (ongles visibles : le dos), puis où est le pouce. Une main droite vue de dos, doigts vers le haut, a le pouce à gauche de l'image ; vue de la paume, à droite. Tourne ce repère avec les doigts. **Ne crois jamais Codex sur ce point** : il se trompe avec assurance ;

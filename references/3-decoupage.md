@@ -38,14 +38,40 @@ Puis ses plans, numérotés dans l'ordre du film (P01, P02…). Pour chacun :
 - **l'outil** : HeyGen si on y parle (un seul visage dans l'image), Kling sinon, ou le recadrage d'un autre plan ;
 - **les références** qu'il demande : le lieu avec son axe et sa lumière, chaque personnage dans sa tenue, chaque objet dans son état.
 
-Un plan, pour le niveau de précision (un niveau, pas un contenu à reprendre) :
+## Le format, que `plans.py` lit à l'étape 5
 
-> **P14** · muet · 2 s · plan moyen, axe B (le bureau, la fenêtre au fond)
-> Marc, assis à droite, lève les yeux de l'écran vers la gauche. Claire, debout dans l'encadrement de la porte, à gauche.
-> Émotion : Marc, surpris, puis sur ses gardes : il ne l'attendait pas ce soir. Claire, calme et décidée : les relevés sont dans son sac.
-> Action : Marc rabat l'écran de l'ordinateur à moitié.
-> Son : la pluie sur la vitre ; la musique se tait.
-> Outil : Kling, avec une image d'arrivée (l'écran rabattu). Références : bureau-B-nuit, marc-costume-gris, claire-manteau, ordinateur-ouvert.
+**Toujours** ce format : les prompts des images en sortent tels quels (10/12/2026). Ce qui n'y est pas écrit manque au prompt. Les exemples montrent un niveau de précision, pas un contenu à reprendre.
+
+**Un plan** (scènes `### S03 · titre`, plans `#### P03-05`, champs dans cet ordre) :
+
+```
+#### P03-05 · Kling (départ + arrivée) · 4 s · plan moyen · axe bureau-B
+- **Texte** : muet
+- **Image** : Marc assis à droite, devant l'écran ; Claire debout dans l'encadrement, à gauche ; au fond, la fenêtre et la pluie.
+- **Cadre** : Marc entre 25 et 48 %, regard vers le bord gauche (Claire) ; Claire entre 20 et 50 %, regard vers Marc, bord droit.
+- **Émotion** : Marc, surpris puis sur ses gardes : il ne l'attendait pas ce soir. Claire, calme et décidée : les relevés sont dans son sac.
+- **Action** : départ, l'écran ouvert, sa main sur le capot ; arrivée, l'écran rabattu à moitié.
+- **Objets** : `ordinateur-ouvert`, `sac-claire`.
+- **Son** : la pluie sur la vitre ; la musique se tait.
+- **Références** : `bureau-B-nuit`, `marc-costume`, `claire-manteau`, `ordinateur-ouvert`.
+```
+
+- L'en-tête : l'outil (`HeyGen`, `Kling`, `Kling (départ + arrivée)`, `Reprise Pss-nn`, `Image fixe`, `Écran`, `Carton`), la durée, la taille de plan, `axe <lieu>-<axe>`.
+- **Le Cadre dit où regarde chaque visage** (« regard vers le bord gauche », « vers le bas »), toujours pour un plan parlé ; sinon le prompt dit « personne ne regarde l'objectif ».
+- **L'Image décrit l'instant de départ.** Quand l'avant et l'après comptent tous les deux (quelqu'un entre, tombe, saigne, une porte s'ouvre), c'est un plan départ + arrivée, et l'Action dit « départ, … ; arrivée, … ».
+- Les références : `<lieu>-<axe>-<lumière>`, `<perso><âge>-<tenue>` (`<perso><âge>-mains` pour des mains seules), `<objet>-<état>`.
+
+**Un lieu** (``### 2.1 `bureau` : …``) : son plan vu de haut ; ses axes, un par ligne (`- **A** : depuis la porte (sud) vers le nord : le bureau, la fenêtre au fond.`) ; `- **Qui est où** : …` ; ses lumières, une par ligne (`` - `nuit` (S03, S07) : « Night, a single desk lamp… » ``), en anglais, mot pour mot.
+
+**Un personnage** (`### Claire (34 ans)`) : `- **Traits** : …` ; `- **Silhouette** : 1,68 m, mince, …` ; une ligne par âge s'il en change (`` - **À 16 ans** (`claire16`) : … ``) ; le tableau des tenues, en mots, avec les scènes :
+
+```
+| Tenue | Quoi | Scènes |
+|---|---|---|
+| `claire-manteau` | manteau camel long, pull noir à col roulé, jean brut, bottines noires | S03, S05 à S07 |
+```
+
+**Les figurants** (`### Les figurants`) et **les objets** (`## 4.`) : un tableau ``| `id` | description | … |`` ; pour un objet, ses états reliés par → avec leur scène (« fermé (S03) → ouvert, vide (S05) »).
 
 **5. Le bilan**, à la fin :
 - la durée totale, comparée à la cible ;

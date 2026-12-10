@@ -4,36 +4,59 @@ On livre l'image de départ de chaque plan, hook compris, et l'image d'arrivée 
 
 ## Une image par plan du scénario enrichi
 
-Les plans sont écrits et validés à l'étape 3 (`decoupage/scenario-enrichi.md`) : une image par plan, hook compris, dans l'ordre du film. Chaque prompt part de son plan : le cadrage, l'axe, qui est où et regarde vers quel bord, l'émotion de chacun, l'action qui commence, les objets et leur état. Tu n'ajoutes ni ne retires de plan en silence : un plan qui change s'écrit d'abord dans le scénario enrichi, et tu le dis.
+Les plans sont écrits et validés à l'étape 3 (`decoupage/scenario-enrichi.md`) : une image par plan, hook compris, dans l'ordre du film. Tu n'ajoutes ni ne retires de plan en silence : un plan qui change s'écrit d'abord dans le scénario enrichi, et tu le dis.
+
+## Écrire les prompts : `plans.py`
+
+**Toujours** : les prompts sortent de `plans.py`, jamais d'un script écrit pour l'ad. Soccer Star (10/12/2026) : 70 images sur 288 à retoucher, et neuf défauts sur dix venaient d'un prompt trop pauvre, pas du modèle. Charles : « on ne peut pas passer autant de temps à relire et modifier les images ».
+
+```bash
+python3 $S/plans.py --voir P07-06     # le prompt d'un plan, sans rien écrire
+python3 $S/plans.py                   # tous les plans → images/lots/departs.json et arrivees.json
+```
+
+Chaque prompt reçoit, en plus du plan (image, cadre, émotion, action, objets) :
+- **la tenue de chacun en mots**, tirée du tableau des tenues du § 3 : elle prime sur l'image de référence (une référence de mains en pull ne met pas de pull sur un polo) ; les détails (numéro, brassard, badge, ruban) restent visibles dès que la partie du corps est dans le cadre ;
+- **le regard de chacun**, tiré du champ Cadre ; personne ne regarde l'objectif si ce n'est pas écrit ;
+- **l'instant d'avant l'action** : rien de ce que l'action amène n'est déjà là. Une image qui doit montrer l'avant et l'après passe en départ + arrivée ;
+- **l'axe en mots** (§ 2) et « qui est où » : en plan serré, ce qui est entre la caméra et la personne reste hors champ, jamais derrière elle ;
+- **chaque objet et chaque figurant en mots**, avec son état dans la scène, même quand son image n'a pas de place ;
+- **les références dans cet ordre** : les personnes (4 au plus) ; puis la vue du lieu en plan large ou moyen, ou les objets en plan serré ; puis, en plan serré, le visage validé de chacun, au bon âge. 5 au plus.
+
+**Avant de générer**, lis le « Contrôle » que `plans.py` affiche : un plan parlé sans regard écrit, un lieu sans phrase de lumière, une tenue sans description. Corrige le scénario enrichi, pas le prompt. Les choix propres à l'ad (alias de références, écrans, ce qui n'a pas d'image) vont dans `images/plans.json` (voir l'en-tête du script).
+
+**Une scène d'essai d'abord** : la plus difficile (contrechamps, départ + arrivée, un visage qui parle). Tu la relis, puis tu lances tout le reste (`image.py images/lots/departs.json --par 16`, puis les arrivées).
 
 ## Fabriquer les images
 
-- **9:16**, l'essentiel dans la zone du 4:5 (les 285 px du haut et du bas tombent à la coupe), et la **bande des sous-titres libre** : de 51 à 66 % de la hauteur en partant du haut, les deux formats confondus. Ce qui compte tient donc entre 16 et 50 %, ou entre 67 et 84 %. Écris-le en pourcentages dans le prompt : « her face and both hands are entirely between 18% and 49% of the image height, measured from the top ».
-- **L'image est l'instant 0 de l'action**, pas une pose.
-- Chaque prompt reçoit : les références utiles (5 au plus), la phrase de lumière du lieu recopiée mot pour mot, ce qu'il y a derrière chaque personne, l'émotion jouée, l'action qui commence.
-- **L'image d'arrivée est une retouche de l'image de départ**, seule en entrée : « This is an EDIT of the single reference image. Keep the image IDENTICAL and change ONLY … ». Demandée comme une image neuve, elle revient recadrée.
-- Plusieurs plans dans le même axe : retouche de l'image validée de cet axe, pour garder le décor.
-- Un plan se cherche d'abord dans un recadrage d'une image validée.
-- **Un visage qui parlera** : de face ou de trois quarts, assez grand, la bouche fermée ou à peine ouverte, l'expression de la scène (HeyGen la garde), rien devant la bouche, les mains loin du visage ou hors champ.
+- **9:16**, l'essentiel dans la zone du 4:5 (les 285 px du haut et du bas tombent à la coupe), et la **bande des sous-titres libre** : de 51 à 66 % de la hauteur en partant du haut, les deux formats confondus. Ce qui compte tient donc entre 16 et 50 %, ou entre 67 et 84 %.
+- **L'image d'arrivée est une retouche de l'image de départ**, seule en entrée (`plans.py` l'écrit ainsi). Demandée comme une image neuve, elle revient recadrée.
+- Plusieurs plans dans le même axe : retouche de l'image validée de cet axe, pour garder le décor. Un plan se cherche d'abord dans un recadrage d'une image validée.
+- **Un visage qui parlera** : de face ou de trois quarts, assez grand, la bouche fermée ou à peine ouverte, l'expression de la scène (HeyGen la garde), rien devant la bouche, les mains loin du visage ou hors champ, le regard vers celui à qui il parle, juste à côté de l'objectif.
 - À éviter dès l'image, parce que la vidéo le casse : une main refermée sur de petits objets, deux mains qui se tiennent, un volant en gros plan, un personnage minuscule, un outil qui touche le visage, un texte à lire sur un objet qui bouge.
 
-## Relire
+## Relire, sans y passer la journée
 
-C'est l'étape la plus exigeante. Suis la méthode « images » de [review.md](review.md) : image par image à 100 %, puis toutes les images d'une scène ensemble, puis deux passes Codex indépendantes, puis le test « est-ce que ça fait IA ? ».
+1. **Toi, scène par scène, sur une planche** (toutes les images de la scène côte à côte, dans l'ordre) : les raccords (tenue, manches, objets et leur état, qui est de quel côté), les regards, l'état de départ de chaque action. Puis, à 100 %, seulement les mains et les visages qui parlent.
+2. **Codex, une seule passe, sur les plans à risque** : départ + arrivée, plans parlés, le hook, l'image du film. Consigne courte : raccord, regard, instant de départ, anatomie, échelle ; « bloquant » veut dire « un spectateur le verrait ».
+3. **Ne retouche que ce qui se verrait à l'écran.** Un cadrage décalé de quelques points, un écran vide (son image vient au montage), ce qui relève du goût : non.
+4. **Un défaut qui revient** sur plusieurs plans (une manche, un numéro, un regard) se corrige à la source, le scénario enrichi, `plans.py` ou une référence, puis ces plans se refont ensemble.
+5. **Plus d'une image sur dix à reprendre : arrête-toi** et cherche la cause (prompt, référence) avant de retoucher. Dis-le à l'utilisateur.
+
+Une retouche est une EDIT de l'image (« Keep the image IDENTICAL… Change ONLY this: … »). Elle sort dans `images/_retouches/` tant qu'une relecture lit encore les images, puis prend leur place ; l'ancienne va dans `images/archives/`, et le `.refs.json` de la nouvelle pointe vers elle.
 
 ## Les critères de la review
 
 - [ ] Chaque main : cinq doigts, la bonne main au bout du bon bras (vérifiée par la géométrie, voir review.md).
-- [ ] Chaque corps : deux bras, deux jambes ou cachés par le cadre, proportions justes, inclinaison naturelle, personne ne flotte.
-- [ ] Même visage, même âge, même tenue, mêmes bijoux que la référence.
-- [ ] Le lieu suit son plan : mêmes meubles, mêmes murs derrière les mêmes personnes, même lumière.
-- [ ] Échelle juste de chaque objet et animal, la même d'un plan à l'autre.
+- [ ] Chaque corps : proportions justes, personne ne flotte ; l'échelle de chaque personne, objet et meuble est la même d'un plan à l'autre.
+- [ ] Même visage, même âge, même tenue (manches, numéro, brassard, badge, ruban), mêmes bijoux d'un plan à l'autre de la scène.
+- [ ] Chaque regard va où le plan le dit ; personne ne regarde l'objectif sans que ce soit écrit.
+- [ ] L'image montre l'instant d'avant l'action, pas son résultat.
+- [ ] Le lieu suit son plan : mêmes meubles, mêmes murs derrière les mêmes personnes, même lumière ; en contrechamp, rien ne passe derrière quelqu'un qui était devant lui.
 - [ ] Textes lus lettre à lettre en zoom ; aucun texte parasite.
-- [ ] Chaque image suit son plan du scénario enrichi : le cadrage, l'axe, les places, les regards, l'émotion de chacun.
 - [ ] L'essentiel tient dans le 4:5 et laisse la bande des sous-titres libre.
-- [ ] Les images de suite, sans le son, racontent l'histoire.
-- [ ] Les images du hook arrêtent le pouce, vues une seconde.
+- [ ] Les images de suite, sans le son, racontent l'histoire ; celles du hook arrêtent le pouce, vues une seconde.
 
 ## Montrer
 
-`valider_assets.py`, dans l'ordre du film, un groupe par scène : chaque image avec sa référence en incrustation, la phrase du plan en note, l'image d'arrivée juste après celle de départ. On ne refait que les invalidées, puis on remontre seulement celles-là, avec `avant` et `remarque`.
+`valider_assets.py`, dans l'ordre du film, un groupe par scène : chaque image avec la vue de son lieu en incrustation, la phrase du plan en note, l'image d'arrivée juste après celle de départ. On ne refait que les invalidées, puis on remontre seulement celles-là, avec `avant` et `remarque`.

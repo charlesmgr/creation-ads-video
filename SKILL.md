@@ -51,7 +51,7 @@ N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à so
 | Pour | Outil | Script |
 |---|---|---|
 | Écrire les textes | Antigravity, modèle Neon, effort high | `ecrire.py` |
-| Les images | Codex CLI (Sunburst), 0 $ | `image.py` |
+| Les images | Codex CLI (Sunburst), 0 $ | `plans.py` (les prompts, depuis le scénario enrichi), `image.py` |
 | La seconde paire d'yeux | Codex CLI, 0 $ | `relire.py` |
 | Voix, musique, bruitages | ElevenLabs en API directe (`eleven_v4`, `music_v2_5`) | `eleven.py` |
 | Les plans muets | Kling v4 en 720p | `kling.py` |
