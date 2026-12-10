@@ -366,8 +366,9 @@ def construire(p, avertir):
     prompt = '\n'.join(x for x in [
         f"SHOT {p['id']}: {p['cadrage']}" + (f", camera axis {axe}" if axe else '') + '. ' + cadrage_en_mots(p['cadrage']),
         f"THE SCENE, who stands where: {scene_ou(p['scene'])}" if scene_ou(p['scene']) else '',
-        f"THE SHOT BEFORE ({avant['id']}): {avant.get('image', '')} Keep the continuity with it: the same places, sides, costumes and "
-        f"states of objects, unless this shot changes them." if avant else '',
+        f"THE SHOT BEFORE ({avant['id']}), for continuity only: {avant.get('image', '')} Keep the same places, sides, costumes and "
+        f"states of objects, unless this shot changes them; do NOT add its people or objects to this image unless WHAT WE SEE names "
+        f"them." if avant else '',
         f"WHAT WE SEE: {p.get('image', '')}",
         f"FRAMING: {cadre} {BANDE}",
         f"GAZE: {gaze}. Never into the lens." if gaze else ("GAZE: the eyes look clearly beside the camera, a hand's width off the lens, at "
