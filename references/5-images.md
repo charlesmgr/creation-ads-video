@@ -21,6 +21,9 @@ Chaque prompt reçoit, en plus du plan (image, cadre, émotion, action, objets) 
 - **l'instant d'avant l'action** : rien de ce que l'action amène n'est déjà là. Une image qui doit montrer l'avant et l'après passe en départ + arrivée ;
 - **l'axe en mots** (§ 2) et « qui est où » : en plan serré, ce qui est entre la caméra et la personne reste hors champ, jamais derrière elle ;
 - **chaque objet et chaque figurant en mots**, avec son état dans la scène, même quand son image n'a pas de place ;
+- **les mains, en vigilance renforcée** : cinq doigts, chaque main au bout du bon bras, la gauche et la droite situées dans l'image (face caméra, de dos, ou vues par leur propriétaire), une prise réelle ; « les mains sont le sujet » pour un insert sur des mains ; la main gauche ou droite que le plan nomme ;
+- **les feuilles, dessins, photos et badges à l'endroit pour le spectateur**, la tête des personnages en haut de l'image ; une feuille qu'on lit fait face à celui qui la lit. La consigne est écrite en positif : nommer « à l'envers » le fait dessiner (essai du 10/12/2026) ;
+- **la taille de plan définie en anglais** (« a medium close-up: from the top of the head to the middle of the chest »), la mise en place de la scène (« Qui, où »), et le plan d'avant dans le même lieu, pour les raccords ;
 - **les références dans cet ordre** : les personnes (4 au plus) ; puis la vue du lieu en plan large ou moyen, ou les objets en plan serré ; puis, en plan serré, le visage validé de chacun, au bon âge. 5 au plus.
 
 **Avant de générer**, lis le « Contrôle » que `plans.py` affiche : un plan parlé sans regard écrit, un lieu sans phrase de lumière, une tenue sans description. Corrige le scénario enrichi, pas le prompt. Les choix propres à l'ad (alias de références, écrans, ce qui n'a pas d'image) vont dans `images/plans.json` (voir l'en-tête du script).
@@ -53,6 +56,7 @@ Une retouche est une EDIT de l'image (« Keep the image IDENTICAL… Change ONLY
 - [ ] Chaque regard va où le plan le dit ; personne ne regarde l'objectif sans que ce soit écrit.
 - [ ] L'image montre l'instant d'avant l'action, pas son résultat.
 - [ ] Le lieu suit son plan : mêmes meubles, mêmes murs derrière les mêmes personnes, même lumière ; en contrechamp, rien ne passe derrière quelqu'un qui était devant lui.
+- [ ] Chaque feuille, dessin, photo, carte ou badge est à l'endroit pour le spectateur (les visages et les personnages la tête en haut) ; une feuille qu'on lit fait face à celui qui la lit.
 - [ ] Textes lus lettre à lettre en zoom ; aucun texte parasite.
 - [ ] L'essentiel tient dans le 4:5 et laisse la bande des sous-titres libre.
 - [ ] Les images de suite, sans le son, racontent l'histoire ; celles du hook arrêtent le pouce, vues une seconde.

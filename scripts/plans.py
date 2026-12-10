@@ -51,6 +51,41 @@ TENUE = ("COSTUMES (this text wins over the reference images when they differ; n
 PRES = ("The place reference shows the place along this camera axis. The camera stands at the distance of the framing: behind each "
         "person only what lies behind their position in the place; what stands between the camera and them (a table, a chair) is out "
         "of frame or a soft edge in the foreground, never behind them.")
+CADRAGES = [   # la taille de plan, définie pour le modèle (le plus précis d'abord)
+ ('très gros plan', "an extreme close-up: one detail (an eye, a hand, an object, a lock of hair) fills the frame"),
+ ('gros plan', "a close-up: the face fills the frame, from the top of the head to the top of the shoulders (or one detail, as large)"),
+ ('plan rapproché', "a medium close-up: from the top of the head to the middle of the chest"),
+ ('plan américain', "a cowboy shot: from the head to mid-thigh"),
+ ('plan moyen', "a medium shot: the whole body, or head to knees, with the place around"),
+ ('plan large', "a wide shot: the whole place; the people smaller but readable, each at least a quarter of the image height"),
+ ("plan d'ensemble", "an establishing shot: the whole place, the people small"),
+ ('insert', "an insert: a close detail of hands or an object filling the frame"),
+ ('vue subjective', "a point-of-view shot: what the character sees, from their eyes")]
+MAINS = ("HANDS (critical, check every hand before finishing): each visible hand has exactly five digits, one thumb and four fingers, "
+         "with natural joints, nails and lengths; nothing fused, missing, doubled, twisted or bent backwards. Follow each arm from its "
+         "shoulder: every hand belongs to a visible arm of the right person, at a natural angle, wrist and forearm visible or clearly "
+         "out of frame. Left and right: a person facing the camera has their LEFT hand on the RIGHT side of the image; seen from behind, on "
+         "the LEFT side; in a point-of-view shot or an insert seen from the owner's side (we see their hands as they see them), their LEFT "
+         "hand is on the LEFT of the image. A RIGHT hand with the fingers up shows its thumb on the right of the image when we see the palm, on the left when "
+         "we see the back of the hand (nails visible); the reverse for a left hand. A hand that holds something wraps its fingers around "
+         "it, in contact, never floating or melted into the palm. The hands of two people never merge. A hand with nothing to do rests "
+         "relaxed and simple, or stays out of frame.")
+MAINS_SUJET = ("THE HANDS ARE THE SUBJECT OF THIS SHOT: large, sharp, anatomically perfect, every finger countable; the skin, nails and "
+               "marks exactly as described.")
+PAPIERS = ("PAPERS, DRAWINGS, PHOTOS AND CARDS (critical, check their orientation before finishing): every drawing, photo, ID card, "
+           "badge, poster or page that the camera sees is UPRIGHT for the viewer of the film, the way a props master turns it to the camera: "
+           "the people and faces drawn or printed on it have their heads toward the TOP of the image and their feet toward the bottom; a "
+           "drawn pitch, house or landscape has its ground toward the bottom of the image. A badge or ID card shows its photo upright, the "
+           "face the right way up. A sheet that a character holds up to read faces that character, so we see its plain back. Writing is only "
+           "short grey lines, never letters or numbers; a child's drawing is in coloured pencil.")
+MOTS_PAPIER = re.compile(r"\b(feuilles?|papiers?|contrats?|cahiers?|carnets?|dessins?|lettres?|photos?|photomaton|cartes?|badges?|"
+                         r"documents?|dossiers?|livres?|enveloppes?|affiches?|journal|journaux|tickets?|pages?|ordonnances?|test|"
+                         r"bâtonnet|écriteau|pancarte)\b", re.I)
+MOTS_MAINS = re.compile(r"\bmains?\b|doigts?|paume|poing|poignet|pouce|-mains", re.I)
+CASSE = ("AVOID (the video breaks it), unless WHAT WE SEE asks for it: a small object closed inside a fist, two hands clasped in "
+         "close-up, an object in mid-fall, a ring being slipped on a finger, a tiny character, text on an object that moves.")
+PLUIE_PARLE = ("No rain drawn in the air in front of the face (the rain is added in the edit; HeyGen would freeze it): the face and the "
+               "hair are wet, the background softly out of focus.")
 PARLE = ("This face will speak (HeyGen): front or three-quarter view, large enough, the mouth closed or barely open, nothing in front of "
          "the mouth, the hands away from the face or out of frame; the expression of the scene on the face; the eyes toward the person "
          "spoken to, as GAZE says, just off the lens.")
@@ -209,6 +244,21 @@ def objets_en_mots(champ, scene):
 
 
 LUM_SCENE = {}   # (scène, lieu) → la lumière qu'y donnent les autres plans
+AVANT_PLAN = {}  # plan → le plan d'avant dans la même scène (pour les raccords)
+
+
+def scene_ou(scene):
+    """La ligne « Qui, où » de l'en-tête de la scène."""
+    b = bloc(r'^### ' + scene + r' ')
+    m = re.search(r'^\*\*Qui, où\*\* ?: (.+)$', b, re.M)
+    return m.group(1).strip() if m else ''
+
+
+def cadrage_en_mots(cadrage):
+    c_ = cadrage.lower()
+    defi = next((d for k, d in CADRAGES if c_.startswith(k) or k in c_), '')
+    angle = ' Seen from below (low angle).' if 'contre-plongée' in c_ else (' Seen from above (high angle).' if 'plongée' in c_ else '')
+    return (defi + '.' if defi else '') + angle
 
 
 def construire(p, avertir):
@@ -236,6 +286,13 @@ def construire(p, avertir):
         silh = PERSOS[nom]['ages'].get(prefixe) or PERSOS[nom]['silhouette']
         tenues.append(f"- {nom}{f' at {age}' if age else ''}" + (f" ({silh})" if silh else '') + f": {quoi}" +
                       (" — only the hands are seen; their sleeves are those of this costume" if r.endswith('-mains') else ''))
+    # un personnage nommé dans le plan (ses mains, son dos…) sans image de référence : sa tenue de la scène, en mots
+    bouts_plan = [x for x in re.split(r'[;.]', ' ; '.join([p.get('image', ''), p.get('action', '')])) if 'hors champ' not in x]
+    deja = {q[0] for _, _, q in persos}
+    for nom in PERSOS:
+        if nom in deja or not any(re.search(r'\b' + re.escape(nom) + r'\b', x) for x in bouts_plan): continue
+        t_ = next((k for k, v in TENUES.items() if v['nom'] == nom and p['scene'] in scenes_de(v['scenes']) and not k.endswith('-mains')), None)
+        if t_: tenues.append(f"- {nom} (no reference image in this shot; only what the framing shows): {TENUES[t_]['quoi']}")
     # les références, 5 au plus
     choix = [(r, f, 'perso', q) for r, f, q in persos[:4]]
     lieu_ref = [(vue_ref, resoudre(vue_ref, vue_ref), 'lieu', None)] if vue_ref and resoudre(vue_ref, vue_ref) else []
@@ -256,7 +313,8 @@ def construire(p, avertir):
         elif genre == 'perso': legende.append(f"reference {i} = {q[0]}{f' at {q[1]}' if q[1] else ''}" + (", the hands only" if r.endswith('-mains') else ", exact face and build"))
         elif genre == 'visage': legende.append(f"reference {i} = the exact face of {q[0]}")
         elif genre == 'figurants': legende.append(f"reference {i} = the extras « {r} »")
-        else: legende.append(f"reference {i} = the real prop « {r} », keep it exactly (shape, colour, size)")
+        else: legende.append(f"reference {i} = the real prop « {r} »: keep its look (shape, colour, material, size); its state at this "
+                             f"instant (whole, open, torn, full…) is the one the text gives")
     cadre = re.split(r'[Aa]rrivée\s*[:,]', p.get('cadre', ''))[0].strip().rstrip(';').strip()   # l'arrivée a son propre prompt
     gaze = regard(cadre)
     parle = p['type'].startswith('HeyGen')
@@ -266,11 +324,23 @@ def construire(p, avertir):
     axe_mots = LIEUX[lieu]['axes'].get(axe, '') if lieu else ''
     en_mots = objets_en_mots(p.get('objets', ''), p['scene']) + [f"« {r} » = {FIGURANTS[r]}" for r, _ in figur if r in FIGURANTS]
     for r in sans: avertir(f"{p['id']} : « {r} » n'a ni image ni description")
+    tout = ' '.join([p.get('image', ''), p.get('action', ''), p.get('objets', ''), cadre] + p['refs'] +
+                    [OBJETS[base(o, OBJETS)]['quoi'] for o in re.findall(r'`([\w-]+)`', p.get('objets', '')) if base(o, OBJETS)])
+    papiers = bool(MOTS_PAPIER.search(tout))
+    mains_sujet = any(r.endswith('-mains') for r in p['refs']) or (p['cadrage'].lower().startswith(('insert', 'très gros plan'))
+                                                                    and MOTS_MAINS.search(p.get('image', '') + p.get('action', '')))
+    cote = sorted(set(re.findall(r"[^;.,]*\bmain (?:gauche|droite)[^;.,]*", ' ; '.join([p.get('image', ''), action, cadre]))))
+    avant = AVANT_PLAN.get(p['id'])
+    pluie = parle and re.search(r'\brain|storm|drizzle', lumiere, re.I)
     prompt = '\n'.join(x for x in [
-        f"SHOT {p['id']}: {p['cadrage']}" + (f", camera axis {axe}" if axe else '') + '.',
+        f"SHOT {p['id']}: {p['cadrage']}" + (f", camera axis {axe}" if axe else '') + '. ' + cadrage_en_mots(p['cadrage']),
+        f"THE SCENE, who stands where: {scene_ou(p['scene'])}" if scene_ou(p['scene']) else '',
+        f"THE SHOT BEFORE ({avant['id']}): {avant.get('image', '')} Keep the continuity with it: the same places, sides, costumes and "
+        f"states of objects, unless this shot changes them." if avant else '',
         f"WHAT WE SEE: {p.get('image', '')}",
         f"FRAMING: {cadre} {BANDE}",
-        f"GAZE: {gaze}." if gaze else "GAZE: nobody looks into the lens.",
+        f"GAZE: {gaze}. Never into the lens." if gaze else ("GAZE: the eyes look clearly beside the camera, a hand's width off the lens, at "
+                                                       "the person spoken to or listened to; never into the lens."),
         f"EMOTION: {p.get('émotion', '')}",
         f"THE ACTION: {action}",
         AVANT,
@@ -280,6 +350,12 @@ def construire(p, avertir):
         PRES if lieu_ref else '',
         ("REFERENCES: " + '; '.join(legende) + '.') if legende else '',
         PARLE if parle else '',
+        PLUIE_PARLE if pluie else '',
+        MAINS if (persos or MOTS_MAINS.search(tout)) else '',
+        MAINS_SUJET if mains_sujet else '',
+        ("LEFT AND RIGHT HANDS IN THIS SHOT (the character's own left and right): " + ' ; '.join(x.strip() for x in cote) + '.') if cote else '',
+        PAPIERS if papiers else '',
+        CASSE if p['type'].startswith('Kling') else '',
         f"Light: {lumiere}" if lumiere else ''] if x)
     if not lumiere and lieu: avertir(f"{p['id']} : pas de phrase de lumière `{lum}` au § 2 `{lieu}`")
     sortie = f"images/{p['id']}{'-depart' if 'arrivée' in p['type'] else ''}.png"
@@ -295,16 +371,22 @@ def arrivee(p):
     return {'id': p['id'] + '-arrivee', 'sortie': f"images/{p['id']}-arrivee.png", 'refs': [f"images/{p['id']}-depart.png"],
             'prompt': ("This is an EDIT of the single reference image. Keep the image IDENTICAL: the same people, faces, costumes, place, light, "
                        f"camera and framing. Change ONLY what the end of the action changes, and make that change clearly visible: {fin} "
-                       f"Nobody looks into the lens unless written. {BANDE}")}
+                       f"Nobody looks into the lens unless written. {BANDE}\n{MAINS}" +
+                       (f"\n{PAPIERS}" if MOTS_PAPIER.search(' '.join([p.get('image', ''), act, p.get('objets', '')] + p['refs'])) else ''))}
 
 
 if __name__ == '__main__':
     alertes = []
     D, A_ = [], []
     voulus = set(a.voir or a.plans or [])
+    precedent = None
     for p in plans():
         _, l, _, lm = vue_du_lieu(p['refs'], '')
         if l and lm: LUM_SCENE.setdefault((p['scene'], l), lm)
+        if (precedent and precedent['scene'] == p['scene'] and not precedent['type'].startswith(SANS_IMAGE_TYPES)
+                and vue_du_lieu(precedent['refs'], precedent['axe'])[1] == vue_du_lieu(p['refs'], p['axe'])[1]):   # même scène, même lieu
+            AVANT_PLAN[p['id']] = precedent
+        precedent = p
     for p in plans():
         if voulus and p['id'] not in voulus: continue
         if p['type'].startswith(SANS_IMAGE_TYPES) or set(p['refs']) & set(CONF.get('sans_image', [])): continue
