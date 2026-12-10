@@ -64,7 +64,7 @@ Puis ses plans, numérotés dans l'ordre du film (P01, P02…). Pour chacun :
 
 **Un lieu** (``### 2.1 `bureau` : …``) : son plan vu de haut ; ses axes, un par ligne (`- **A** : depuis la porte (sud) vers le nord : le bureau, la fenêtre au fond.`) ; `- **Qui est où** : …` ; ses lumières, une par ligne (`` - `nuit` (S03, S07) : « Night, a single desk lamp… » ``), en anglais, mot pour mot.
 
-**Un personnage** (`### Claire (34 ans)`) : `- **Traits** : …` ; `- **Silhouette** : 1,68 m, mince, …` ; une ligne par âge s'il en change (`` - **À 16 ans** (`claire16`) : … ``) ; le tableau des tenues, en mots, avec les scènes :
+**Un personnage** (`### Claire (34 ans)`) : `- **Traits** : …` ; `- **Silhouette** : 1,68 m, mince, …` (toujours avec la taille : le prompt s'en sert pour les tailles relatives) ; une ligne par âge s'il en change (`` - **À 16 ans** (`claire16`) : … ``) ; le tableau des tenues, en mots, avec les scènes :
 
 ```
 | Tenue | Quoi | Scènes |

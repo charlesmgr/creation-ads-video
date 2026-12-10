@@ -82,6 +82,11 @@ MOTS_PAPIER = re.compile(r"\b(feuilles?|papiers?|contrats?|cahiers?|carnets?|des
                          r"documents?|dossiers?|livres?|enveloppes?|affiches?|journal|journaux|tickets?|pages?|ordonnances?|test|"
                          r"bâtonnet|écriteau|pancarte)\b", re.I)
 MOTS_MAINS = re.compile(r"\bmains?\b|doigts?|paume|poing|poignet|pouce|-mains", re.I)
+OBJETS_REELS = ("REAL OBJECTS, built like the real thing: a phone seen from the back shows its camera module (two or three round "
+                "lenses and a small flash, in a top corner) and its plain back; seen from the front, its screen (a plain glow); on a "
+                "handheld grip, the grip holds the phone's lower edge and the phone's back faces whoever is in front of the person filming. "
+                "A camera shows its lens; a TV or a screen its glass and frame.")
+MOTS_REELS = re.compile(r"\b(téléphones?|portables?|smartphones?|tel-|appareils? photo|caméras?|perche|poignée)\b|tel-[\w-]+", re.I)
 CASSE = ("AVOID (the video breaks it), unless WHAT WE SEE asks for it: a small object closed inside a fist, two hands clasped in "
          "close-up, an object in mid-fall, a ring being slipped on a finger, a tiny character, text on an object that moves.")
 PLUIE_PARLE = ("No rain drawn in the air in front of the face (the rain is added in the edit; HeyGen would freeze it): the face and the "
@@ -143,9 +148,14 @@ for m in re.finditer(r'^### ([^\n]+)\n', p3, re.M):
     traits = re.search(r'^- \*\*Traits\*\*[^:]*: (.+)$', b, re.M)
     taille = re.search(r'\d,\d\d m[^,;)]*', traits.group(1)) if traits else None
     ages = dict(re.findall(r'^- \*\*À [^*]+\*\* \(`([\w-]+)`\) ?: (.+)$', b, re.M))
-    PERSOS[nom] = {'age': age.group(1) if age else '', 'silhouette': silh.group(1) if silh else (taille.group(0) if taille else ''), 'ages': ages}
+    PERSOS[nom] = {'age': age.group(1) if age else '', 'silhouette': silh.group(1) if silh else (taille.group(0) if taille else ''),
+                   'ages': ages, 'traits': traits.group(1) if traits else ''}
     for t, cel in cellules(b).items():
         TENUES[t] = {'nom': nom, 'quoi': cel[0], 'scenes': ' '.join(cel[1:])}   # « (S01 aussi) » compte
+    ligne = re.search(r'^- \*\*Tenues\*\* ?: (`.+)$', b, re.M)   # ou en ligne : « `id` (S01, S16) : quoi. `id2` (S25) : quoi. »
+    if ligne:
+        for tid, sc, quoi in re.findall(r'`([\w-]+)`\s*(\([^)]*\))?\s*:\s*(.+?)(?=\s*`[\w-]+`\s*(?:\([^)]*\))?\s*:|$)', ligne.group(1)):
+            TENUES.setdefault(tid, {'nom': nom, 'quoi': quoi.strip().rstrip('.'), 'scenes': sc})
 # § 4 : les objets (description, états par scène)
 OBJETS = {k: {'quoi': v[0], 'etats': v[1] if len(v) > 1 else ''} for k, v in cellules(bloc(r'^## 4\. ', niveau=2)).items()}
 ECRANS = set(CONF.get('ecrans', [])) | {k for k, v in OBJETS.items() if k.startswith(('ecran', 'tele')) or '(écran)' in v['etats']}
@@ -174,6 +184,14 @@ def qui(ref):
         if not t: return None
     age = re.search(r'\d+$', prefixe)
     return t['nom'], age.group(0) if age else PERSOS[t['nom']]['age'], prefixe
+
+
+def hauteur(nom, prefixe):
+    """La taille d'un personnage à cet âge : la ligne de son âge, sinon sa silhouette, sinon ses traits (« 1,62 m »)."""
+    for x in (PERSOS[nom]['ages'].get(prefixe, ''), PERSOS[nom]['silhouette'], PERSOS[nom]['traits']):
+        m = re.search(r'\d,\d\d m', x)
+        if m: return m.group(0)
+    return ''
 
 
 def tenue_de_scene(prefixe, scene):
@@ -283,7 +301,7 @@ def construire(p, avertir):
         t = r if r in TENUES and not r.endswith('-mains') else (tenue_de_scene(prefixe, p['scene']) or base(r, TENUES))
         quoi = TENUES[t]['quoi'] if t in TENUES else ''
         if not quoi: avertir(f"{p['id']} : pas de tenue en mots pour « {r} » (tableau des tenues du § 3)")
-        silh = PERSOS[nom]['ages'].get(prefixe) or PERSOS[nom]['silhouette']
+        silh = ' ; '.join(x for x in (PERSOS[nom]['ages'].get(prefixe), PERSOS[nom]['silhouette']) if x)
         tenues.append(f"- {nom}{f' at {age}' if age else ''}" + (f" ({silh})" if silh else '') + f": {quoi}" +
                       (" — only the hands are seen; their sleeves are those of this costume" if r.endswith('-mains') else ''))
     # un personnage nommé dans le plan (ses mains, son dos…) sans image de référence : sa tenue de la scène, en mots
@@ -330,6 +348,19 @@ def construire(p, avertir):
     mains_sujet = any(r.endswith('-mains') for r in p['refs']) or (p['cadrage'].lower().startswith(('insert', 'très gros plan'))
                                                                     and MOTS_MAINS.search(p.get('image', '') + p.get('action', '')))
     cote = sorted(set(re.findall(r"[^;.,]*\bmain (?:gauche|droite)[^;.,]*", ' ; '.join([p.get('image', ''), action, cadre]))))
+    gens = {}
+    for r, f_, (nom, age, prefixe) in persos:
+        if not r.endswith('-mains'): gens[nom] = (age, hauteur(nom, prefixe))
+    tailles = ''
+    if len(gens) >= 2:
+        for nom, (age, h) in gens.items():
+            if not h: avertir(f"{p['id']} : pas de taille pour {nom} (ligne Silhouette du § 3)")
+        connues = [(nom, age, h) for nom, (age, h) in gens.items() if h]
+        if len(connues) >= 2:
+            tailles = ("RELATIVE HEIGHTS (keep them exactly, the same as in every other shot): " +
+                       ' ; '.join(f"{n}{f' ({a_} years old)' if a_ else ''} {h}" for n, a_, h in connues) +
+                       ". Standing side by side, each head is at the height these sizes give: a child of 1,20 m reaches an adult "
+                       "woman's chest, not her shoulder.")
     avant = AVANT_PLAN.get(p['id'])
     pluie = parle and re.search(r'\brain|storm|drizzle', lumiere, re.I)
     prompt = '\n'.join(x for x in [
@@ -354,7 +385,9 @@ def construire(p, avertir):
         MAINS if (persos or MOTS_MAINS.search(tout)) else '',
         MAINS_SUJET if mains_sujet else '',
         ("LEFT AND RIGHT HANDS IN THIS SHOT (the character's own left and right): " + ' ; '.join(x.strip() for x in cote) + '.') if cote else '',
+        tailles,
         PAPIERS if papiers else '',
+        OBJETS_REELS if MOTS_REELS.search(tout) else '',
         CASSE if p['type'].startswith('Kling') else '',
         f"Light: {lumiere}" if lumiere else ''] if x)
     if not lumiere and lieu: avertir(f"{p['id']} : pas de phrase de lumière `{lum}` au § 2 `{lieu}`")
