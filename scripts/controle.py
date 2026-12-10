@@ -19,7 +19,7 @@ if not V: c.stop('pas de piste vidéo')
 w, h = V['width'], V['height']; attendu = {'9x16': [(1080, 1920)], '4x5': [(1080, 1350)]}.get(a.format, [(1080, 1920), (1080, 1350)])
 t((w, h) in attendu, 'taille', f'{w}x{h}'); t(V['r_frame_rate'] == '25/1', 'cadence', V['r_frame_rate']); t(V['codec_name'] == 'h264' and V['pix_fmt'] == 'yuv420p', 'codec', f"{V['codec_name']} {V.get('profile')} {V['pix_fmt']}")
 t(V.get('color_space') == 'bt709', 'couleur', V.get('color_space')); dv = int(V['nb_read_frames']) / 25; t(abs(dv - float(j['format']['duration'])) < .1, 'durée', f"{V['nb_read_frames']} images décodées = {dv:.2f} s, fichier {float(j['format']['duration']):.2f} s")
-flt = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', a.video, '-vf', f'blackdetect=d=0.08:pix_th=0.08,freezedetect=n=0.002:d={a.fige}', '-an', '-f', 'null', '-'], capture_output=True, text=True).stderr
+flt = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', a.video, '-vf', f'scale=270:-2,blackdetect=d=0.08:pix_th=0.08,freezedetect=n=0.002:d={a.fige}', '-an', '-f', 'null', '-'], capture_output=True, text=True).stderr
 t(not re.findall('black_start', flt), 'images noires', re.findall(r'black_start:([\d.]+)', flt) or 'aucune'); g = re.findall(r'freeze_start: ([\d.]+)', flt); t(not g, f'image figée plus de {a.fige} s', g or 'aucune')
 if not A: t(False, 'son', 'aucune piste')
 else:
