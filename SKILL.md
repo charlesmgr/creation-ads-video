@@ -62,7 +62,7 @@ N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à so
 | Les plans où l'on parle | HeyGen Avatar 6 | `heygen.py` |
 | Écouter un son | juges audio | `juge_audio.py` |
 | Transcrire | Whisper, en local | `transcrire.py` |
-| Mixer, sous-titrer, monter, contrôler | ffmpeg en local (Remotion si besoin) | `mixer.py`, `blocs.py`, `sous_titres.py`, `carton.py`, `monter.py`, `master.sh`, `controle.py`, `planche.py` |
+| Mixer, sous-titrer, monter, contrôler | ffmpeg en local (Remotion si besoin) | `mixer.py`, `blocs.py`, `sous_titres.py`, `carton.py`, `monter.py`, `master.sh`, `controle.py`, `camera.py`, `planche.py` |
 | Faire valider | des pages locales : les visages, les voix, les assets ; et où on en est | `valider_visages.py`, `valider_voix.py`, `valider_assets.py`, `suivi.py` |
 
 Pas d'autre modèle sur un échec : on change le prompt, l'image de départ ou le plan. Seedance seulement si l'utilisateur le demande. Le détail des accès et des tarifs : [references/acces.md](references/acces.md).

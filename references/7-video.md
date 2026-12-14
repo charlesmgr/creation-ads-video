@@ -18,6 +18,7 @@ python3 $S/kling.py P03 --depart images/P03.png --fin images/P03-fin.png --promp
 
 **Le prompt**, en anglais, en 2 à 5 phrases, tiré du plan du scénario enrichi : qui fait quoi, l'émotion sur le visage, ce que fait la caméra, ce qui vit autour.
 - **Une action par plan**, qui commence et finit. Des verbes actifs, à vitesse naturelle. N'empile pas « slowly », « subtle », « gently » : tout se fige. « Static camera » et « nothing else moves » aussi.
+- **La caméra, toujours écrite, en dernière phrase.** Sans elle, Kling avance vers le sujet : 22 clips sur 29 d'un long drama avançaient, jusqu'à ×1,5, et Charles l'a vu tout de suite (14/12/2026 : « 18min de zoom in ca risque d'être très mauvais a regarder »). Une minute de film varie : surtout fixe ou à l'épaule, parfois une glissade, une bascule, un recul ; une avancée seulement quand le plan la demande, jamais deux de suite. Ces phrases tiennent la caméra sans figer l'action (11 clips sur 11, avec un verbe d'action avant) : « Fixed camera, locked off on a tripod. », « Handheld camera that stays in place, with a light natural sway. », « The camera glides sideways to the right. », « The camera tilts down to follow her. », « The camera tracks backward in front of her as she walks. ». Après chaque lot : `camera.py video/lot-N/plan.json` mesure chaque clip et signale trop d'avancées.
 - L'image de fin quand un visage se tourne, qu'un objet change de main, ou que l'état final compte. Sinon, l'image de départ seule.
 - Plusieurs personnes dans un plan muet, c'est possible : chacune a son action et son émotion.
 - **Durée : celle de la phrase plus 0,5 à 1 s.** Kling démarre souvent figé : entre à 0,2 s (`"entree": 0.2`) et coupe avant la fin.
@@ -86,7 +87,7 @@ Aucun temps mort, aucune phrase lente. Resserre les blancs, coupe chaque clip av
 
 ## La review d'un lot et du film
 
-1. `controle.py` : format, cadence, son, images figées, noirs. Les mesures éliminent une mauvaise vidéo, elles n'en valident pas une bonne.
+1. `controle.py` : format, cadence, son, images figées, noirs. `camera.py` : le mouvement de chaque clip, pas d'avancées en série. Les mesures éliminent une mauvaise vidéo, elles n'en valident pas une bonne.
 2. **Le film sans le son**, sur une planche à 2 images par seconde, regardée vignette par vignette, puis les passages douteux à pleine cadence.
 3. **Le juge audio, deux fois, sur le mixage complet** : questions neutres (« transcris ce que tu entends », « décris les voix, dans l'ordre »). Vérifie sur l'extrait isolé ce qui revient dans les deux.
 4. Le regard neuf : un agent sans contexte regarde la planche et lit la transcription. Que comprend-il ? Où décroche-t-il ? Qu'est-ce qui fait IA ?
