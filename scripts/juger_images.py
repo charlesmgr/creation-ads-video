@@ -20,7 +20,7 @@ Les verdicts vont dans validations/juge/ (un fichier par image) et validations/j
 (P24-05, P24-05-b, P24-05-c, et les corrections -t1, -t2) : chacun est jugé, puis le juge choisit le meilleur parmi ceux qu'il
 valide ; les autres vont dans rebuts/, à côté. Une image que le juge n'a pas validée après les tours reste dans
 images/_retouches/ et part chez l'utilisateur avec la note du juge."""
-import argparse, json, re, shutil, subprocess, sys
+import argparse, json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import commun as c
@@ -197,7 +197,8 @@ def corriger(vs, tour):
         for s_ in suffixes:
             lot.append({'id': f"{b}-t{tour}{s_}", 'sortie': f"images/_retouches/{b}-t{tour}{s_}.png", 'refs': refs, 'prompt': prompt, '_tour': tour})
     if not lot: return []
-    f = R / f'images/lots/corrections-t{tour}.json'
+    # un nom propre à ce lot et à ce processus : deux juges lancés en même temps s'écrasaient ce fichier (14/12/2026)
+    f = R / f'images/lots/corrections-{Path(a.lots[0]).stem}-{os.getpid()}-t{tour}.json'
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps({'commun': '', 'images': lot}, ensure_ascii=False, indent=1), encoding='utf-8')
     print(f'\ncorrections, tour {tour} : {len(lot)} image(s) → {f.relative_to(R)}', flush=True)
