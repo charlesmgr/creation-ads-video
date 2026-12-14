@@ -25,6 +25,8 @@ for m in mots:      # pas de tiret : « Marc — mon mari — a signé » devien
     if avant and propres and not re.search(r'[.,!?;:…»"]$', propres[-1]['m']): propres[-1]['m'] += ','
     if w: propres.append({**m, 'm': w})
 mots = propres
+_sortie = Path(a.blocs)   # la langue des coupes de lecture : ces mots et les cartouches déjà écrites
+LG = c.langue_de([m['m'] for m in mots] + ([b.get('texte', '') for b in json.loads(_sortie.read_text(encoding='utf-8')).get('blocs', [])] if _sortie.exists() else []))
 t = lambda s: round(s - a.entree + a.debut, 3)
 L = lambda g: len(' '.join(m['m'] for m in g))
 
@@ -38,7 +40,7 @@ if g: phrases.append(g)
 def ligne(g):
     """Prix du retour à la ligne d'une cartouche : 0 si elle tient sur une ligne, sinon la meilleure coupe en deux lignes."""
     if L(g) <= a.ligne or len(g) < 2: return 0
-    cas = [c.cout_coupe(g[k - 1]['m'], g[k]['m']) + abs(L(g[:k]) - L(g[k:])) / 2 for k in range(1, len(g)) if max(L(g[:k]), L(g[k:])) <= a.ligne + 4]
+    cas = [c.cout_coupe(g[k - 1]['m'], g[k]['m'], LG) + abs(L(g[:k]) - L(g[k:])) / 2 for k in range(1, len(g)) if max(L(g[:k]), L(g[k:])) <= a.ligne + 4]
     return 0.4 * (min(cas) if cas else 200)      # les deux lignes se lisent ensemble : moins grave qu'une coupe entre deux cartouches
 
 
@@ -51,7 +53,7 @@ def decouper(p):
             lg = L(p[i:j])
             if lg > a.max and j - i > 1: break
             v = (prix[i] + 6 + ((lg - cible) / 4) ** 2 + (30 if j - i == 1 and n > 1 else 0) + ligne(p[i:j])
-                 + (c.cout_coupe(p[j - 1]['m'], p[j]['m']) if j < n else 0))
+                 + (c.cout_coupe(p[j - 1]['m'], p[j]['m'], LG) if j < n else 0))
             if v < prix[j]: prix[j], dep[j] = v, i
     morceaux, j = [], n
     while j > 0: morceaux.append(p[dep[j]:j]); j = dep[j]

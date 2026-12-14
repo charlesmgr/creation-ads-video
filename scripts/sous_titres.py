@@ -17,6 +17,7 @@ import commun as c
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('blocs'); ap.add_argument('sortie'); ap.add_argument('--format', choices=['9x16', '4x5'], required=True); ap.add_argument('--duree', type=float, required=True); ap.add_argument('--apercu')
 a = ap.parse_args(); W, H = 1080, {'9x16': 1920, '4x5': 1350}[a.format]; FPS = 25; N = round(a.duree * FPS); d = json.loads(Path(a.blocs).read_text(encoding='utf-8')); alertes = []
+LG = c.langue_de([b.get('texte') or ' '.join(b.get('lignes') or []) for b in d.get('blocs', [])])   # la langue des coupes de lecture
 tirets = [f"{b.get('debut', 0):.2f} s : « {' / '.join(b.get('lignes') or [b.get('texte', '')])} »" for b in d.get('blocs', [])
           if c.TIRET.search(' '.join((b.get('lignes') or [b.get('texte', '')]) + [m['m'] for m in b.get('mots', [])]))]
 if tirets: c.stop('pas de tiret dans les sous-titres : une virgule, un point ou rien à la place (le trait d\'union de « peut-être » reste).\n  ' + '\n  '.join(tirets))
@@ -32,7 +33,7 @@ def police(s, taille):
 def couper(t, f, lmax):
     mots = t.split(' ')
     if f.getlength(t) <= lmax or len(mots) < 2: return [t]
-    cas = [(abs(f.getlength(' '.join(mots[:i])) - f.getlength(' '.join(mots[i:]))) + c.cout_coupe(mots[i - 1], mots[i]) * 8 + (400 if i in (1, len(mots) - 1) else 0), i) for i in range(1, len(mots))]
+    cas = [(abs(f.getlength(' '.join(mots[:i])) - f.getlength(' '.join(mots[i:]))) + c.cout_coupe(mots[i - 1], mots[i], LG) * 8 + (400 if i in (1, len(mots) - 1) else 0), i) for i in range(1, len(mots))]
     i = min(cas)[1]; return [' '.join(mots[:i]), ' '.join(mots[i:])]
 
 
@@ -47,7 +48,7 @@ def preparer(b):
     if lu < 0.5 + n / 24 * 0.6: alertes.append(f"« {' '.join(L)} » : {lu:.2f} s pour {n} caractères, trop bref à lire")
     if len(' '.join(L).split(' ')) == 1 and not b.get('seul'): alertes.append(f'« {L[0]} » : un mot seul')
     for x, y in zip(L, L[1:]):
-        if c.cout_coupe(x.split(' ')[-1], y.split(' ')[0]) >= 80: alertes.append(f"« {x} / {y} » : ce retour à la ligne casse la lecture")
+        if c.cout_coupe(x.split(' ')[-1], y.split(' ')[0], LG) >= 80: alertes.append(f"« {x} / {y} » : ce retour à la ligne casse la lecture")
     if c.HISTOIRE_VRAIE.search(' '.join(L)) and lu < c.DUREE_HISTOIRE_VRAIE - 0.02:
         c.stop(f"« {' '.join(L)} » : {lu:.2f} s à l'écran. La mention « histoire vraie » reste {c.DUREE_HISTOIRE_VRAIE:.0f} s au moins : allonger « fin ».")
     b.update(_L=L, _f=f, _s=s, _t=taille); return b
@@ -78,7 +79,7 @@ for i, x in enumerate(B):
   for y in B[i + 1:]:
     if y['debut'] < x['fin'] - 0.02 and abs(haut(x) - haut(y)) < .13: alertes.append(f"« {' '.join(x['_L'])} » et « {' '.join(y['_L'])} » se chevauchent")
 for x, y in zip(B, B[1:]):      # deux cartouches qui se suivent dans la même phrase : la coupe entre elles doit se lire
-    if x['_s'] is y['_s'] and 0 <= y['debut'] - x['fin'] < 0.6 and c.cout_coupe(x['_L'][-1].split(' ')[-1], y['_L'][0].split(' ')[0]) >= 80:
+    if x['_s'] is y['_s'] and 0 <= y['debut'] - x['fin'] < 0.6 and c.cout_coupe(x['_L'][-1].split(' ')[-1], y['_L'][0].split(' ')[0], LG) >= 80:
         alertes.append(f"« {' '.join(x['_L'])} » | « {' '.join(y['_L'])} » : cette coupe entre deux cartouches casse la lecture")
 for b in B:
     if b.get('mots') and len(b['mots']) != sum(len(l.split(' ')) for l in b['_L']): alertes.append(f"« {' '.join(b['_L'])} » : {len(b['mots'])} temps pour {sum(len(l.split(' ')) for l in b['_L'])} mots, le mot coloré sera décalé")
