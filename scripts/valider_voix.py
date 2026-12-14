@@ -79,7 +79,7 @@ function carte(r,n){
   el('h2',{textContent:r.nom}),r.detail?el('p',{className:'detail',textContent:r.detail}):null);
  const liste=el('ol',{className:'candidates'});
  r.candidates.forEach((k,j)=>{const li=el('li',{className:'cand'},el('span',{className:'num',textContent:j+1}),
-   el('div',{className:'nom'},el('b',{textContent:k.nom||k.id}),k.note?el('small',{textContent:k.note}):null,k.preferee?el('span',{className:'pref',textContent:'préférée de Claude'}):null),
+   el('div',{className:'nom'},el('b',{textContent:k.nom||k.id}),k.note?el('small',{textContent:k.note}):null,k.preferee?el('span',{className:'pref',textContent:'préférée de '+AG}):null),
    lecteur(k.fichier),el('button',{type:'button',className:'choisir',onclick:()=>choisir(r.id,k.id)}));li.dataset.id=k.id;liste.append(li)});
  const com=el('textarea',{className:'com',rows:2});com.value=R[r.id].commentaire||'';com.oninput=()=>{R[r.id].commentaire=com.value;plusTard(r.id)};
  const voix=el('div',{className:'voix'},r.replique?el('blockquote',{textContent:'« '+r.replique+' »'}):null,
@@ -98,14 +98,14 @@ function compte(){const ok=roles.filter(r=>etat(r.id)=='ok').length,ko=roles.fil
  const p=$('#prendre');if(p)p.hidden=!roles.some(r=>!etat(r.id)&&r.candidates.some(k=>k.preferee))}
 function choisir(id,kid){const v=R[id];if(v.choix==kid)delete v.choix;else{v.choix=kid;delete v.aucune}majRole(id);noter(id)}
 function aucune(id){const v=R[id];if(v.aucune)delete v.aucune;else{v.aucune=true;delete v.choix}majRole(id);noter(id);if(v.aucune)document.querySelector('#role-'+id+' .com').focus()}
-if(roles.some(r=>r.candidates.some(k=>k.preferee)))$('#actions').append(el('button',{type:'button',id:'prendre',className:'secondaire',textContent:'Prendre les préférées de Claude',
+if(roles.some(r=>r.candidates.some(k=>k.preferee)))$('#actions').append(el('button',{type:'button',id:'prendre',className:'secondaire',textContent:'Prendre les préférées de '+AG,
  onclick:()=>roles.forEach(r=>{const k=r.candidates.find(k=>k.preferee);if(k&&!etat(r.id))choisir(r.id,k.id)})}));
 function envoyer(force){const manque=roles.filter(r=>!etat(r.id)),sans=roles.filter(r=>R[r.id].aucune&&!(R[r.id].commentaire||'').trim());
  if(!force&&(manque.length||sans.length)){const m=[manque.length?manque.length+' personnage(s) sans réponse : '+manque.map(r=>r.nom).join(', ')+'.':'',
    sans.length?'« Aucune ne convient » sans un mot sur ce qui manque : '+sans.map(r=>r.nom).join(', ')+'.':''].filter(Boolean).join(' ');
   bandeau(m,[el('button',{type:'button',textContent:'Y aller',onclick:()=>allerA('role-'+(manque[0]||sans[0]).id)}),el('button',{type:'button',className:'secondaire',textContent:'Envoyer quand même',onclick:()=>envoyer(true)})]);return}
  const ok=roles.filter(r=>etat(r.id)=='ok').length,ko=roles.filter(r=>etat(r.id)=='ko').length;
- terminer(ok+' voix choisie(s)'+(ko?', '+ko+' personnage(s) à refaire : Claude cherche d\'autres voix avec tes remarques.':'.'))}
+ terminer(ok+' voix choisie(s)'+(ko?', '+ko+' personnage(s) à refaire : '+AG+' cherche d\'autres voix avec tes remarques.':'.'))}
 $('#envoyer').onclick=()=>envoyer(false);
 roles.forEach((r,n)=>$('#roles').append(carte(r,n)));roles.forEach(r=>majRole(r.id));
 """

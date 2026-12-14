@@ -122,7 +122,7 @@ function envoyer(force){const k=E.filter(e=>ko(e.id)),sans=k.filter(e=>!(R[e.id]
  if(!force&&sans.length){bandeau(sans.length+' élément(s) à refaire sans un mot sur le problème : '+sans.map(nom).join(', ')+'. Sans ça, je devrai deviner.',
   [el('button',{type:'button',textContent:'Y aller',onclick:()=>{allerA('a-'+sans[0].id);setTimeout(()=>document.querySelector('#a-'+CSS.escape(sans[0].id)+' .com').focus(),500)}}),
    el('button',{type:'button',className:'secondaire',textContent:'Envoyer quand même',onclick:()=>envoyer(true)})]);return}
- terminer(k.length?k.length+' à refaire, '+(E.length-k.length)+' validé(s). Claude refait les éléments invalidés avec tes remarques, puis te remontre seulement ceux-là.':'Tout est validé ('+E.length+').')}
+ terminer(k.length?k.length+' à refaire, '+(E.length-k.length)+' validé(s). '+AGm+' refait les éléments invalidés avec tes remarques, puis te remontre seulement ceux-là.':'Tout est validé ('+E.length+').')}
 $('#actions').append(el('button',{type:'button',id:'f-tout',className:'filtre on',textContent:'Tout ('+E.length+')',onclick:()=>{filtre='tout';filtrer()}}),
  el('button',{type:'button',id:'f-ko',className:'filtre',onclick:()=>{filtre='ko';filtrer()}}));
 $('#envoyer').onclick=()=>envoyer(false);

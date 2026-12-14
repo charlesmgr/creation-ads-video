@@ -19,6 +19,10 @@ def js(b):
         return {}
 
 
+print(f"— Agent : {c.agent()}")
+if os.environ.get('CODEX_SANDBOX') or os.environ.get('CODEX_SANDBOX_NETWORK_DISABLED'):
+    ligne(False, 'Codex en accès complet', "ce shell tourne dans le bac à sable de Codex : sans réseau ni droit d'écrire hors du dossier, "
+          "les API, Codex et Antigravity échouent. Relancer Codex en accès complet (codex --sandbox danger-full-access).")
 print('— Outils locaux')
 for nom, chemin in (('Antigravity (textes, images au choix)', c.AGY), ('Codex (images au choix, relecture)', c.CODEX), ('Transcription mlx-whisper', c.ASR)):
     ligne(Path(chemin).exists(), nom, '' if Path(chemin).exists() else chemin + ' absent')

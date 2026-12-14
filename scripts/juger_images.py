@@ -1,5 +1,5 @@
 """Le juge des images : GPT (Codex) relit chaque image et décide seul si elle part chez l'utilisateur ou si elle se corrige.
-Décidé par Charles le 10/12/2026 : « la relecture des images sera dorénavant faite par gpt ». Claude ne re-juge pas : il donne au
+Décidé par Charles le 10/12/2026 : « la relecture des images sera dorénavant faite par gpt ». L'agent (Claude, Codex) ne re-juge pas : il donne au
 juge l'image, ses références, ce qu'elle doit montrer, le plan d'avant (les raccords) et les critères, applique les corrections que le juge écrit, et montre.
 
   juger_images.py <lot.json> […]        juge chaque image des lots (le format d'image.py : id, sortie, refs, prompt)

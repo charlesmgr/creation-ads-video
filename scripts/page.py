@@ -90,11 +90,11 @@ background:#2a1712;border:1px solid #6b2d26;color:#f6d3cc;font-size:15px;animati
 """
 
 JS = r"""
-const D=__DONNEES__,R=__REPONSES__,$=s=>document.querySelector(s);
+const D=__DONNEES__,R=__REPONSES__,AG=__AGENT__,AGm=AG[0].toUpperCase()+AG.slice(1),$=s=>document.querySelector(s);
 function el(t,p,...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p||{}))a.includes('-')?e.setAttribute(a,v):e[a]=v;e.append(...k.filter(x=>x!=null&&x!==false));return e}
 const url=f=>'/f?'+encodeURIComponent(f);
 const post=(u,d)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json','X-Page':'1'},body:JSON.stringify(d)});
-let tS;function sauve(ok){const s=$('#sauve');s.textContent=ok?'Enregistré':'NON ENREGISTRÉ : la page ne répond plus. Garde-la ouverte et préviens Claude.';s.className='sauve '+(ok?'ok':'ko');clearTimeout(tS);if(ok)tS=setTimeout(()=>s.className='sauve',1300)}
+let tS;function sauve(ok){const s=$('#sauve');s.textContent=ok?'Enregistré':'NON ENREGISTRÉ : la page ne répond plus. Garde-la ouverte et préviens '+AG+'.';s.className='sauve '+(ok?'ok':'ko');clearTimeout(tS);if(ok)tS=setTimeout(()=>s.className='sauve',1300)}
 async function noter(id){try{const x=await post('/r',{id,...R[id]});if(!x.ok)throw 0;sauve(true)}catch(e){sauve(false)}}
 const attente={};function plusTard(id){clearTimeout(attente[id]);attente[id]=setTimeout(()=>noter(id),500)}
 const medias=new Set();function solo(m){medias.forEach(x=>x!==m&&!x.paused&&x.pause())}
@@ -128,7 +128,7 @@ function bandeau(msg,boutons){const b=$('#bandeau');b.replaceChildren(el('span',
 function allerA(id){$('#bandeau').hidden=true;const n=document.getElementById(id);if(!n)return;n.scrollIntoView({behavior:'smooth',block:'center'});n.animate([{boxShadow:'0 0 0 3px var(--ambre)'},{boxShadow:'0 0 0 0 transparent'}],{duration:1600})}
 async function terminer(resume){try{const x=await post('/fin',{reponses:R});if(!x.ok)throw 0}catch(e){sauve(false);return}
  medias.forEach(m=>m.pause());document.body.classList.remove('fige');scrollTo(0,0);
- document.body.replaceChildren(el('div',{className:'fin'},el('div',{className:'kicker',textContent:'Envoyé'}),el('h1',{textContent:"C'est envoyé."}),el('p',{textContent:resume}),el('p',{className:'doux',textContent:'Tu peux fermer cette page : Claude reprend la main.'})))}
+ document.body.replaceChildren(el('div',{className:'fin'},el('div',{className:'kicker',textContent:'Envoyé'}),el('h1',{textContent:"C'est envoyé."}),el('p',{textContent:resume}),el('p',{className:'doux',textContent:'Tu peux fermer cette page : '+AG+' reprend la main.'})))}
 """
 
 GABARIT = """<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -145,8 +145,8 @@ __CORPS__
 def page(titre, kicker, css, corps, js, donnees, reponses):
     j = lambda o: json.dumps(o, ensure_ascii=False).replace('<', '\\u003c')
     gab = GABARIT.replace('__CSS__', CSS + css).replace('__CORPS__', corps).replace('__JS__', JS + js)
-    vals = {'TITRE': h.escape(titre), 'KICKER': h.escape(kicker), 'DONNEES': j(donnees), 'REPONSES': j(reponses)}
-    return re.sub(r'__(TITRE|KICKER|DONNEES|REPONSES)__', lambda m: vals[m[1]], gab)
+    vals = {'TITRE': h.escape(titre), 'KICKER': h.escape(kicker), 'DONNEES': j(donnees), 'REPONSES': j(reponses), 'AGENT': j(c.agent())}
+    return re.sub(r'__(TITRE|KICKER|DONNEES|REPONSES|AGENT)__', lambda m: vals[m[1]], gab)
 
 
 def servir(R, html_page, fichiers, chemin, reponses, accepter, meta, ouvrir=True, port=0):

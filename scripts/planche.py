@@ -1,5 +1,5 @@
 """Planche horodatée d'une vidéo : python3 scripts/planche.py in.mp4 out.jpg [--fps 2] [--w 216] [--cols 10]
-Chaque vignette porte son temps (s). Sert aux revues Claude ↔ Astra."""
+Chaque vignette porte son temps (s). Sert aux revues de l'agent ↔ Astra."""
 import argparse, os, subprocess, tempfile, glob
 from PIL import Image, ImageDraw, ImageFont
 ap = argparse.ArgumentParser(); ap.add_argument('inp'); ap.add_argument('out')

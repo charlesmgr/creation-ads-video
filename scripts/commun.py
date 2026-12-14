@@ -23,6 +23,16 @@ CODEX = reglage('CODEX_BIN', '/Applications/ChatGPT.app/Contents/Resources/codex
 ASR = reglage('ASR_PYTHON', '~/.venvs/mlx-asr/bin/python')
 REMOTION = reglage('REMOTION_KIT')
 
+
+def agent():
+    """Le nom de l'agent qui pilote le skill, pour les pages de validation : réglage AGENT_NOM, sinon d'après le shell qui lance
+    le script (Claude Code pose CLAUDECODE, Codex CODEX_THREAD_ID, relevé le 14/12/2026), sinon « l'agent »."""
+    nom = reglage('AGENT_NOM')
+    if nom: return nom
+    if os.environ.get('CLAUDECODE'): return 'Claude'
+    if any(os.environ.get(k) for k in ('CODEX_THREAD_ID', 'CODEX_SESSION_ID', 'CODEX_SANDBOX')): return 'Codex'
+    return "l'agent"
+
 # Tarifs de référence en $ (relevés le 03/12/2026, sauf Kling le 05/11 et HeyGen le 25/11). À recaler sur les soldes réels.
 TARIFS = {'kling_720p_s': 0.157, 'heygen_avatar6_s': 0.10, 'voix_v4_1000car': 0.08, 'musique_min': 0.15, 'bruitage_min': 0.12}
 

@@ -91,7 +91,7 @@ function carte(p,n){
  p.candidates.forEach((k,j)=>{const li=el('li',{className:'vis'},
    el('div',{className:'cadre',onclick:()=>ouvrir(p,j)},el('img',{src:url(k.fichier),alt:p.nom+', visage '+(j+1),loading:'lazy'}),
     k.outil?el('span',{className:'outil',textContent:k.outil}):null,el('span',{className:'coche',textContent:'✓'})),
-   el('div',{className:'bas'},k.note?el('small',{textContent:k.note}):null,k.preferee?el('span',{className:'pref',textContent:'préféré de Claude'}):null,
+   el('div',{className:'bas'},k.note?el('small',{textContent:k.note}):null,k.preferee?el('span',{className:'pref',textContent:'préféré de '+AG}):null,
     el('button',{type:'button',className:'valider',onclick:()=>choisir(p.id,k.id)})));li.dataset.id=k.id;liste.append(li)});
  const com=el('textarea',{className:'com',rows:2});com.value=R[p.id].commentaire||'';com.oninput=()=>{R[p.id].commentaire=com.value;plusTard(p.id)};
  const s=el('section',{className:'perso',id:'perso-'+p.id},el('h2',{textContent:p.nom}),p.detail?el('p',{className:'detail',textContent:p.detail}):null,
@@ -114,7 +114,7 @@ function envoyer(force){const manque=persos.filter(p=>!etat(p.id)),sans=persos.f
    sans.length?'« Aucun ne convient » sans un mot sur ce qui ne va pas : '+sans.map(p=>p.nom).join(', ')+'.':''].filter(Boolean).join(' ');
   bandeau(m,[el('button',{type:'button',textContent:'Y aller',onclick:()=>allerA('perso-'+(manque[0]||sans[0]).id)}),el('button',{type:'button',className:'secondaire',textContent:'Envoyer quand même',onclick:()=>envoyer(true)})]);return}
  const ok=persos.filter(p=>etat(p.id)=='ok').length,ko=persos.filter(p=>etat(p.id)=='ko').length;
- terminer(ok+' visage(s) validé(s)'+(ko?', '+ko+' personnage(s) à refaire : Claude refait des visages avec tes remarques.':'. Claude passe aux personnages dans leurs tenues.'))}
+ terminer(ok+' visage(s) validé(s)'+(ko?', '+ko+' personnage(s) à refaire : '+AG+' refait des visages avec tes remarques.':'. '+AGm+' passe aux personnages dans leurs tenues.'))}
 $('#envoyer').onclick=()=>envoyer(false);
 persos.forEach((p,n)=>$('#persos').append(carte(p,n)));persos.forEach(p=>majPerso(p.id));
 """

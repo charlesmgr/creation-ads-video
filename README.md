@@ -1,11 +1,11 @@
 # creation-ads-video
 
-Un skill Claude Code qui pilote la création d'ads vidéo Meta, du concept au MP4 : textes, découpage, références, images, animatique, vidéo, hook. Claude fait les appels et relit, tu valides chaque étape.
+Un skill pour Claude Code ou Codex qui pilote la création d'ads vidéo Meta, du concept au MP4 : textes, découpage, références, images, animatique, vidéo, hook. L'agent fait les appels et relit, tu valides chaque étape.
 
 ## Installer
 
 Il faut un Mac Apple Silicon, avec :
-- **Claude Code** (l'app ou le terminal) ;
+- **Claude Code** ou **Codex** (l'app ou le terminal) ;
 - **Antigravity** (`agy`) et **Codex**, connectés à ton propre compte ;
 - **ffmpeg, php, node, Pillow** ;
 - **mlx-whisper**, dans son environnement Python.
@@ -15,6 +15,14 @@ Le dépôt est public : aucun compte GitHub n'est nécessaire pour l'installer.
 ```bash
 git clone https://github.com/charlesmgr/creation-ads-video.git ~/.claude/skills/creation-ads-video
 ```
+
+**Avec Codex**, qui lit ses skills dans `~/.agents/skills` : si le skill est déjà là pour Claude Code, un lien suffit, et les deux agents partagent le même dossier et la même mise à jour.
+
+```bash
+mkdir -p ~/.agents/skills && ln -s ~/.claude/skills/creation-ads-video ~/.agents/skills/creation-ads-video
+```
+
+Avec Codex seul, clone-le directement dans `~/.agents/skills/creation-ads-video`, et remplace `~/.claude/skills` par `~/.agents/skills` dans les commandes de cette page. Lance Codex en **accès complet** (`codex --sandbox danger-full-access`, ou le mode accès complet de l'app) : son bac à sable coupe sinon le réseau et les outils que les scripts appellent.
 
 ```bash
 python3 -m venv ~/.venvs/mlx-asr && ~/.venvs/mlx-asr/bin/pip install mlx-whisper
@@ -42,7 +50,7 @@ Gratuit, sans afficher aucune clé :
 python3 ~/.claude/skills/creation-ads-video/scripts/acces.py
 ```
 
-Ouvre ensuite une nouvelle session Claude Code dans le dossier de ta marque, et dis par exemple : « on crée une ad voix off pour …, le concept c'est … ».
+Ouvre ensuite une nouvelle session Claude Code ou Codex dans le dossier de ta marque, et dis par exemple : « on crée une ad voix off pour …, le concept c'est … ».
 
 ## Mettre à jour
 

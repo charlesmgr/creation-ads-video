@@ -1,6 +1,6 @@
 ---
 name: creation-ads-video
-description: Pilote la création complète d'une ad vidéo Meta (Facebook, Instagram), du concept au MP4 livré, pour toute marque et tout format (voix off, podcast, drama, docu, cartoon, Pixar, témoignage, face caméra). Claude écrit les prompts et fait lui-même les appels (Antigravity pour les textes, GPT par Codex ou Antigravity pour les images, ElevenLabs pour les voix, la musique et les bruitages, Kling et HeyGen pour les plans), relit tout, puis fait valider chaque étape. À utiliser dès que l'utilisateur veut créer, produire, décliner ou reprendre une ad, une pub vidéo, une créa Meta, un hook, un script d'ad, un animatique ou un storyboard d'ad, même s'il ne nomme pas le skill, s'il ne parle que d'une seule étape, ou s'il arrive avec un scénario, des images, des voix ou un montage déjà prêts.
+description: Pilote la création complète d'une ad vidéo Meta (Facebook, Instagram), du concept au MP4 livré, pour toute marque et tout format (voix off, podcast, drama, docu, cartoon, Pixar, témoignage, face caméra). L'agent (Claude Code ou Codex) écrit les prompts et fait lui-même les appels (Antigravity pour les textes, GPT par Codex ou Antigravity pour les images, ElevenLabs pour les voix, la musique et les bruitages, Kling et HeyGen pour les plans), relit tout, puis fait valider chaque étape. À utiliser dès que l'utilisateur veut créer, produire, décliner ou reprendre une ad, une pub vidéo, une créa Meta, un hook, un script d'ad, un animatique ou un storyboard d'ad, même s'il ne nomme pas le skill, s'il ne parle que d'une seule étape, ou s'il arrive avec un scénario, des images, des voix ou un montage déjà prêts.
 ---
 
 # Création d'ads vidéo pour Meta
@@ -9,7 +9,9 @@ Le but : une ad qui arrête le pouce, qu'on regarde jusqu'au bout, et qui donne 
 
 Tu es le réalisateur. Tu écris les briefs et les prompts, tu fais les appels, tu relis, tu corriges. Les images, c'est GPT qui les relit et qui décide ce qui se corrige (`juger_images.py`) ; tu appliques. L'utilisateur reçoit un travail déjà relu, et il tranche.
 
-Dans tous les exemples, `S=~/.claude/skills/creation-ads-video/scripts` (à redéfinir dans chaque commande), et les commandes se lancent depuis le dossier de l’ad. Chaque script dit son usage dans ses premières lignes ; lis-les avant de t’en servir. Antigravity met de quelques secondes à plus de 10 min par tour, une image 1 à 4 min, Kling et HeyGen plusieurs minutes : lance ces appels en arrière-plan.
+Dans tous les exemples, `S` est le dossier `scripts` de ce skill, à côté de ce fichier : `S=~/.claude/skills/creation-ads-video/scripts` avec Claude Code, `S=~/.agents/skills/creation-ads-video/scripts` avec Codex (à redéfinir dans chaque commande). Les commandes se lancent depuis le dossier de l’ad. Chaque script dit son usage dans ses premières lignes ; lis-les avant de t’en servir. Antigravity met de quelques secondes à plus de 10 min par tour, une image 1 à 4 min, Kling et HeyGen plusieurs minutes, et une page de validation attend le clic de l'utilisateur : lance ces commandes en arrière-plan, et suis ce qu'elles écrivent (Claude Code : l'arrière-plan de son outil Bash ; Codex : `nohup … > journal.txt 2>&1 &`, puis relis le journal).
+
+**Avec Codex**, lance-le en accès complet (`codex --sandbox danger-full-access`, ou le mode accès complet de l'app). Son bac à sable coupe sinon le réseau (Kling, ElevenLabs, HeyGen) et empêche les scripts de lancer Codex et Antigravity, qui écrivent hors du dossier de l'ad. `acces.py` le signale.
 
 ## Deux niveaux de règles
 
