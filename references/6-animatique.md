@@ -5,11 +5,11 @@ Le film entier en images fixes, à sa vraie durée, avec ses vraies voix, sa mus
 ## Le déroulé
 
 1. **Les voix définitives**, une prise par scène. Puis `transcrire.py audio/x.mp3 audio/x.mots.json --langue fr --script textes/x.txt` (`.mots.json`, car `audio/x.json` garde déjà la fiche de la voix) : chaque mot est là, et l'heure de chaque mot est connue.
-2. **Le rythme** : serre les silences entre les phrases (0,2 à 0,35 s, plus quand le silence joue). Deux tranches voisines se coupent au même point, au milieu d'un silence. Whisper entend un mot commencer un peu tôt et finir un peu tôt : laisse une marge.
+2. **Le rythme** : serre les silences entre les phrases (0,2 à 0,35 s, plus quand le silence joue). Deux tranches voisines se coupent au même point, au milieu d'un silence. Pour laisser respirer l'image, la voix ne se coupe qu'entre deux phrases, jamais au milieu (`mixer.py` le refuse). Whisper entend un mot commencer un peu tôt et finir un peu tôt : laisse une marge.
 3. **Le plan de montage** (`animatique/plan.json`, lu par `monter.py`) : chaque plan en nombre entier d'images (25 par seconde), calé sur les mots. Le mouvement de chaque image se choisit d'après la scène : une poussée (`"zoom": [1.0, 1.06]`), un recul, une coupe sèche, l'immobilité. Le même zoom partout fait diaporama.
 4. **Les actions se voient** : pour un geste important, monte l'image de départ puis l'image d'arrivée. Un plan de plus d'1,5 s sans rien qui bouge est trop long, sauf une immobilité voulue.
-5. **Le mixage** (`mix.json`, lu par `mixer.py`) : les voix, la musique très bas, l'ambiance du lieu, les bruitages aux bonnes images.
-6. **Les cartouches** : `blocs.py` découpe chaque réplique transcrite et la pose à son heure dans `blocs.json`, que lit `sous_titres.py`. Choisis les couleurs de chaque style, ajoute le hook à la main, relis chaque coupe. Les cartons plein écran se font avec `carton.py` et se montent comme un plan. Les règles : les sous-titres dans [7-video.md](7-video.md).
+5. **Le mixage** (`mix.json`, lu par `mixer.py`) : les voix, la musique très bas, l'ambiance du lieu, les bruitages aux bonnes images. Donne-lui `"plan"` (le plan de montage) et le personnage de chaque voix (`"qui"`) : il aligne les voix, signale celle qui sonne à part, refuse une phrase coupée en son milieu et une musique qui déborde sur une scène.
+6. **Les cartouches** : `blocs.py` découpe chaque réplique transcrite et la pose à son heure dans `blocs.json`, que lit `sous_titres.py`. Choisis les couleurs de chaque style, ajoute le hook à la main, relis chaque coupe : chaque cartouche et chaque ligne se lisent d'un bloc. Les cartons plein écran se font avec `carton.py` et se montent comme un plan. Les règles : les sous-titres dans [7-video.md](7-video.md).
 7. `monter.py`, `master.sh`, `controle.py`, dans cet ordre.
 
 ```bash
@@ -30,8 +30,9 @@ python3 $S/controle.py animatique/animatique-9x16.mp4 --format 9x16
 - [ ] Rien n'est figé plus d'1,5 s sans que ce soit voulu ; ça ne ressemble pas à un diaporama.
 - [ ] Aucun temps mort, aucune phrase lente, aucun mot manquant.
 - [ ] Chaque plan montre ce que sa phrase dit, au moment où elle le dit.
-- [ ] La musique et les silences suivent l'histoire, et ne gênent jamais une voix.
-- [ ] Chaque texte se lit en entier, au rythme de l'œil.
+- [ ] La musique et les silences suivent l'histoire, et ne gênent jamais une voix ; chaque morceau est calé sur ses scènes, sans déborder.
+- [ ] Les voix sonnent comme un seul film : même niveau, même timbre, même distance ; aucune phrase coupée en son milieu.
+- [ ] Chaque texte se lit en entier, au rythme de l'œil ; chaque cartouche est coupée là où la lecture respire ; l'« histoire vraie » ne passe pas vite.
 - [ ] Le hook donne envie de rester ; la fin donne envie de cliquer.
 - [ ] La durée est celle prévue.
 

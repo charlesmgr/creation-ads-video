@@ -6,9 +6,11 @@ voix.json : {"titre": "Les voix", "roles": [
    "replique": "sa vraie réplique, celle des candidates", "remarque": "(tour suivant) ses mots du tour d'avant",
    "candidates": [{"id": "marie-claire", "nom": "Claire", "fichier": "audio/voix/marie-claire.mp3", "voice_id": "…",
                    "note": "grave, posée, 2,6 mots/s", "preferee": true}, …]}, …]}
+Toutes les candidates se jouent au même niveau perçu (celui de la plus basse), pour qu'on compare des voix et pas des volumes.
 Chemins relatifs au dossier de l'ad. À lancer en arrière-plan : le script se termine quand l'utilisateur clique « Envoyer »,
 puis affiche ses choix. Le détail est dans validations/<nom>.reponses.json."""
 import argparse, json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import commun as c, page
 
@@ -25,6 +27,11 @@ for r in ROLES.values():
         if page.type_de(k['fichier']) != 'audio': c.stop(f"{r['id']} / {k['id']} : {k['fichier']} n'est pas un son")
 fichiers = [r['photo'] for r in ROLES.values() if r.get('photo')] + [k['fichier'] for r in ROLES.values() for k in r['candidates']]
 page.exiger(R, fichiers)
+CANDS = [k for r in ROLES.values() for k in r['candidates']]
+with ThreadPoolExecutor(8) as ex: NIV = list(ex.map(lambda k: c.sonie(R / k['fichier']), CANDS))
+if any(n is not None for n in NIV):      # toutes au niveau de la plus basse : on compare des voix, pas des volumes
+    BAS = min(n for n in NIV if n is not None)
+    for k, n in zip(CANDS, NIV): k['gain'] = round(10 ** ((BAS - n) / 20), 3) if n is not None else 1
 SORTIE, REP = page.sortie(R, a.fichier)
 
 
@@ -80,7 +87,7 @@ function carte(r,n){
  const liste=el('ol',{className:'candidates'});
  r.candidates.forEach((k,j)=>{const li=el('li',{className:'cand'},el('span',{className:'num',textContent:j+1}),
    el('div',{className:'nom'},el('b',{textContent:k.nom||k.id}),k.note?el('small',{textContent:k.note}):null,k.preferee?el('span',{className:'pref',textContent:'préférée de '+AG}):null),
-   lecteur(k.fichier),el('button',{type:'button',className:'choisir',onclick:()=>choisir(r.id,k.id)}));li.dataset.id=k.id;liste.append(li)});
+   lecteur(k.fichier,k.gain),el('button',{type:'button',className:'choisir',onclick:()=>choisir(r.id,k.id)}));li.dataset.id=k.id;liste.append(li)});
  const com=el('textarea',{className:'com',rows:2});com.value=R[r.id].commentaire||'';com.oninput=()=>{R[r.id].commentaire=com.value;plusTard(r.id)};
  const voix=el('div',{className:'voix'},r.replique?el('blockquote',{textContent:'« '+r.replique+' »'}):null,
   r.remarque?el('p',{className:'remarque',textContent:'Ta remarque au tour d\'avant : « '+r.remarque+' »'}):null,liste,

@@ -18,6 +18,10 @@ def faire(x):
     i, p, d = x; src = R / p['source']; n = int(p['images']); out = f'{d}/{i:04d}.mp4'
     if n != p['images'] or n < 1: c.stop(f"{p.get('id')} : « images » doit être un entier")
     if not src.exists(): c.stop(f"{p.get('id')} : absent {p['source']}")
+    carton = src.with_suffix('.carton.json')      # un carton de carton.py : sa durée de lecture, et 3 s au moins pour « histoire vraie »
+    if carton.is_file() and n / 25 < json.loads(carton.read_text(encoding='utf-8'))['duree_min'] - 0.02:
+        k = json.loads(carton.read_text(encoding='utf-8'))
+        c.stop(f"{p.get('id')} : le carton « {k['texte']} » reste {n / 25:.2f} s, {k['duree_min']:.2f} s au moins pour le lire sans presse. Allonger « images ».")
     z0, z1 = p.get('zoom', [1, 1]); fixe = src.suffix.lower() in ('.png', '.jpg', '.jpeg', '.webp'); cad = 'scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos:out_color_matrix=bt709:out_range=tv,crop=1080:1920'
     if fixe:
         f = (f"scale=2160:3840:force_original_aspect_ratio=increase:flags=lanczos:out_color_matrix=bt709:out_range=tv,crop=2160:3840,"

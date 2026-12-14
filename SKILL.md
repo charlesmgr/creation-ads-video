@@ -34,19 +34,20 @@ N'empile pas les règles dans un prompt. Donne à chaque outil ce qui sert à so
 5. **Un plan où l'on parle montre une seule personne.** HeyGen n'anime qu'un visage : une réplique et la réaction de l'autre dans le même plan, ça ne marche pas. La réaction a son propre plan, muet.
 6. **Jamais un prix, ni dit ni écrit** : il change selon les pays.
 7. **La fin appelle très fort à l'action** : on sait quoi faire, et on en a envie.
-8. **Dès qu'on raconte une histoire, l'ad porte la notion d'« histoire vraie »** (texte, phrase ou carton), parce qu'elle fait monter la tension. Exception : le docu et les formats qui ne racontent pas une histoire.
-9. **Les sous-titres sont en cartouche**, grands, à 40 % du bas, calés sur la voix, un style par personne, jamais néon, jamais de la couleur du décor, jamais de tiret.
+8. **Dès qu'on raconte une histoire, l'ad porte la notion d'« histoire vraie »** (texte, phrase ou carton), parce qu'elle fait monter la tension. Elle ne passe jamais vite : 3 s au moins à l'écran, dite sans presse. Exception : le docu et les formats qui ne racontent pas une histoire.
+9. **Les sous-titres sont en cartouche**, grands, à 40 % du bas, calés sur la voix, **coupés pour se lire** (chaque cartouche et chaque ligne se lisent d'un bloc), un style par personne, jamais néon, jamais de la couleur du décor, jamais de tiret.
 10. **Le hook est ultra puissant.** Tous les moyens sont bons : une scène violente, un plan qui n'existe nulle part ailleurs dans l'ad.
+11. **Le son forme un seul film.** Les voix sont alignées entre elles : même niveau, même qualité d'enregistrement, même distance, aucune qui sonne enregistrée ailleurs. La voix ne se coupe qu'entre deux phrases, jamais au milieu, même pour laisser respirer l'image. La musique est calée sur les scènes : elle commence sur un moment choisi, finit sur une coupe, et ne déborde jamais au hasard sur la scène voisine. `mixer.py` le contrôle ([7-video.md](references/7-video.md), « Le son et le réalisme »).
 
 **La méthode**
 
-11. **Huit étapes, chacune relue (les images par GPT, qui décide seul ce qui se corrige, et seulement pour un défaut bloquant ; le reste par toi) puis validée par l'utilisateur.** Rien ne passe sans son accord.
-12. **Le scénario et le script sont parfaitement cohérents avant d'être montrés.** Tu les relis pour trouver chaque incohérence, Antigravity les corrige, et la boucle recommence jusqu'à zéro ([2-textes.md](references/2-textes.md), « La cohérence »). Les temps en font partie : un temps de base tenu, chaque autre temps à son emploi, jamais une alternance au hasard entre passé simple, passé composé, imparfait et présent ([2-textes.md](references/2-textes.md), « La langue »).
-13. **Aucun visuel avant la validation du scénario enrichi, aucun plan vidéo payant avant celle de l'animatique.** Le scénario enrichi précise chaque lieu, chaque plan, chaque émotion ([3-decoupage.md](references/3-decoupage.md)). Les scripts le refusent.
-14. **Le budget** : 40 $ par ad, tous appels d'IA confondus, dont 3 $ au plus jusqu'à l'animatique (10 $ pour un drama) ; 250 $ pour un long drama. S'il en faut plus, demande l'enveloppe **avant** de commencer. Le coût s'annonce avant chaque étape payante, et l'accord vaut pour la liste montrée.
-15. **Ce qui est validé ne bouge plus.** On ne refait que ce qui est refusé, et chaque retouche repasse la review complète.
-16. **Celui qui relit n'est pas celui qui a fait**, et ses critères sont écrits avant la génération, en oui / non. Jamais de note sur 10.
-17. **Aucune clé n'est écrite, affichée ni copiée.** Les scripts les lisent là où elles sont rangées.
+12. **Huit étapes, chacune relue (les images par GPT, qui décide seul ce qui se corrige, et seulement pour un défaut bloquant ; le reste par toi) puis validée par l'utilisateur.** Rien ne passe sans son accord.
+13. **Le scénario et le script sont parfaitement cohérents avant d'être montrés.** Tu les relis pour trouver chaque incohérence, Antigravity les corrige, et la boucle recommence jusqu'à zéro ([2-textes.md](references/2-textes.md), « La cohérence »). Les temps en font partie : un temps de base tenu, chaque autre temps à son emploi, jamais une alternance au hasard entre passé simple, passé composé, imparfait et présent ([2-textes.md](references/2-textes.md), « La langue »).
+14. **Aucun visuel avant la validation du scénario enrichi, aucun plan vidéo payant avant celle de l'animatique.** Le scénario enrichi précise chaque lieu, chaque plan, chaque émotion ([3-decoupage.md](references/3-decoupage.md)). Les scripts le refusent.
+15. **Le budget** : 40 $ par ad, tous appels d'IA confondus, dont 3 $ au plus jusqu'à l'animatique (10 $ pour un drama) ; 250 $ pour un long drama. S'il en faut plus, demande l'enveloppe **avant** de commencer. Le coût s'annonce avant chaque étape payante, et l'accord vaut pour la liste montrée.
+16. **Ce qui est validé ne bouge plus.** On ne refait que ce qui est refusé, et chaque retouche repasse la review complète.
+17. **Celui qui relit n'est pas celui qui a fait**, et ses critères sont écrits avant la génération, en oui / non. Jamais de note sur 10.
+18. **Aucune clé n'est écrite, affichée ni copiée.** Les scripts les lisent là où elles sont rangées.
 
 ## Les outils
 

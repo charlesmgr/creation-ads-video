@@ -5,6 +5,51 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 # Pas de tiret dans les sous-titres : —, –, ou un - qui n'est pas entre deux lettres (le trait d'union de « peut-être » reste).
 TIRET = re.compile(r'[—–‒―]|(?<![^\W\d_])-|-(?![^\W\d_])')
+# Les coupes de lecture (sous-titres) : ce qui se lit d'un bloc reste ensemble (Charles, 14/12/2026 : « les cuts des ST doivent être
+# cohérents pour la lecture »). cout_coupe dit le prix d'une coupe entre deux mots : 0 à la fin d'une phrase, plus c'est haut, plus elle casse la lecture.
+FIN_PHRASE = re.compile(r'[.!?…]["»”)]*$')
+_PONCT = re.compile(r'[,;:]["»”)]*$')
+_COLLES = set("""le la les l de des du d un une au aux à a en y ne n se s me m te t ce c cet cette ces qu que qui dont où
+mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs
+avec sans chez par pour sur sous dans vers entre contre comme mais donc et ou si quand car puis très trop plus moins
+the a an of to in on at by for from with my your his her its our their and or but if very""".split())
+_SUJETS = set('je j tu il elle on ils elles tout tous i you he she we they'.split())     # un sujet et son verbe : moins grave qu'un article
+_AUX = set("""ai as a avons avez ont suis es est sommes êtes sont avais avait avions aviez avaient étais était étions étiez étaient aurai auras aura
+été eu serai seras sera vais vas va allons allez vont allais allait allaient peux peut pouvons pouvez peuvent pouvait veux veut voulait dois doit devait faut fallait
+have has had am are was were will would can could must should""".split())
+_NEGATION = set('pas plus jamais rien personne guère point aucun aucune'.split())
+_LIENS = set("""et mais ou donc car ni puis alors parce puisque lorsque quand si comme qui que qu où dont pour afin sans avant après pendant tandis jusqu
+and but or so because when if who that which where while until""".split())
+_PREP = set('à au aux de d des du dans sur sous chez avec par vers contre entre depuis en to in on at with from for of by'.split())
+
+# La mention « histoire vraie » ne passe jamais vite (Charles, 14/12/2026 : « attention à ce que le "ceci est une histoire vraie" n'aille
+# pas trop vite ») : 3 s au moins à l'écran, en carton comme en texte. sous_titres.py, carton.py et monter.py la contrôlent.
+HISTOIRE_VRAIE = re.compile(r'histoire vraie|histoire vécue|true story|historia real|hist[oó]ria real|storia vera|wahre geschichte', re.I)
+DUREE_HISTOIRE_VRAIE = 3.0
+
+
+def _base(m):
+    m = re.sub(r"[^\w'’]", '', m.lower()).replace('’', "'")
+    return m.rsplit("'", 1)[-1] if re.match(r"(l|d|j|n|m|t|s|c|qu|jusqu|lorsqu|puisqu)'", m) else m.strip("'")
+
+
+def cout_coupe(avant, apres):
+    """Prix d'une coupe de lecture entre le mot « avant » et le mot « apres ». 0 : fin de phrase ; 1 : virgule ; 4 : avant « et, mais, qui,
+    parce que… » ; 8 : avant une préposition ; 14 : ailleurs ; 60 : entre un nombre et son unité, un prénom et un nom ;
+    80 : après un pronom sujet ou un auxiliaire ; 100 : après un article, une préposition, une conjonction, avant « pas ».
+    À partir de 80, la coupe casse la lecture."""
+    if FIN_PHRASE.search(avant): return 0
+    if _PONCT.search(avant): return 1
+    a = _base(avant); e = re.match(r"(l|d|j|n|m|t|s|c|qu|jusqu|lorsqu|puisqu)['’]", apres.lower())
+    b = e[1] if e else _base(apres)      # « qu'elle » commence par « que », « d'un » par « de »
+    if re.search(r"['’]$", avant) or a in _COLLES: return 100
+    if a in _SUJETS or a in _AUX: return 80
+    if b in _NEGATION: return 100
+    if re.search(r'\d$', avant) and not re.match(r'\d', apres): return 60
+    if avant[:1].isupper() and apres[:1].isupper(): return 60
+    return 4 if b in _LIENS else 8 if b in _PREP else 14
+
+
 CONF = Path(os.environ.get('CREA_ADS_CONF') or Path.home() / '.config/creation-ads-video')
 
 
@@ -164,3 +209,23 @@ def ff(*args):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y', *map(str, args)], capture_output=True, text=True)
     if r.returncode:
         stop('ffmpeg : ' + r.stderr[-900:])
+
+
+def sonie(f):
+    """Sonie intégrée (LUFS) d'un son. Un son de moins de 3 s est mesuré en boucle : la mesure en LUFS a besoin de durée, et une
+    crête ne dit rien du niveau perçu."""
+    d = duree(f); boucle = ['-stream_loop', str(int(3 / max(d, 0.05)) + 1)] if d < 3 else []
+    r = subprocess.run(['ffmpeg', '-hide_banner', *boucle, '-i', str(f), '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    v = re.search(r'"input_i"\s*:\s*"(-?[\d.]+|-inf)"', r)
+    return float(v[1]) if v and v[1] != '-inf' and float(v[1]) > -69 else None
+
+
+def brillance(f):
+    """Le niveau d'un son au-dessus de 3 kHz, comparé au tout, en dB : une voix plus sourde ou plus brillante que les autres sonne
+    enregistrée ailleurs. Dépend des mots dits : se compare sur plusieurs répliques, pas sur une seule."""
+    def rms(af):
+        r = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(f), '-af', af + 'astats=metadata=0', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        v = re.findall(r'RMS level dB: (-?[\d.]+|-inf)', r)
+        return float(v[-1]) if v and v[-1] != '-inf' else None
+    tout, haut = rms(''), rms('highpass=f=3000:poles=2,')
+    return round(haut - tout, 1) if tout is not None and haut is not None else None

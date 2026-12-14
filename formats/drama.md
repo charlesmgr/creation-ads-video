@@ -75,7 +75,7 @@ Les deux sont des « Toujours ». Leur forme est libre.
 
 - **Le hook** : le moment le plus fort de l'histoire, une image qui n'existe nulle part ailleurs, une phrase impossible à laisser passer, une scène violente. Il peut ouvrir sur le pic, coupé avant qu'il bascule, puis revenir en arrière, ou commencer au début si le début est le plus fort.
 - **L'intro tease, elle ne spoile pas.** Elle donne une raison de rester, pas la fin de l'histoire. Elle peut montrer le danger, la crise, l'enjeu, la question, un bout de la scène forte coupé avant son issue. Elle ne révèle jamais une grande partie de la chute : ni qui gagne, ni le retournement, ni comment ça finit, ni la révélation finale. Le spectateur doit sentir qu'il va se passer quelque chose de fort, sans savoir quoi. Par exemple, « Le jour du vote, il souriait encore. » tease ; « Son propre cousin l'a trahi au vote. » spoile. Dis-le dans le brief des hooks, et refais le test à l'étape 8, quand le hook est poussé plus loin.
-- **L'« histoire vraie »** : un texte discret pendant le hook, un carton de cinéma (« CECI EST UNE HISTOIRE VRAIE. »), une phrase du narrateur, une date et un lieu. Choisis la forme qui fait le plus monter la tension dans cette histoire.
+- **L'« histoire vraie »** : un texte discret pendant le hook, un carton de cinéma (« CECI EST UNE HISTOIRE VRAIE. »), une phrase du narrateur, une date et un lieu. Choisis la forme qui fait le plus monter la tension dans cette histoire. **Jamais trop vite** (Charles, 14/12/2026 : « attention à ce que le "ceci est une histoire vraie" n'aille pas trop vite ») : 3 s au moins à l'écran, 3,5 à 4 s c'est mieux, seule à l'écran ; dite par le narrateur, elle se pose sans presse, et un silence la suit avant que l'histoire commence. `sous_titres.py` et `monter.py` refusent une mention de moins de 3 s.
 - **Pour les fabriquer** : un texte sans fond est un style sans `fond` dans `blocs.json`, plus petit, sous la bande des sous-titres (`"taille": 40, "bas": 0.24`). C'est la seule exception à la cartouche. Un carton plein écran : `carton.py`.
 
 ## 5. La fin
@@ -93,7 +93,7 @@ En voyance, la fin suit [drama-voyance.md](drama-voyance.md) § 2 à 4, et s'éc
 
 - **Joué ou raconté ?** Joué, l'histoire passe par les répliques, les gestes et les visages. Raconté, un narrateur la porte, souvent le personnage principal, proche et sec. On peut mêler les deux, si on entend toujours quand il raconte et quand il vit.
 - **Les voix** se choisissent contre la voix principale, et semblent prises au même endroit.
-- **La musique suit l'histoire** : des thèmes qui reviennent et se transforment, des silences, très bas sous les voix. Un morceau démarre sur un mot ou un geste, pas à une seconde fixe.
+- **La musique suit l'histoire** : des thèmes qui reviennent et se transforment, des silences, très bas sous les voix. Un morceau démarre sur un mot ou un geste, pas à une seconde fixe, et s'arrête sur une coupe de scène : il ne déborde jamais au hasard sur la suivante.
 - **L'image se tourne comme un film** : chaque réplique sur le visage qui la dit, seul dans son plan ; la réaction dans un plan muet. De vrais visages, crédibles pour l'âge et l'époque. Si l'ad doit voyager, aucun texte, monnaie ou décor propre à un seul pays.
 
 ## 7. Fabriquer
@@ -128,4 +128,4 @@ La review juge si l'histoire passionne, pas si elle suit un plan. Un agent qui n
 - [ ] Il dit à quoi sert le produit dans l'histoire, et s'il en a eu envie avant la fin.
 - [ ] L'histoire est celle du concept donné, pas une autre qu'on a collée dessus.
 - [ ] Sans la vente, elle mérite encore d'être racontée.
-- [ ] Le hook, l'« histoire vraie » et l'appel sont là, dans une forme faite pour elle.
+- [ ] Le hook, l'« histoire vraie » et l'appel sont là, dans une forme faite pour elle ; l'« histoire vraie » reste le temps d'être lue et sentie (3 s au moins).

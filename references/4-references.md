@@ -76,7 +76,7 @@ Phase 2 : seulement quand `suivi.py` dit « Phase 1 validée » (les visages, le
 ## Les voix
 
 1. `eleven.py chercher --langue fr --pays fr-FR --genre female --age middle_aged` : le script ne garde que les **voix natives**.
-2. **Trois candidates par personnage, sur sa vraie réplique**, sans balise. Deux personnages ont deux voix nettement distinctes. Toutes sonnent enregistrées au même endroit : écarte l'écho, l'annonceur, la bande étroite.
+2. **Trois candidates par personnage, sur sa vraie réplique**, sans balise. Deux personnages ont deux voix nettement distinctes. **Les voix choisies forment un ensemble** (Charles, 14/12/2026 : « toutes les voix choisies doivent être alignées en termes audio ») : même qualité d'enregistrement, même distance au micro, même pièce sèche, même brillance. Écarte l'écho, l'annonceur, la bande étroite, et la candidate qui sonne à part, même belle seule. La page des voix les fait toutes entendre au même niveau ; avant de la montrer, écoute à la suite une réplique de chaque personnage.
 3. Le premier appel d'une voix neuve l'ajoute au compte : une requête à la fois pour chaque voix. Juge-les avec la photo du personnage et sa scène (`juge_audio.py`, questions neutres), vérifie les mots (`transcrire.py --script`), puis présente-les sur la page des voix.
 4. Une fois la voix choisie, pose les **balises à la main**, sur les moments forts seulement : une émotion, un souffle, un mot appuyé. Trop de balises font deux voix différentes.
 
@@ -92,7 +92,7 @@ Phase 2 : seulement quand `suivi.py` dit « Phase 1 validée » (les visages, le
 
 ## La musique
 
-Le choix d'abord : quel morceau rend cette ad unique ? Un genre inattendu, un seul instrument, presque rien, ou un vrai silence peuvent valoir mieux que la nappe émotive habituelle. ElevenLabs `music_v2_5`, instrumentale sous une voix (chantée si l'ad le veut et que personne ne parle : `--chante`), par **plan de composition** : chaque section a sa durée et son émotion, calées sur les moments de l'histoire.
+Le choix d'abord : quel morceau rend cette ad unique ? Un genre inattendu, un seul instrument, presque rien, ou un vrai silence peuvent valoir mieux que la nappe émotive habituelle. ElevenLabs `music_v2_5`, instrumentale sous une voix (chantée si l'ad le veut et que personne ne parle : `--chante`), par **plan de composition** : chaque section a sa durée et son émotion, calées sur les moments de l'histoire. Les durées viennent des scènes du scénario enrichi (la somme de leurs plans), puis se recalent sur l'animatique : un morceau finit sur une coupe de scène, jamais quelques secondes dans la scène suivante.
 
 1. Écris le prompt en anglais : le genre, l'humeur, les instruments, le tempo, la tonalité, l'époque, et, sous une voix, « instrumental only, leaves room for the voice ».
 2. `eleven.py plan "…" 60 audio/plan.json` (gratuit). Relis le plan et ajuste les sections : `duration_ms`, `positive_styles`, `negative_styles` (3 à 120 s chacune).
@@ -114,7 +114,8 @@ Une ambiance de pièce par lieu, en boucle, et un vrai bruitage par événement 
 - [ ] Chaque lieu correspond à sa description dans le scénario enrichi : son plan, son axe, sa lumière.
 - [ ] Un personnage dans un décor : le lieu dans sa version validée, sa lumière, son échelle. Aucune image périmée (`suivi.py`).
 - [ ] Chaque voix : native, l'âge du personnage, jamais lente, tous les mots justes, niveau régulier.
-- [ ] La musique : propre à cette ad, sans paroles sous une voix, chaque section au bon moment.
+- [ ] Les voix choisies sonnent ensemble : même qualité, même distance, même pièce ; aucune ne sonne enregistrée ailleurs.
+- [ ] La musique : propre à cette ad, sans paroles sous une voix, chaque section calée sur sa scène.
 
 ## La boucle de validation
 

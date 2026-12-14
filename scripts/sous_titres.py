@@ -6,6 +6,9 @@ blocs.json : {"styles": {"marie": {"fond": "#FFFFFF", "texte": "#111111", "mot":
 - bas : hauteur du CENTRE du cartouche depuis le bas de l'image (0.40 par défaut, dans les deux formats). - separees : un cartouche par ligne.
 - fond absent : texte nu, réservé à la mention « histoire vraie » ({"texte": "#FFFFFF", "taille": 40, "bas": 0.24}).
 - mot : couleur du mot dit (facultatif, demande « mots »). - police : chemin .ttf/.ttc, index : graisse dans le .ttc. Une ligne trop longue est coupée en 2 lignes équilibrées ; 3 lignes ou plus = refus.
+Chaque cartouche et chaque ligne se lisent d'un bloc : le retour à la ligne tombe là où la lecture respire (commun.cout_coupe), et une
+coupe qui casse la lecture (après « le », « de », « il », « a été », avant « pas », entre « 20 » et « ans ») est signalée, entre deux lignes
+comme entre deux cartouches qui se suivent. La mention « histoire vraie » reste 3 s au moins à l'écran : sinon, refus.
 Pas de tiret dans un cartouche (—, –, ou - hors d'un mot composé) : refus, avec la liste des cartouches à corriger."""
 import argparse, json, re, subprocess
 from pathlib import Path
@@ -17,7 +20,6 @@ a = ap.parse_args(); W, H = 1080, {'9x16': 1920, '4x5': 1350}[a.format]; FPS = 2
 tirets = [f"{b.get('debut', 0):.2f} s : « {' / '.join(b.get('lignes') or [b.get('texte', '')])} »" for b in d.get('blocs', [])
           if c.TIRET.search(' '.join((b.get('lignes') or [b.get('texte', '')]) + [m['m'] for m in b.get('mots', [])]))]
 if tirets: c.stop('pas de tiret dans les sous-titres : une virgule, un point ou rien à la place (le trait d\'union de « peut-être » reste).\n  ' + '\n  '.join(tirets))
-PETITS = {'le', 'la', 'les', 'de', 'des', 'du', 'un', 'une', 'et', 'à', 'a', 'the', 'of', 'to', 'and', 'in', 'my', 'que', 'qui', 'ne', 'je', 'i', 'il', 'elle'}
 
 
 def police(s, taille):
@@ -30,7 +32,7 @@ def police(s, taille):
 def couper(t, f, lmax):
     mots = t.split(' ')
     if f.getlength(t) <= lmax or len(mots) < 2: return [t]
-    cas = [(abs(f.getlength(' '.join(mots[:i])) - f.getlength(' '.join(mots[i:]))) + (400 if mots[i - 1].lower() in PETITS else 0) + (400 if i in (1, len(mots) - 1) else 0), i) for i in range(1, len(mots))]
+    cas = [(abs(f.getlength(' '.join(mots[:i])) - f.getlength(' '.join(mots[i:]))) + c.cout_coupe(mots[i - 1], mots[i]) * 8 + (400 if i in (1, len(mots) - 1) else 0), i) for i in range(1, len(mots))]
     i = min(cas)[1]; return [' '.join(mots[:i]), ' '.join(mots[i:])]
 
 
@@ -44,6 +46,10 @@ def preparer(b):
     n = len(' '.join(L)); lu = b['fin'] - b['debut']
     if lu < 0.5 + n / 24 * 0.6: alertes.append(f"« {' '.join(L)} » : {lu:.2f} s pour {n} caractères, trop bref à lire")
     if len(' '.join(L).split(' ')) == 1 and not b.get('seul'): alertes.append(f'« {L[0]} » : un mot seul')
+    for x, y in zip(L, L[1:]):
+        if c.cout_coupe(x.split(' ')[-1], y.split(' ')[0]) >= 80: alertes.append(f"« {x} / {y} » : ce retour à la ligne casse la lecture")
+    if c.HISTOIRE_VRAIE.search(' '.join(L)) and lu < c.DUREE_HISTOIRE_VRAIE - 0.02:
+        c.stop(f"« {' '.join(L)} » : {lu:.2f} s à l'écran. La mention « histoire vraie » reste {c.DUREE_HISTOIRE_VRAIE:.0f} s au moins : allonger « fin ».")
     b.update(_L=L, _f=f, _s=s, _t=taille); return b
 
 
@@ -71,6 +77,9 @@ haut = lambda b: b.get('bas', b['_s'].get('bas', .40))
 for i, x in enumerate(B):
   for y in B[i + 1:]:
     if y['debut'] < x['fin'] - 0.02 and abs(haut(x) - haut(y)) < .13: alertes.append(f"« {' '.join(x['_L'])} » et « {' '.join(y['_L'])} » se chevauchent")
+for x, y in zip(B, B[1:]):      # deux cartouches qui se suivent dans la même phrase : la coupe entre elles doit se lire
+    if x['_s'] is y['_s'] and 0 <= y['debut'] - x['fin'] < 0.6 and c.cout_coupe(x['_L'][-1].split(' ')[-1], y['_L'][0].split(' ')[0]) >= 80:
+        alertes.append(f"« {' '.join(x['_L'])} » | « {' '.join(y['_L'])} » : cette coupe entre deux cartouches casse la lecture")
 for b in B:
     if b.get('mots') and len(b['mots']) != sum(len(l.split(' ')) for l in b['_L']): alertes.append(f"« {' '.join(b['_L'])} » : {len(b['mots'])} temps pour {sum(len(l.split(' ')) for l in b['_L'])} mots, le mot coloré sera décalé")
     if b['fin'] > a.duree + .04: alertes.append(f"« {' '.join(b['_L'])} » finit après la vidéo")

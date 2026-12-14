@@ -58,7 +58,10 @@ python3 $S/heygen.py P04 --image images/P04.png --audio audio/P04.wav --prompt "
 
 ## Le son et le réalisme
 
-- **`mixer.py`** : les voix au même niveau (±2 LU entre les phrases), la musique très bas, l'ambiance du lieu sous chaque scène, un bruitage par événement. Le même lieu garde la même acoustique d'un plan à l'autre.
+- **`mixer.py`** : les voix alignées, la musique très bas, l'ambiance du lieu sous chaque scène, un bruitage par événement. Le même lieu garde la même acoustique d'un plan à l'autre.
+- **Les voix alignées** (Charles, 14/12/2026 : « un vrai alignement audio pour une vraie cohérence globale auditive ») : toutes passent par la même chaîne (coupe-bas, compression douce), puis le filtre de leur lieu, puis le même niveau (±2 LU entre les phrases). Donne à chaque piste son personnage (`"qui"`) : `mixer.py` compare les personnages entre eux et signale celui qui sonne enregistré ailleurs, plus sourd ou plus brillant. Réécoute-le à côté des autres, égalise-le ou reprends-le. Une voix qui ne sonne pas comme les autres est un défaut, même quand chacune est belle seule.
+- **La voix ne se coupe qu'entre deux phrases** (Charles, 14/12/2026 : « on coupe les audio si on le souhaite pour laisser de la trame visuelle, mais uniquement entre les phrases »). Pour laisser respirer l'image, coupe dans le silence après un point, jamais au milieu d'une phrase. `mixer.py` refuse une coupe dans un mot, et une voix qui s'arrête en pleine phrase sans que la suite vienne aussitôt.
+- **La musique est calée sur les scènes** (Charles, 14/12/2026 : « elles ne doivent pas déborder n'importe comment sur les scènes ») : chaque morceau commence sur un moment choisi (une coupe, un mot, un geste) et finit sur une coupe de scène, fondu compris, ou à la fin du film. Jamais un morceau qui déborde de quelques secondes sur la scène suivante, ni qui commence juste avant une coupe. Donne `"plan"` dans `mix.json` : `mixer.py` refuse le débord, sauf s'il est voulu (`"debordement": "la raison"`).
 - La voix qui raconte est proche et sèche ; les répliques sonnent dans leur lieu (`"filtre"`).
 - « Trop propre » fait IA. Trouve l'imperfection qui va avec le style de cette ad (grain, micro-mouvement, lumière moins parfaite), par petites touches.
 - `master.sh` amène le film à −16,5 LUFS, crête vraie sous −1,5 dBTP.
@@ -69,12 +72,13 @@ Aucun temps mort, aucune phrase lente. Resserre les blancs, coupe chaque clip av
 
 ## Les sous-titres et les textes
 
-- **En cartouche, grands** (84 px par défaut, davantage si la police est fine), **centrés à 40 % du bas**, sur deux lignes au plus, coupés au sens.
+- **En cartouche, grands** (84 px par défaut, davantage si la police est fine), **centrés à 40 % du bas**, sur deux lignes au plus.
+- **Chaque cartouche se lit d'un bloc** (Charles, 14/12/2026 : « les cuts des ST doivent être cohérents pour la lecture »). Une phrase entière quand elle tient ; sinon des morceaux qui ont chacun leur sens, de longueur voisine, coupés à la ponctuation, sinon avant « et, mais, qui, que, parce que, quand ». Jamais après un article, une préposition, un pronom sujet ou un auxiliaire, jamais avant « pas » ou « plus », jamais entre un nombre et son unité ni entre un prénom et un nom, jamais un bout de phrase laissé seul. Le retour à la ligne dans une cartouche suit les mêmes règles. `blocs.py` coupe ainsi ; `sous_titres.py` signale une coupe qui casse la lecture (« À REVOIR ») : recoupe ou reformule à la main.
 - **Un style par personne qui parle**, gardé d'un bout à l'autre. Contraste fort, aucune couleur néon, jamais la couleur du décor du plan.
 - **Calés sur la voix au mot près**, à partir des heures de `transcrire.py`, par `blocs.py`. Un sous-titre apparaît avec son premier mot et part avec le dernier.
 - Un visage ou un objet important passe avant : déplace la cartouche pour ce bloc (`"bas"`).
 - **Aucun tiret dans les sous-titres**, ni dans le hook : ni —, ni –, ni - en début de réplique, entre deux mots ou entre deux nombres. À la place, une virgule, un point, ou rien (« 20 à 30 ans », pas « 20-30 ans »). Le trait d'union d'un mot composé (« peut-être », « est-ce ») reste. `blocs.py` remplace ceux de la transcription, et `sous_titres.py` refuse un cartouche qui en a encore (un bloc écrit à la main, un hook).
-- **Les textes à l'écran** (carton, document, notification) suivent la vitesse de lecture : environ 24 caractères par seconde, 0,7 s au moins par ligne, jamais coupés avant la fin.
+- **Les textes à l'écran** (carton, document, notification) suivent la vitesse de lecture : environ 24 caractères par seconde, 0,7 s au moins par ligne, jamais coupés avant la fin. La mention « histoire vraie » reste 3 s au moins : `sous_titres.py` et `monter.py` refusent moins (un carton de `carton.py` porte sa durée minimale).
 
 ## Les deux formats
 
@@ -91,8 +95,8 @@ Aucun temps mort, aucune phrase lente. Resserre les blancs, coupe chaque clip av
 - [ ] Chaque plan passé à la loupe ; visage, tenue, lieu et lumière raccord avec ses voisins.
 - [ ] Aucune bouche qui parle sans voix, aucune voix sans la bonne bouche ; lip-sync juste.
 - [ ] Rien de figé plus d'1,5 s sans que ce soit voulu ; aucun temps mort ; aucun ralenti non voulu.
-- [ ] Voix claires, au même niveau ; musique et ambiance sous elles ; aucun trou de son.
-- [ ] Sous-titres justes, calés, lisibles, sans tiret, sans rien cacher d'important, dans les deux formats.
+- [ ] Voix claires et alignées (niveau, timbre, distance), coupées seulement entre deux phrases ; musique et ambiance sous elles, chaque morceau calé sur ses scènes ; aucun trou de son.
+- [ ] Sous-titres justes, calés, coupés pour se lire, sans tiret, sans rien cacher d'important, dans les deux formats.
 - [ ] Aucun prix. La fin appelle à l'action, à l'oral et à l'écrit.
 - [ ] Le film colle à l'animatique validé, ou l'écart est dit.
 

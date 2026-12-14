@@ -101,7 +101,7 @@ const medias=new Set();function solo(m){medias.forEach(x=>x!==m&&!x.paused&&x.pa
 document.addEventListener('play',e=>{if(e.target.matches&&e.target.matches('video,audio'))solo(e.target)},true);
 const I_PLAY='<svg viewBox="0 0 16 16"><path d="M4 2.4v11.2l9.6-5.6z" fill="currentColor"/></svg>',I_PAUSE='<svg viewBox="0 0 16 16"><path d="M3.6 2.4h3.1v11.2H3.6zM9.3 2.4h3.1v11.2H9.3z" fill="currentColor"/></svg>';
 const mmss=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'–:––';
-function lecteur(f){const a=new Audio();a.preload='metadata';a.src=url(f);medias.add(a);
+function lecteur(f,vol){const a=new Audio();if(vol!=null)a.volume=vol;a.preload='metadata';a.src=url(f);medias.add(a);
  const b=el('button',{type:'button',className:'play','aria-label':'Écouter'});b.innerHTML=I_PLAY;
  const i=el('i'),barre=el('div',{className:'barre'},i),t=el('span',{className:'temps',textContent:'–:––'}),w=el('div',{className:'lecteur'},b,barre,t);
  const maj=()=>{i.style.width=(a.duration?a.currentTime/a.duration*100:0)+'%';t.textContent=(a.currentTime>0?mmss(a.currentTime)+' / ':'')+mmss(a.duration)};
