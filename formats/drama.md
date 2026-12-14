@@ -95,6 +95,7 @@ En voyance, la fin suit [drama-voyance.md](drama-voyance.md) § 2 à 4, et s'éc
 - **Les voix** se choisissent contre la voix principale, et semblent prises au même endroit.
 - **La musique suit l'histoire** : des thèmes qui reviennent et se transforment, des silences, très bas sous les voix. Un morceau démarre sur un mot ou un geste, pas à une seconde fixe, et s'arrête sur une coupe de scène : il ne déborde jamais au hasard sur la suivante.
 - **L'image se tourne comme un film** : chaque réplique sur le visage qui la dit, seul dans son plan ; la réaction dans un plan muet. De vrais visages, crédibles pour l'âge et l'époque. Si l'ad doit voyager, aucun texte, monnaie ou décor propre à un seul pays.
+- **Les transitions se travaillent** (Charles, 14/12/2026 : « travaille bien les transitions ») : un saut dans le temps ou le lieu (« Huit ans plus tôt… ») se fait avec sérieux. Il est animé, dans une belle typo choisie pour le film, propre et bien temporisé : on a le temps de le lire et de le sentir. Aucun sous-titre ne déborde dessus.
 
 ## 7. Fabriquer
 
@@ -129,3 +130,4 @@ La review juge si l'histoire passionne, pas si elle suit un plan. Un agent qui n
 - [ ] L'histoire est celle du concept donné, pas une autre qu'on a collée dessus.
 - [ ] Sans la vente, elle mérite encore d'être racontée.
 - [ ] Le hook, l'« histoire vraie » et l'appel sont là, dans une forme faite pour elle ; l'« histoire vraie » reste le temps d'être lue et sentie (3 s au moins).
+- [ ] Chaque transition est animée, dans une belle typo, propre et bien temporisée, sans sous-titre qui déborde dessus.
